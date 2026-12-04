@@ -14,6 +14,7 @@ Funcionan en la compu y en el celular, sin instalar nada.
 |---|---|
 | **Un recorrido desde cero** | 17 temas hilados con un ejemplo conductor (la caja de un supermercado): cada uno abre con “Venimos de… / La pregunta de hoy” y cierra con la pregunta que resuelve el siguiente. Primero la intuición y un interactivo, después la versión de la cátedra y la receta para el parcial. |
 | **13 interactivos** | Un punto por cliente (la recta 0–1), reloj del LCG con el Teorema A, “los mismos números en otro orden” (por qué χ² no alcanza), test χ² paso a paso, escalera discreta → acumulada, transformada inversa, aceptación y rechazo, llegadas de Poisson, cadena de Markov, del tiempo al espacio de fases, clasificador de equilibrios, λᵗ contra e^{λt} y el mapa logístico. |
+| **Fórmulas y gráficos que se explican** | Cada fórmula importante marca sus términos (pasá el mouse o tocá uno y se ilumina su explicación). Mini gráficos animados al lado del texto (discreta y continua, acumulada e inversa, esperanza, varianza, suma contra integral, ley de grandes números, TCL, cuadrados medios, el LCG como reloj, cómo leer pares, la lógica del test, urnas y monedas). Los paso a paso avanzan solos con un gráfico sincronizado, y se pueden pausar o volver. |
 | **25 ejercicios de guía resueltos** | Guías 1 a 4, con la resolución que se abre de a un paso y marca de “resuelto”. |
 | **Simulacro** | Cinco ejercicios con el alcance del parcial, con resolución. |
 | **Machete y quiz** | Todo en una página (imprimible) y 29 preguntas con explicación. |

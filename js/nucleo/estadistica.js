@@ -31,3 +31,16 @@ export function acumuladaPoisson(k, m) {
   for (let i = 0; i <= k; i += 1) s += pmfPoisson(i, m);
   return s;
 }
+
+/** Γ(k/2) para k entero ≥ 1 (lo que necesita la densidad χ²). */
+function gammaMitad(k) {
+  if (k === 1) return Math.sqrt(Math.PI);
+  if (k === 2) return 1;
+  return (k / 2 - 1) * gammaMitad(k - 2);
+}
+
+/** Densidad de la χ² con k grados de libertad. */
+export function densidadChi2(x, k) {
+  if (x <= 0) return k === 1 ? Infinity : k === 2 ? 0.5 : 0;
+  return (x ** (k / 2 - 1) * Math.exp(-x / 2)) / (2 ** (k / 2) * gammaMitad(k));
+}

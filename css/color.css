@@ -47,19 +47,65 @@ ol.pasos > li::before { border-color: color-mix(in srgb, var(--color-unidad) 50%
 .aviso.tierra p { font-size: var(--texto-lg); line-height: 1.6; }
 .aviso.tierra .fuente { display: block; margin-top: 6px; font-size: var(--texto-xs); color: var(--texto-3); }
 
-/* ── Secuencia: proceso paso a paso con el efecto visible de cada paso ── */
-.secuencia-escenario { position: relative; min-height: 140px; }
-.paso-visual { display: none; animation: aparecer 0.35s var(--curva-salida); }
-.paso-visual.activo { display: block; }
-.paso-visual .rotulo-paso { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: var(--texto-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-unidad); }
+/* ── Secuencia: resolución que se escribe sola; los pasos vistos quedan, los que faltan reservan lugar ── */
+.secuencia-escenario { list-style: none; display: grid; gap: 6px; margin: 0; padding: 0; }
+.secuencia-escenario > li { margin: 0; }
+.paso-visual { position: relative; padding: 10px 14px 12px; border-radius: var(--radio-sm); border: 1px solid transparent; transition: opacity 0.35s, background 0.35s, border-color 0.35s; }
+.paso-visual > p:last-of-type { margin-bottom: 0; }
+.paso-visual.pendiente { opacity: 0; pointer-events: none; }
+.paso-visual.visto { opacity: 0.55; cursor: pointer; }
+.paso-visual.visto:hover { opacity: 0.85; background: var(--vidrio); }
+.paso-visual.activo { opacity: 1; border-color: color-mix(in srgb, var(--color-unidad) 40%, transparent); background: color-mix(in srgb, var(--color-unidad) 7%, transparent); animation: aparecer 0.35s var(--curva-salida); }
+.paso-visual .rotulo-paso { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: var(--texto-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-unidad); }
 .paso-visual .rotulo-paso b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; color: var(--bg); background: var(--color-unidad); font-size: 11px; }
 .paso-visual .explicacion-paso { margin-top: 10px; color: var(--texto-2); }
-.puntos-secuencia { display: flex; gap: 6px; flex-wrap: wrap; }
-.puntos-secuencia button { width: 26px; height: 6px; border-radius: 6px; background: var(--borde-fuerte); transition: background var(--duracion-rapida); }
-.puntos-secuencia button[aria-current="step"] { background: var(--color-unidad); }
-.puntos-secuencia button.visto { background: color-mix(in srgb, var(--color-unidad) 45%, transparent); }
-.controles-secuencia { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--borde); }
+.paso-visual .barra-tiempo { position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--color-unidad); transform-origin: left; transform: scaleX(0); opacity: 0.6; }
+.paso-visual:not(.activo) .barra-tiempo { display: none; }
+@keyframes llenar-tiempo { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.controles-secuencia { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--borde); }
+.controles-secuencia .icono-solo { min-width: 36px; }
 .controles-secuencia .contador { margin-left: auto; font-family: var(--fuente-mono); font-size: var(--texto-xs); color: var(--texto-3); }
+.secuencia-con-grafico { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
+.secuencia-con-grafico .columna-grafico { position: sticky; top: 70px; }
+.widget-cuerpo:has(> .secuencia-con-grafico) { container-type: inline-size; }
+@container (max-width: 640px) {
+  .secuencia-con-grafico { grid-template-columns: minmax(0, 1fr); }
+  .secuencia-con-grafico .columna-grafico { position: static; max-width: 460px; }
+}
+
+/* ── Fórmula anotada: cada término con su color y su explicación ── */
+.formula.anotada .katex .ta, .anotaciones [data-t="ta"] { --tono: var(--dato-0); }
+.formula.anotada .katex .tb, .anotaciones [data-t="tb"] { --tono: var(--dato-1); }
+.formula.anotada .katex .tc, .anotaciones [data-t="tc"] { --tono: var(--dato-2); }
+.formula.anotada .katex .td, .anotaciones [data-t="td"] { --tono: var(--dato-3); }
+.formula.anotada .katex .te, .anotaciones [data-t="te"] { --tono: var(--u-colas); }
+.formula.anotada .katex .tf, .anotaciones [data-t="tf"] { --tono: var(--u-extra); }
+.formula.anotada .katex .tg, .anotaciones [data-t="tg"] { --tono: var(--u-dinamica); }
+.formula.anotada .katex .th, .anotaciones [data-t="th"] { --tono: var(--u-procesos); }
+.formula.anotada .katex :is(.ta,.tb,.tc,.td,.te,.tf,.tg,.th) { color: var(--tono); border-bottom: 2px solid color-mix(in srgb, var(--tono) 55%, transparent); border-radius: 3px; cursor: help; transition: background 0.2s, opacity 0.2s; padding: 0 1px; }
+.formula.anotada.con-foco .katex :is(.ta,.tb,.tc,.td,.te,.tf,.tg,.th):not(.foco) { opacity: 0.35; }
+.formula.anotada .katex .foco { background: color-mix(in srgb, var(--tono) 20%, transparent); }
+.anotaciones { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 6px; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px dashed var(--borde-fuerte); font-size: var(--texto-sm); color: var(--texto-2); }
+.anotaciones li { margin: 0; padding: 5px 10px; line-height: 1.45; border-radius: var(--radio-sm); border-left: 3px solid var(--tono); background: color-mix(in srgb, var(--tono) 6%, transparent); cursor: help; transition: background 0.2s, opacity 0.2s; }
+.anotaciones li .termino { color: var(--tono); font-weight: 600; margin-right: 6px; }
+.formula.anotada.con-foco .anotaciones li:not(.foco) { opacity: 0.45; }
+.anotaciones li.foco { background: color-mix(in srgb, var(--tono) 16%, transparent); }
+.anotaciones li:focus-visible { outline: 2px solid var(--tono); }
+
+/* ── Texto con figura al costado: se lee el texto mientras la figura muestra la idea ── */
+.con-figura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 22px; align-items: start; margin: 18px 0; }
+.con-figura > .figura { position: sticky; top: 70px; margin: 0; }
+.con-figura > div > :first-child { margin-top: 0; }
+.figura { margin: 18px 0; padding: 10px; border-radius: var(--radio-md); border: 1px solid var(--borde); background: var(--vidrio); }
+.figura canvas { display: block; width: 100%; }
+.figura figcaption { margin-top: 6px; font-size: var(--texto-xs); line-height: 1.45; color: var(--texto-3); }
+.figura figcaption b { color: var(--texto-2); font-weight: 600; }
+.figuras-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin: 18px 0; }
+.figuras-fila > .figura { margin: 0; }
+@media (max-width: 760px) {
+  .con-figura { grid-template-columns: minmax(0, 1fr); }
+  .con-figura > .figura { position: static; order: -1; max-width: 420px; }
+}
 
 /* Qubits separados: dos columnas que se "desarman" y se vuelven a unir */
 .qubits-separados { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; text-align: center; }
@@ -120,3 +166,8 @@ ol.pasos > li::before { border-color: color-mix(in srgb, var(--color-unidad) 50%
 }
 
 h2[data-ejercicio] { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+@media print {
+  .paso-visual.pendiente, .paso-visual.visto { opacity: 1 !important; }
+  .controles-secuencia, .barra-tiempo { display: none !important; }
+}

@@ -1,6 +1,6 @@
 /**
  * De la recta 0–1 a la acumulada en escalera, y de la escalera a la curva.
- * Modo "opciones": formas de pago con probabilidades editables; un dardo U rebota en la escalera F_k y elige una opción.
+ * Modo "opciones": formas de pago con probabilidades editables; un número U rebota en la escalera F_k y elige una opción.
  * Modo "demora": el tiempo de cobro (0–15 s) partido en N tramos; con muchos tramos la escalera se vuelve la acumulada continua.
  */
 import { crearMarcoWidget, crear, boton, segmentado, deslizador, prepararLienzo, alCambiarAspecto, colorDelTema, crearAleatorio } from "../nucleo/utilidades.js";
@@ -31,7 +31,7 @@ export function montar(contenedor) {
   cuerpo.append(
     segmentado([{ valor: "opciones", texto: "Elegir una opción" }, { valor: "demora", texto: "Elegir una demora" }], modo, (v) => { modo = v; dardo = null; pintarControles(); dibujar(); }, "Modo"),
     controles,
-    crear("div", { clase: "fila-botones" }, [boton("Tirar un dardo U", () => { dardo = aleatorio(); dibujar(); }, "boton chico primario")]),
+    crear("div", { clase: "fila-botones" }, [boton("Sacar un número U", () => { dardo = aleatorio(); dibujar(); }, "boton chico primario")]),
     crear("div", { clase: "lienzo-envoltura" }, [lienzo]),
     resultado,
   );
@@ -106,7 +106,7 @@ export function montar(contenedor) {
     }
     resultado.className = "veredicto";
     resultado.innerHTML = dardo === null
-      ? "<small>La barra de la izquierda es la recta 0–1 parada: cada color mide su probabilidad. Los escalones a la derecha son las probabilidades sumadas.</small><strong>Tirá un dardo</strong>"
+      ? "<small>La barra de la izquierda es la recta 0–1 parada: cada color mide su probabilidad. Los escalones a la derecha son las probabilidades sumadas.</small><strong>Sacá un número U</strong>"
       : `<small>U = ${dardo.toFixed(3)} cae entre F = ${(elegido ? acumuladas[elegido - 1] : 0).toFixed(2)} y F = ${acumuladas[elegido].toFixed(2)}</small><strong>Resultado: ${nombres[elegido]}</strong>`;
   }
 

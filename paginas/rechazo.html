@@ -10,12 +10,35 @@
   <p class="pregunta-hoy">¿Cómo generamos valores de una densidad cuya acumulada no se puede invertir, como la normal?</p>
 </div>
 
-<div class="aviso tierra">
-  <span class="titulo-aviso">Bajada a tierra</span>
-  <p>Querés pintar puntos al azar con la forma de una montaña rara. Ponés encima un techo fácil (una caja, o una curva que sabés generar) que tape toda la montaña, tirás dardos parejos bajo el techo y te quedás solo con los que cayeron <strong>debajo de la montaña</strong>. Los que quedan tienen exactamente la forma de la montaña. Cuanto más ajustado el techo, menos dardos tirás a la basura. Ya viste esta idea con la moneda de la guía: tirar y descartar lo que no sirve.</p>
+<h2>La idea, con las funciones a la vista</h2>
+<div class="con-figura">
+  <div>
+    <p>Queremos valores $t$ con densidad $f_X$ (la curva verde), pero no sabemos despejar su acumulada. Sí sabemos generar otra variable $Y$, con densidad $f_Y$. El método:</p>
+    <ol class="pasos">
+      <li><strong>Cubrir.</strong> Multiplicamos $f_Y$ por una constante $c$ hasta que la curva $c\,f_Y$ quede <em>por encima</em> de $f_X$ en todo el dominio (la línea violeta).</li>
+      <li><strong>Proponer.</strong> Generamos un candidato $t$ de $Y$ (el punto gris sobre el eje).</li>
+      <li><strong>Elegir una altura.</strong> Con una uniforme $U$, subimos hasta una altura al azar entre 0 y $c\,f_Y(t)$.</li>
+      <li><strong>Comparar.</strong> Si esa altura quedó <strong>debajo de $f_X(t)$</strong>, aceptamos $t$ (verde). Si quedó entre las dos curvas, lo descartamos (rojo) y volvemos a proponer.</li>
+    </ol>
+    <p>¿Por qué funciona? Donde $f_X$ es alta, casi toda la columna bajo $c\,f_Y$ está en zona verde y casi todos los candidatos se aceptan; donde $f_X$ es baja, se descartan casi todos. Lo que sobrevive tiene exactamente la forma de $f_X$.</p>
+  </div>
+  <figure class="figura" data-widget="mini" data-tipo="rechazoIdea">
+    <figcaption><b>Teórica 3:</b> $f_X(t) = 20t(1-t)^3$ con $f_Y = 1$ y $c = 2.11$. Cada candidato sube hasta una altura al azar; queda si está bajo $f_X$.</figcaption>
+  </figure>
 </div>
+<p>La condición del paso 4, escrita como en la teórica:</p>
+<div class="formula anotada destacada" data-widget="anotada">
+  $$\htmlClass{ta}{U} \le \frac{\htmlClass{tb}{f_X(t)}}{\htmlClass{tc}{c}\,\htmlClass{td}{f_Y(t)}}$$
+  <ul class="anotaciones">
+    <li data-t="ta"><span class="termino">$U$</span>Uniforme entre 0 y 1: elige la altura (como fracción de $c\,f_Y(t)$).</li>
+    <li data-t="tb"><span class="termino">$f_X(t)$</span>Altura de la densidad que queremos en el candidato $t$.</li>
+    <li data-t="tc"><span class="termino">$c$</span>Constante que hace que $c\,f_Y$ cubra a $f_X$ en todos lados.</li>
+    <li data-t="td"><span class="termino">$f_Y(t)$</span>Altura de la densidad de la que sacamos el candidato.</li>
+  </ul>
+</div>
+<p>Es lo mismo que “la altura $U\cdot c\,f_Y(t)$ quedó debajo de $f_X(t)$”, con las dos cosas divididas por $c\,f_Y(t)$.</p>
 
-<p>Miralo antes de las fórmulas: verde es un dardo aceptado (cayó bajo la montaña), rojo uno descartado.</p>
+<p>Ahora probalo vos: elegí el caso y mové $c$. Con $c$ menor que el mínimo, la curva $c\,f_Y$ deja de cubrir a $f_X$ y la muestra sale deformada.</p>
 
 <div data-widget="rechazo"></div>
 
@@ -47,7 +70,7 @@
 </div>
 
 <h2>La normal por rechazo (Guía 1, Ej. 16)</h2>
-<p>Es el ejemplo clásico. Se genera $|Z|$ con $Z\sim\mathcal N(0,1)$ usando una exponencial de techo, y después se le pone un signo al azar.</p>
+<p>Es el ejemplo clásico. Se genera $|Z|$ con $Z\sim\mathcal N(0,1)$ usando una exponencial como curva que la cubre, y después se le pone un signo al azar.</p>
 <ol class="pasos">
   <li>$f_X(t) = \sqrt{2/\pi}\;e^{-t^2/2}$ en $t \ge 0$ (media normal) y $f_Y(t) = e^{-t}$.</li>
   <li>$\frac{f_X}{f_Y} = \sqrt{2/\pi}\;e^{t - t^2/2}$ es máximo en $t=1$: $c = \sqrt{2e/\pi} \approx 1.315$.</li>
@@ -66,7 +89,7 @@
 
 <div class="aviso parcial">
   <span class="titulo-aviso">Ojo en el parcial</span>
-  <p>El techo tiene que cubrir a $f_X$ <strong>en todo el soporte</strong>: si elegís $c$ menor que el máximo, la muestra sale deformada (probalo con el deslizador). Y $f_Y$ tiene que ser positiva donde $f_X$ lo es: una uniforme en $[0,1]$ no sirve como techo de una exponencial.</p>
+  <p>La curva $c\,f_Y$ tiene que cubrir a $f_X$ <strong>en todo el soporte</strong>: si elegís $c$ menor que el máximo, la muestra sale deformada (probalo con el deslizador). Y $f_Y$ tiene que ser positiva donde $f_X$ lo es: una uniforme en $[0,1]$ no sirve para cubrir a una exponencial.</p>
 </div>
 
 <div class="hilo-salida">

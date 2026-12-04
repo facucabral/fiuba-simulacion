@@ -20,27 +20,67 @@
 
 <div data-widget="trampaChi2"></div>
 
-<p>Los conteos por zona (las “bandejas”) no cambian al reordenar, pero el gráfico de pares sí. Por eso primero vemos los tests de uniformidad (χ² y KS) y después los de independencia.</p>
+<p>A la izquierda, los conteos por zona (las “bandejas”): no cambian al reordenar. A la derecha, el gráfico de pares que viste en <a href="#/generadores">generadores</a>: cada punto junta un número con el siguiente. <strong>Nube pareja = no se puede adivinar el siguiente (bien); rayas o una diagonal = sí se puede (mal).</strong> Ordenados, los números forman una diagonal: cada uno es apenas más grande que el anterior. Por eso primero vemos los tests de uniformidad (χ² y KS) y después los de independencia.</p>
 
 <h2>La lógica de cualquier test</h2>
-<ul>
-  <li><strong>Hipótesis nula $H_0$</strong>: los datos siguen la distribución propuesta (por ejemplo, uniforme).</li>
-  <li><strong>Estadístico</strong>: un número que mide la distancia entre datos y $H_0$.</li>
-  <li><strong>Nivel de significancia $\alpha$</strong>: la probabilidad que aceptamos de rechazar $H_0$ cuando era cierta (5 % o 1 %).</li>
-  <li><strong>Umbral</strong> $t$ tal que $P(\text{estadístico} &gt; t \mid H_0) = \alpha$. Si el estadístico supera $t$, se rechaza.</li>
-</ul>
+<div class="con-figura">
+  <div>
+    <p>Con un ejemplo: tiramos un dado 96 veces y queremos saber si está cargado. Un test tiene siempre cuatro piezas:</p>
+    <ol class="pasos">
+      <li><strong>La suposición $H_0$</strong> (hipótesis nula): “el dado es equilibrado”. Es lo que vamos a intentar desmentir.</li>
+      <li><strong>Un número que mide cuánto se alejan los datos de $H_0$</strong> (el <em>estadístico</em>). En χ² se llama $D^2$: vale 0 si salió exactamente lo esperado y crece cuanto más se alejan.</li>
+      <li><strong>Cómo se reparte ese número si $H_0$ fuera cierta.</strong> Aun con un dado perfecto, $D^2$ casi nunca da 0: hay mala suerte normal. La curva de la figura muestra qué valores de $D^2$ son normales.</li>
+      <li><strong>Un umbral $t$.</strong> Se elige para que, con un dado perfecto, $D^2$ lo supere solo el $\alpha = 5\,\%$ de las veces (la cola roja). Si nuestro $D^2$ cae ahí, es “demasiado raro para ser mala suerte”: <strong>se rechaza $H_0$</strong>. Si cae a la izquierda, se acepta.</li>
+    </ol>
+    <p>$\alpha$ es el riesgo que aceptamos de acusar a un dado bueno. Con $\alpha = 1\,\%$ el umbral se corre a la derecha y hace falta más evidencia para rechazar.</p>
+  </div>
+  <figure class="figura" data-widget="mini" data-tipo="logicaTest">
+    <figcaption><b>Dónde cae $D^2$.</b> Verde: valores normales si el dado es bueno. Roja: el 5 % más raro. Primero una tanda que pasa; después la de la guía, que cae justo en la cola.</figcaption>
+  </figure>
+</div>
 <div class="aviso intuicion">
   <span class="titulo-aviso">Aceptar no es demostrar</span>
   <p>“Se acepta $H_0$” quiere decir “los datos no alcanzan para descartarla”. Un generador puede pasar χ² y ser malo (RANDU). Por eso se aplican varios tests distintos.</p>
 </div>
 
 <h2>Test χ² (caso discreto)</h2>
-<p>Se usa cuando la variable toma $K$ valores (o se agrupa en $K$ intervalos). Con $n$ observaciones, $N_i$ es cuántas cayeron en la categoría $i$ y $np_i$ cuántas se esperaban.</p>
-<div class="formula destacada">$$D^2 = \sum_{i=1}^{K} \frac{(N_i - n p_i)^2}{n p_i} \;\sim\; \chi^2_{K-1}$$</div>
-<p>Pearson (1900) mostró que, si $H_0$ es cierta, $D^2$ sigue aproximadamente una χ² con <strong>$K-1$ grados de libertad</strong>. Se acepta $H_0$ si $D^2 &lt; t$, con $t = \chi^2_{K-1;\,1-\alpha}$ de la tabla.</p>
+<p>Se usa cuando la variable toma $K$ valores (o se agrupa en $K$ intervalos). La idea en una línea: <strong>por cada categoría, cuánto se alejó lo contado de lo esperado; todo sumado</strong>. Pasá el mouse por cada parte:</p>
+<div class="formula anotada destacada" data-widget="anotada">
+  $$\htmlClass{ta}{D^2} = \htmlClass{tb}{\sum_{i=1}^{K}} \frac{(\htmlClass{tc}{N_i} - \htmlClass{td}{n p_i})^{\htmlClass{te}{2}}}{\htmlClass{tf}{n p_i}} \;\sim\; \htmlClass{tg}{\chi^2_{K-1}}$$
+  <ul class="anotaciones">
+    <li data-t="tc"><span class="termino">$N_i$</span>Lo que <strong>contaste</strong> en la categoría $i$ (cuántas veces salió el 1, el 2…).</li>
+    <li data-t="td"><span class="termino">$n p_i$</span>Lo que <strong>esperabas</strong>: total de tiros $n$ × probabilidad $p_i$ según $H_0$. Dado: $96 \cdot \tfrac16 = 16$.</li>
+    <li data-t="te"><span class="termino">$(\;)^2$</span>La diferencia al cuadrado: que no se cancelen las de más con las de menos.</li>
+    <li data-t="tf"><span class="termino">$\div\, n p_i$</span>Relativiza: pasarse por 9 de 16 es mucho; pasarse por 9 de 1000, no.</li>
+    <li data-t="tb"><span class="termino">$\sum_{i=1}^{K}$</span>Sumar el aporte de las $K$ categorías (una por cara: $K = 6$).</li>
+    <li data-t="ta"><span class="termino">$D^2$</span>La distancia total. 0 = calce perfecto; cuanto más grande, peor.</li>
+    <li data-t="tg"><span class="termino">$\chi^2_{K-1}$</span>La curva contra la que se compara (la de la figura de arriba), con $K-1$ <em>grados de libertad</em>: si sabés $K-1$ conteos y el total, el último ya está determinado.</li>
+  </ul>
+</div>
+<p>Se acepta $H_0$ si $D^2 &lt; t$, donde $t$ se busca en la tabla de χ² con $K-1$ grados de libertad y el $\alpha$ elegido (la tabla está más abajo). Lo demostró Pearson en 1900.</p>
 <div class="aviso parcial">
   <span class="titulo-aviso">Errata de la slide</span>
   <p>La <a href="#" data-material="t02" data-pagina="15">Teórica 2, p. 15</a> escribe la suma hasta $K-1$ empezando en 1. Son <strong>$K$ términos</strong> (uno por categoría: los dígitos van de 0 a 9 en el ejemplo). Lo que vale $K-1$ son los grados de libertad.</p>
+</div>
+
+<div data-widget="secuencia" data-titulo="Guía 1, ejercicio 19 a mano" data-guion="chi2">
+  <div class="paso-visual" data-titulo="Lo que contamos">
+    <p>96 tiros, resultados de 1 a 6: $25, 8, 17, 20, 13, 13$.</p>
+    <p class="chico texto-2">El enunciado dice “moneda” pero tiene 6 caras: Marcelo lo resolvió como un dado (práctica del 31/8).</p>
+  </div>
+  <div class="paso-visual" data-titulo="Lo que esperábamos">
+    <p>$H_0$: dado equilibrado, cada cara con $p_i = 1/6$.</p>
+    <p>Esperado por cara: $n p_i = 96 \cdot \tfrac16 = 16$ (la línea violeta).</p>
+  </div>
+  <div class="paso-visual" data-titulo="Aporte de cada cara">
+    <p>Cara 1: $\frac{(25-16)^2}{16} = \frac{81}{16} = 5.06$. Es la que más aporta: se pasó por 9.</p>
+    <p>Las seis juntas: $\frac{81 + 64 + 1 + 16 + 9 + 9}{16} = \frac{180}{16} = \htmlClass{q-cambio}{11.25}$.</p>
+    <p class="chico texto-2">Atajo: con esperados iguales, sumá las diferencias al cuadrado y dividí una sola vez.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Comparar con la tabla">
+    <p>Grados de libertad: $K - 1 = 5$. Con $\alpha = 5\%$ la tabla da $t = 11.07$.</p>
+    <p>$11.25 &gt; 11.07$: cae en la cola roja → <strong>se rechaza</strong> que el dado sea equilibrado (por muy poco; al 1 % se aceptaría).</p>
+  </div>
 </div>
 
 <h3>Receta</h3>
@@ -52,22 +92,14 @@
   <li>Buscá $t$ en la tabla y concluí: $D^2 &lt; t$ acepta, $D^2 \ge t$ rechaza.</li>
 </ol>
 
+<h3>Probalo con otros datos</h3>
+<p>El interactivo hace la misma tabla de la receta. Cómo leerlo:</p>
+<ul>
+  <li><strong>Tabla:</strong> una fila por categoría. La última columna es el aporte de esa categoría; abajo, su suma: $D^2$.</li>
+  <li><strong>Barras:</strong> gris = lo esperado ($np_i$), azul = lo contado ($N_i$). Cuanto más distintas las dos barras de una categoría, más aporta a $D^2$.</li>
+  <li><strong>Curva:</strong> la χ² con $K-1$ grados de libertad, el umbral $t$ y dónde cayó tu $D^2$. <strong>Verde</strong> = cayó a la izquierda de $t$ (se acepta); <strong>rojo</strong> = cayó en la cola (se rechaza).</li>
+</ul>
 <div data-widget="chiCuadrado"></div>
-
-<div data-widget="secuencia" data-titulo="Guía 1, ejercicio 19 a mano">
-  <div class="paso-visual" data-titulo="Datos">
-    <p>96 tiros con resultados $1$ a $6$: $25, 8, 17, 20, 13, 13$. El enunciado dice “moneda” pero tiene 6 caras: Marcelo lo resolvió como un <strong>dado</strong> (práctica del 31/8).</p>
-  </div>
-  <div class="paso-visual" data-titulo="Esperados">
-    <p>$H_0$: dado equilibrado, $p_i = 1/6$. Esperado por cara: $96/6 = 16$.</p>
-  </div>
-  <div class="paso-visual" data-titulo="Términos">
-    <p>$\frac{(25-16)^2}{16} + \frac{(8-16)^2}{16} + \frac{(17-16)^2}{16} + \frac{(20-16)^2}{16} + \frac{(13-16)^2}{16} + \frac{(13-16)^2}{16} = \frac{81+64+1+16+9+9}{16} = \frac{180}{16}$</p>
-  </div>
-  <div class="paso-visual" data-titulo="Comparar">
-    <p>$D^2 = 11.25$, con $K-1 = 5$ grados de libertad y $\alpha = 5\%$: $t = \chi^2_{5;\,0.95} = 11.07$. Como $11.25 &gt; 11.07$, <strong>se rechaza</strong> que el dado sea equilibrado (por muy poco).</p>
-  </div>
-</div>
 
 <h2>Probá vos</h2>
 <p>Se clasificaron 100 números en 4 intervalos iguales: $35, 15, 25, 25$. ¿Uniformes al 5 %? ¿Y al 1 %?</p>
@@ -87,7 +119,16 @@
 
 <h2>Kolmogorov–Smirnov (caso continuo)</h2>
 <p>Para variables continuas, en vez de agrupar se compara la <strong>acumulada empírica</strong> con la teórica:</p>
-<div class="formula">$$\hat F(x) = \frac{\#\{x_i \le x\}}{n}, \qquad q = \max_x \left|\hat F(x) - F(x)\right|$$</div>
+<div class="formula anotada" data-widget="anotada">
+  $$\htmlClass{ta}{\hat F(x)} = \frac{\htmlClass{tb}{\#\{x_i \le x\}}}{\htmlClass{tc}{n}} \qquad \htmlClass{td}{q} = \max_x \left|\hat F(x) - \htmlClass{te}{F(x)}\right|$$
+  <ul class="anotaciones">
+    <li data-t="ta"><span class="termino">$\hat F(x)$</span>Acumulada de los datos: una escalera que sube $1/n$ en cada dato.</li>
+    <li data-t="tb"><span class="termino">$\#\{x_i \le x\}$</span>Cuántos datos son menores o iguales que $x$.</li>
+    <li data-t="tc"><span class="termino">$n$</span>Cantidad total de datos.</li>
+    <li data-t="te"><span class="termino">$F(x)$</span>La acumulada teórica (según $H_0$).</li>
+    <li data-t="td"><span class="termino">$q$</span>La mayor distancia vertical entre la escalera y la curva teórica.</li>
+  </ul>
+</div>
 <p>Se acepta $H_0$ si $q &lt; \sqrt{-\tfrac{1}{2n}\ln(\alpha/2)}$, porque $P(q &gt; c \mid H_0) \approx 2e^{-2nc^2}$. La slide (<a href="#" data-material="t02" data-pagina="16">p. 16</a>) escribe $\alpha = 1 - 2e^{-2nc^2}$; la cota que da a continuación corresponde a $\alpha \approx 2e^{-2nc^2}$.</p>
 <div class="aviso parcial">
   <span class="titulo-aviso">Qué se toma</span>

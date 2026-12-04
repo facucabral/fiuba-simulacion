@@ -36,3 +36,14 @@ Pedido de Facundo: el apunte se leía como repaso para quien cursó. Tres propue
 - Cada tema del recorrido (1.1 a 4.3) abre con `.hilo-entrada` (Venimos de / La pregunta de hoy) y cierra con `.hilo-salida` (Qué nos llevamos / Lo que queda pendiente →).
 - `discretas` pasa antes de `inversa`. Puente Markov → sistemas dinámicos con $q_n = 0.05 + 0.55\,q_{n-1}$ (Guía 3 Ej. 4) y la heladera como ejemplo determinístico.
 - Interactivos nuevos: `caja`, `trampaChi2`, `escalera`, `puenteFases`, `frontera`. Los interactivos se muestran antes de la teoría.
+
+## Ronda 3 (2026-12-04): didáctica de fórmulas y gráficos
+
+Pedido de Facundo: explicar cada término de las fórmulas, no usar símbolos antes de presentarlos, cortar párrafos largos (idea → cuenta → resultado), gráficos chicos al costado con animaciones en bucle y paso a paso que avancen solos. Planes de Claude, GPT y Gemini en `07-apunte/03-plan-*.md`; consenso en `07-apunte/03-consenso.md`.
+
+- `anotada`: `.formula.anotada` con `\htmlClass{ta…th}{…}` y `<ul class="anotaciones">`; hover o toque enlaza término y explicación.
+- `mini` + `js/figuras/<tipo>.js` (`alto`, `duracion`, `estatico`, `dibujar`): figuras en canvas que corren solo en pantalla y respetan `prefers-reduced-motion`. Layout `.con-figura` y `.figuras-fila`.
+- `secuencia` reescrita: avanza sola según el largo del texto, pausa, volver y ▶▶; `data-guion` carga `js/guiones/<nombre>.js` (lcg, chi2, inversaEj11) con un gráfico sincronizado.
+- Poisson: controles con nombre y significado; se corrigió el estimador de la fracción (dividía por todas las corridas, ahora por las que tuvieron alguna llegada).
+- Antecedente 2023 (multiple choice justificado, tablas permitidas) en inicio, sin publicar el enunciado.
+- Pendiente para después del 4/12: retratos de fase de la T7 y flechas en el clasificador, parcial 2023 resuelto en bifurcaciones, guiones de rechazo (Ej. 14, T3) y Markov, figura de falta de memoria.

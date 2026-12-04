@@ -20,9 +20,25 @@
 <div data-widget="frontera"></div>
 
 <h2>El sistema</h2>
-<div class="formula destacada">$$\frac{d\mathbf x}{dt} = A\,\mathbf x + \mathbf b$$</div>
+<div class="formula anotada destacada" data-widget="anotada">
+  $$\htmlClass{ta}{\frac{d\mathbf x}{dt}} = \htmlClass{tb}{A}\,\htmlClass{tc}{\mathbf x} + \htmlClass{td}{\mathbf b}$$
+  <ul class="anotaciones">
+    <li data-t="ta"><span class="termino">$d\mathbf x/dt$</span>Qué tan rápido cambia el estado en este instante (no hay “pasos”).</li>
+    <li data-t="tc"><span class="termino">$\mathbf x$</span>El estado ahora.</li>
+    <li data-t="tb"><span class="termino">$A$</span>Cómo el estado actual empuja su propio cambio.</li>
+    <li data-t="td"><span class="termino">$\mathbf b$</span>Un empuje constante.</li>
+  </ul>
+</div>
 <p><strong>Equilibrio</strong>: donde la derivada se anula (nada cambia), $A\mathbf x^* + \mathbf b = 0 \Rightarrow \mathbf x^* = -A^{-1}\mathbf b$. Con $\mathbf y = \mathbf x - \mathbf x^*$ queda $\dot{\mathbf y} = A\mathbf y$, cuya solución es</p>
-<div class="formula">$$\mathbf y(t) = c_1 e^{\lambda_1 t}\mathbf e_1 + c_2 e^{\lambda_2 t}\mathbf e_2, \qquad |e^{\lambda t}| = e^{\operatorname{Re}(\lambda)\,t}$$</div>
+<div class="formula">$$\mathbf y(t) = c_1 e^{\lambda_1 t}\mathbf e_1 + c_2 e^{\lambda_2 t}\mathbf e_2$$</div>
+<p>Es la misma forma que en discreto, con $e^{\lambda t}$ en lugar de $\lambda^t$. Y lo que decide si crece o se apaga:</p>
+<div class="formula anotada" data-widget="anotada">
+  $$|e^{\htmlClass{ta}{\lambda} t}| = e^{\htmlClass{tb}{\operatorname{Re}(\lambda)}\,t}$$
+  <ul class="anotaciones">
+    <li data-t="ta"><span class="termino">$\lambda = a + bi$</span>El autovalor, que puede ser complejo.</li>
+    <li data-t="tb"><span class="termino">$\operatorname{Re}(\lambda) = a$</span>Su parte real: negativa → se apaga; positiva → explota. La parte imaginaria $b$ solo hace girar.</li>
+  </ul>
+</div>
 <p>La parte imaginaria solo hace girar ($e^{i\omega t}$ tiene módulo 1). Lo que crece o decrece es $e^{\operatorname{Re}(\lambda)t}$.</p>
 
 <div class="grilla dos">

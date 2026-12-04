@@ -21,8 +21,26 @@
 <p>Cada fila suma 1: desde un estado, a algún lado hay que ir. (La guía escribe $P_{21} = 0.1$; la fila no sumaría 1. Marcelo lo corrigió a 0.4 en la práctica del 28/9.)</p>
 
 <h2>¿Qué va a pasar en los próximos controles?</h2>
-<p>Si ahora está trabajando, ¿con qué probabilidad está trabajando dentro de 2 controles? Hay dos caminos: seguir bien dos veces ($0.95 \cdot 0.95$) o romperse y que la arreglen ($0.05 \cdot 0.4$). Total: $0.9025 + 0.02 = 0.9225$. Esa cuenta es una multiplicación de matrices. En general, el vector fila $\mathbf p(n)$ con la probabilidad de cada estado avanza así:</p>
-<div class="formula">$$\mathbf p(n) = \mathbf p(n-1)\,P = \mathbf p(0)\,P^n$$</div>
+<p>Si ahora está trabajando, ¿con qué probabilidad está trabajando dentro de 2 controles? Hay dos caminos que terminan en “trabajando”:</p>
+<div class="tabla-envoltura"><table>
+  <thead><tr><th>Camino</th><th>Cuenta</th><th>Probabilidad</th></tr></thead>
+  <tbody>
+    <tr><td>trabajando → trabajando → trabajando</td><td>$0.95 \cdot 0.95$</td><td>$0.9025$</td></tr>
+    <tr><td>trabajando → rota → trabajando</td><td>$0.05 \cdot 0.4$</td><td>$0.02$</td></tr>
+    <tr><td colspan="2"><strong>Total</strong> (se suman los caminos)</td><td><strong>$0.9225$</strong></td></tr>
+  </tbody>
+</table></div>
+<p>Multiplicar por cada flecha y sumar los caminos es exactamente multiplicar matrices. En general:</p>
+<div class="formula anotada" data-widget="anotada">
+  $$\htmlClass{ta}{\mathbf p(n)} = \htmlClass{tb}{\mathbf p(n-1)}\,\htmlClass{tc}{P} = \htmlClass{td}{\mathbf p(0)}\,\htmlClass{te}{P^n}$$
+  <ul class="anotaciones">
+    <li data-t="ta"><span class="termino">$\mathbf p(n)$</span>Vector fila: probabilidad de cada estado después de $n$ controles, por ejemplo $(0.9225,\ 0.0775)$.</li>
+    <li data-t="tb"><span class="termino">$\mathbf p(n-1)$</span>Las probabilidades un control antes.</li>
+    <li data-t="tc"><span class="termino">$P$</span>La matriz de un paso: fila = desde dónde, columna = hacia dónde.</li>
+    <li data-t="td"><span class="termino">$\mathbf p(0)$</span>Cómo arranca: $(1, 0)$ si ahora está trabajando.</li>
+    <li data-t="te"><span class="termino">$P^n$</span>$P$ multiplicada $n$ veces: su elemento $(i,j)$ es la probabilidad de ir de $i$ a $j$ en $n$ pasos.</li>
+  </ul>
+</div>
 <p>El elemento $(i,j)$ de $P^n$ es la probabilidad de ir de $i$ a $j$ en exactamente $n$ pasos (Chapman–Kolmogorov). El interactivo usa la cadena general de dos estados: $\alpha$ es la probabilidad de pasar de 0 a 1 y $\beta$ la de volver. El botón “Guía 3 · Ej. 4” carga la terminal.</p>
 
 <div data-widget="markov"></div>
@@ -34,7 +52,14 @@
 
 <h2>Comportamiento asintótico</h2>
 <p>La cadena de 2 estados de la <a href="#" data-material="t05" data-pagina="12">Teórica 5, p. 12</a> se resuelve con autovalores. $P$ siempre tiene el autovalor 1; el otro es $1-\alpha-\beta$:</p>
-<div class="formula">$$P^n = \frac{1}{\alpha+\beta}\begin{bmatrix}\beta & \alpha\\ \beta & \alpha\end{bmatrix} + \frac{(1-\alpha-\beta)^n}{\alpha+\beta}\begin{bmatrix}\alpha & -\alpha\\ -\beta & \beta\end{bmatrix}$$</div>
+<div class="formula anotada" data-widget="anotada">
+  $$P^n = \htmlClass{ta}{\frac{1}{\alpha+\beta}\begin{bmatrix}\beta & \alpha\\ \beta & \alpha\end{bmatrix}} + \htmlClass{tb}{(1-\alpha-\beta)^n}\,\htmlClass{tc}{\frac{1}{\alpha+\beta}\begin{bmatrix}\alpha & -\alpha\\ -\beta & \beta\end{bmatrix}}$$
+  <ul class="anotaciones">
+    <li data-t="ta"><span class="termino">Primer bloque</span>No depende de $n$: es hacia donde va la cadena (las dos filas iguales a $\pi$).</li>
+    <li data-t="tb"><span class="termino">$(1-\alpha-\beta)^n$</span>El segundo autovalor elevado a $n$: si su módulo es menor que 1, se achica en cada paso.</li>
+    <li data-t="tc"><span class="termino">Segundo bloque</span>Cuánto se aleja todavía del equilibrio: se va apagando.</li>
+  </ul>
+</div>
 <p>Si $|1-\alpha-\beta| &lt; 1$, el segundo término se va a cero y todas las filas tienden a $\pi = \left(\frac{\beta}{\alpha+\beta}, \frac{\alpha}{\alpha+\beta}\right)$, sin importar $\mathbf p(0)$.</p>
 <div class="aviso clave">
   <span class="titulo-aviso">Proposición (Teórica 5, p. 13)</span>

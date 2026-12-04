@@ -15,14 +15,27 @@
   <p>Es lo mismo que hicimos con la caja, sin tramos. La acumulada $F_X$ es una rampa que sube de 0 a 1. Sale un $U$ de la máquina: lo marcás en el eje vertical, caminás en horizontal hasta chocar con la rampa y bajás al eje de tiempos. Ahí está tu demora. Donde la rampa es <strong>empinada</strong> (densidad alta), un rango chico de tiempos cubre mucha altura: caen muchos valores. Donde es <strong>plana</strong>, caen pocos.</p>
 </div>
 
-<p>Probalo antes de ver las fórmulas: cada flecha naranja es un $U$ que rebota en la curva.</p>
+<p>Probalo antes de ver las fórmulas: cada flecha naranja es un $U$: se marca en el eje vertical, se busca la curva a esa altura y se baja al eje de $x$.</p>
 
 <div data-widget="inversa"></div>
 
 <h2>El método</h2>
 <p>Caminar en horizontal hasta la curva y bajar es <strong>leer la acumulada al revés</strong>: dado un $u$, buscar el $x$ con $F_X(x) = u$. Eso es la función inversa $F_X^{-1}$.</p>
-<div class="formula destacada">$$U \sim \mathcal U(0,1) \quad\Rightarrow\quad X = F_X^{-1}(U) \ \text{ tiene acumulada } F_X$$</div>
-<p>Por qué funciona, en una línea: $P(X \le x) = P(F_X^{-1}(U) \le x) = P(U \le F_X(x)) = F_X(x)$, porque $F_X$ es creciente y $P(U \le u) = u$ (la máquina no prefiere zonas).</p>
+<div class="formula anotada destacada" data-widget="anotada">
+  $$\htmlClass{ta}{X} = \htmlClass{tb}{F_X^{-1}}(\htmlClass{tc}{U})$$
+  <ul class="anotaciones">
+    <li data-t="tc"><span class="termino">$U$</span>El número de la máquina, uniforme entre 0 y 1: una <em>altura</em> en el eje vertical.</li>
+    <li data-t="tb"><span class="termino">$F_X^{-1}$</span>La acumulada leída al revés: de una altura a un valor de $x$.</li>
+    <li data-t="ta"><span class="termino">$X$</span>El valor generado. Sale con la densidad $f_X$ que queríamos.</li>
+  </ul>
+</div>
+<p>Por qué funciona, en tres renglones:</p>
+<ol class="pasos">
+  <li>$P(X \le x) = P(F_X^{-1}(U) \le x)$: reemplazamos $X$ por cómo la fabricamos.</li>
+  <li>$\phantom{P(X \le x)} = P(U \le F_X(x))$: aplicamos $F_X$ a los dos lados (es creciente, no da vuelta la desigualdad).</li>
+  <li>$\phantom{P(X \le x)} = F_X(x)$: porque la máquina no prefiere zonas, $P(U \le u) = u$.</li>
+</ol>
+<p>O sea, $X$ tiene exactamente la acumulada $F_X$.</p>
 <div class="aviso intuicion">
   <span class="titulo-aviso">La caja era un caso particular</span>
   <p>Con la regla “0–0.8 → 0 a 5 s, 0.8–1 → 6 a 15 s” la acumulada son dos rectas (una empinada y otra plana). Estirar cada tramo era exactamente aplicar $F^{-1}$ a esa acumulada.</p>
@@ -49,18 +62,24 @@
 </table></div>
 <p class="chico texto-2">Como $1-U$ también es uniforme, en la exponencial se puede usar $-\frac1\lambda\ln U$. La cátedra usa las dos.</p>
 
-<div data-widget="secuencia" data-titulo="Guía 1, ejercicio 11">
+<div data-widget="secuencia" data-titulo="Guía 1, ejercicio 11" data-guion="inversaEj11">
   <div class="paso-visual" data-titulo="¿Es densidad?">
-    <p>$f_X(x) = \frac54 x^{-2}$ en $1 &lt; x &lt; 5$ (la guía escribe $t^{-2}$, es la misma variable). Es positiva y $\int_1^5 \frac54 x^{-2}dx = \frac54\left[-\frac1x\right]_1^5 = \frac54\left(1 - \frac15\right) = 1$. ✓</p>
+    <p>$f_X(x) = \frac54 x^{-2}$ en $1 &lt; x &lt; 5$ (la guía escribe $t^{-2}$, es la misma variable).</p>
+    <p>Es positiva y el área da 1: $\int_1^5 \frac54 x^{-2}dx = \frac54\left(1 - \frac15\right) = 1$ ✓</p>
   </div>
   <div class="paso-visual" data-titulo="Acumulada">
+    <p>La acumulada es el área desde 1 hasta $x$ (lo sombreado):</p>
     <p>$F_X(x) = \int_1^x \frac54 t^{-2}dt = \frac54\left(1 - \frac1x\right)$ para $1 \le x \le 5$.</p>
   </div>
   <div class="paso-visual" data-titulo="Despejar">
-    <p>$u = \frac54\left(1-\frac1x\right) \Rightarrow 1 - \frac1x = \frac{4u}{5} \Rightarrow \frac1x = \frac{5-4u}{5} \Rightarrow \htmlClass{q-cambio}{x = \frac{5}{5-4u}}$.</p>
+    <p>Igualamos a una altura $u$ y despejamos $x$:</p>
+    <p>$u = \frac54\left(1-\frac1x\right)$</p>
+    <p>$1 - \frac1x = \frac{4u}{5} \;\Rightarrow\; \frac1x = \frac{5-4u}{5}$</p>
+    <p>$\htmlClass{q-cambio}{x = \frac{5}{5-4u}}$. Por ejemplo, $u = 0.5 \to x = 5/3 \approx 1.67$ (la flecha).</p>
   </div>
   <div class="paso-visual" data-titulo="Control">
-    <p>$u=0 \Rightarrow x=1$ y $u=1 \Rightarrow x=5$: recorre el soporte. Algoritmo: generar $U$, devolver $5/(5-4U)$.</p>
+    <p>$u=0 \Rightarrow x=1$ y $u=1 \Rightarrow x=5$: recorre justo el intervalo donde vive $X$ ✓</p>
+    <p><strong>Algoritmo:</strong> generar $U$, devolver $X = 5/(5-4U)$.</p>
   </div>
 </div>
 

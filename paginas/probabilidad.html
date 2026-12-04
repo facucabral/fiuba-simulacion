@@ -1,7 +1,7 @@
 <header class="encabezado">
   <span class="antetitulo">1 · Introducción · Práctica 1 y Guía 0</span>
   <h1>Probabilidad <em>para simular</em></h1>
-  <p class="bajada">Ponemos nombre a lo que ya hicimos con la caja. Si ya manejás probabilidad, leé solo los recuadros de conexión y seguí.</p>
+  <p class="bajada">Ponemos nombre a lo que ya hicimos con la caja. Cada fórmula viene con su dibujo y con lo que significa cada parte: pasá el mouse (o tocá) sobre un término para ver qué es.</p>
 </header>
 
 <div class="hilo-entrada">
@@ -10,54 +10,157 @@
   <p class="pregunta-hoy">¿Qué es exactamente cada pieza que usamos, y por qué promediar muchos casos funciona?</p>
 </div>
 
-<div class="aviso tierra">
-  <span class="titulo-aviso">Bajada a tierra</span>
-  <p>Cada cliente inventado tiene dos “datos sorpresa”: cómo paga y cuánto tarda. Antes de que llegue no los sabés, pero sabés qué valores son posibles y qué tan seguido sale cada uno. Eso es una <strong>variable aleatoria</strong>: una cantidad cuyo valor depende del azar, de la que conocemos sus probabilidades.</p>
-</div>
-
 <h2>Dos tipos de sorpresa</h2>
-<div class="grilla dos">
-  <div class="tarjeta">
-    <h3>Discreta: cómo paga</h3>
-    <p>Toma valores sueltos que se pueden contar: efectivo o transferencia. Se describe con la probabilidad de cada valor:</p>
-    <p>$P(\text{efectivo}) = 0.8$, $\;P(\text{transferencia}) = 0.2$, que suman 1.</p>
+<div class="con-figura">
+  <div>
+    <p>Cada cliente inventado trae dos <strong>datos sorpresa</strong>: cómo paga y cuánto tarda. Antes de que llegue no los sabemos, pero sí sabemos qué valores son posibles y qué tan seguido sale cada uno. Una cantidad así se llama <strong>variable aleatoria</strong>. Se escribe con mayúscula: $X$ = “la demora del próximo cliente”.</p>
+    <p>En la figura, cada puntito es un cliente. Cae dos veces, porque da los dos datos a la vez:</p>
+    <ul>
+      <li><strong>Arriba, discreta.</strong> “Cómo paga” solo puede valer <em>efectivo</em> o <em>transferencia</em>: valores sueltos que se pueden contar. Los puntos se apilan en dos cajas y la altura de cada pila es su probabilidad: $0.8$ y $0.2$.</li>
+      <li><strong>Abajo, continua.</strong> “Cuánto tarda” puede ser cualquier número entre 0 y 15 s: 3.27, 3.271… Los puntos caen sobre una recta. Nunca caen dos exactamente en el mismo lugar, así que preguntar por un valor exacto no tiene sentido (su probabilidad es 0). Lo que sí tiene sentido es un <strong>intervalo</strong>: “entre 2 y 4 segundos”.</li>
+    </ul>
   </div>
-  <div class="tarjeta">
-    <h3>Continua: cuánto tarda</h3>
-    <p>Puede ser cualquier número de un rango (3.27 s, 3.271 s…). La probabilidad de un valor exacto es 0; lo que tiene sentido es la probabilidad de un <strong>intervalo</strong>: “entre 2 y 4 segundos”.</p>
-  </div>
+  <figure class="figura" data-widget="mini" data-tipo="puntitos">
+    <figcaption><b>Un cliente, dos datos.</b> Azul: paga en efectivo y tarda 0–5 s. Violeta: transferencia, 6–15 s. Tocá la figura para pausarla.</figcaption>
+  </figure>
 </div>
 
-<h2>Densidad: dónde se amontonan los valores</h2>
-<p>En el interactivo, los tiempos de efectivo caían apretados entre 0 y 5 s, y los de transferencia, desparramados entre 6 y 15. La <strong>densidad</strong> $f_X(x)$ dibuja exactamente eso: es alta donde los valores se amontonan y baja donde son raros. La probabilidad de un intervalo es el <strong>área</strong> bajo la densidad en ese intervalo, y el área total es 1.</p>
+<h2>Densidad: el contorno de la pila</h2>
+<p>Al final de la animación aparece una línea naranja sobre la pila de abajo. Esa es la <strong>densidad</strong> $f_X(x)$: el contorno que tendría la pila con infinitos clientes. Es alta donde los valores se amontonan (efectivo, 0–5 s) y baja donde son raros (transferencia, 6–15 s).</p>
+<p>La regla para leerla: <strong>la probabilidad de un intervalo es el área bajo la densidad en ese intervalo</strong>. Toda el área junta vale 1 (algún tiempo tiene que salir).</p>
 <div class="aviso intuicion">
   <span class="titulo-aviso">Con la caja</span>
-  <p>Efectivo: 80 % de probabilidad repartida en 5 segundos → altura $0.8/5 = 0.16$. Transferencia: 20 % repartido en 9 segundos → altura $0.2/9 \approx 0.022$. Dos “escalones”: alto y angosto, bajo y ancho. Las áreas son $0.8$ y $0.2$.</p>
+  <p><strong>Efectivo:</strong> 80 % de probabilidad repartida en 5 segundos → altura $0.8 / 5 = 0.16$.</p>
+  <p><strong>Transferencia:</strong> 20 % repartido en 9 segundos → altura $0.2 / 9 \approx 0.022$.</p>
+  <p><strong>¿Probabilidad de tardar entre 2 y 4 s?</strong> Es un rectángulo: ancho $2$ s × alto $0.16$ = $0.32$.</p>
 </div>
 
-<h2>Acumulada: la recta 0–1 leída al revés</h2>
-<p>La <strong>acumulada</strong> $F_X(x) = P(X \le x)$ responde: “¿qué fracción de clientes tarda <em>como mucho</em> $x$ segundos?”. Va de 0 a 1 y siempre sube. En la caja: $F(5) = 0.8$ (el 80 % ya terminó a los 5 s) y $F(15) = 1$.</p>
-<p>Y acá está la conexión clave: <strong>lo que hicimos en la simulación fue recorrer la acumulada al revés</strong>. Sale $U = 0.8$ en la máquina → buscamos el tiempo donde la acumulada vale 0.8 → 5 segundos. Eso, formalizado, va a ser la <a href="#/inversa">transformada inversa</a>.</p>
-<div class="formula">$$F_X(x) = P(X \le x), \qquad f_X(x) = F_X'(x), \qquad P(a &lt; X \le b) = F_X(b) - F_X(a)$$</div>
+<h2>Acumulada: cuánto ya terminó</h2>
+<div class="con-figura">
+  <div>
+    <p>La <strong>acumulada</strong> responde una sola pregunta: <em>¿qué fracción de clientes tarda como mucho $x$ segundos?</em></p>
+    <div class="formula anotada" data-widget="anotada">
+      $$\htmlClass{ta}{F_X(x)} = \htmlClass{tb}{P(}\htmlClass{tc}{X} \le \htmlClass{td}{x}\htmlClass{tb}{)}$$
+      <ul class="anotaciones">
+        <li data-t="ta"><span class="termino">$F_X(x)$</span>La acumulada en $x$: un número entre 0 y 1.</li>
+        <li data-t="tb"><span class="termino">$P(\;\cdot\;)$</span>“Probabilidad de que pase lo de adentro”.</li>
+        <li data-t="tc"><span class="termino">$X$ (mayúscula)</span>La demora del cliente: todavía no la sabemos.</li>
+        <li data-t="td"><span class="termino">$x$ (minúscula)</span>Un tiempo fijo que elegimos mirar, por ejemplo 5 s.</li>
+      </ul>
+    </div>
+    <p>En la figura, un cursor recorre los segundos. Arriba se pinta el área de la densidad hasta el cursor; abajo, <strong>esa área es la altura de la curva</strong>. A los 5 s ya terminó el 80 %: $F(5) = 0.8$. Entre 5 y 6 s la curva queda plana porque ahí no termina nadie. A los 15 s terminaron todos: $F(15) = 1$.</p>
+  </div>
+  <figure class="figura" data-widget="mini" data-tipo="acumulada">
+    <figcaption><b>Arriba el área, abajo su valor.</b> Al final, el camino al revés: de una altura $U$ a un tiempo.</figcaption>
+  </figure>
+</div>
 
-<h2>Esperanza y varianza: el centro y el desparramo</h2>
-<ul>
-  <li><strong>Esperanza</strong> $E[X]$: el promedio a la larga. En la caja: $0.8 \cdot 2.5 + 0.2 \cdot 10.5 = 4.1$ segundos por cobro (cada grupo aporta su tiempo medio por su probabilidad).</li>
-  <li><strong>Varianza</strong> $\operatorname{Var}(X) = E[X^2] - E[X]^2$: cuánto se desparraman los valores alrededor del promedio.</li>
-</ul>
-<p>Discreta: $E[X] = \sum_k k\,p_X(k)$. Continua: $E[X] = \int x\,f_X(x)\,dx$.</p>
+<p>De esa misma idea salen dos cuentas que se usan todo el tiempo. Mirá cada una por separado:</p>
+<div class="grilla dos">
+  <div class="formula anotada" data-widget="anotada">
+    $$\htmlClass{ta}{P(a < X \le b)} = \htmlClass{tb}{F_X(b)} - \htmlClass{tc}{F_X(a)}$$
+    <ul class="anotaciones">
+      <li data-t="ta"><span class="termino">$P(a &lt; X \le b)$</span>Probabilidad de terminar entre $a$ y $b$ segundos.</li>
+      <li data-t="tb"><span class="termino">$F_X(b)$</span>Los que terminaron antes de $b$…</li>
+      <li data-t="tc"><span class="termino">$F_X(a)$</span>…menos los que ya habían terminado antes de $a$.</li>
+    </ul>
+  </div>
+  <div class="formula anotada" data-widget="anotada">
+    $$\htmlClass{ta}{f_X(x)} = \htmlClass{tb}{F_X'(x)}$$
+    <ul class="anotaciones">
+      <li data-t="ta"><span class="termino">$f_X(x)$</span>La densidad: qué tan amontonados están los valores cerca de $x$.</li>
+      <li data-t="tb"><span class="termino">$F_X'(x)$</span>La pendiente de la acumulada. Donde $F$ sube rápido, termina mucha gente: densidad alta.</li>
+    </ul>
+  </div>
+</div>
+<p>Ejemplo: $P(2 &lt; X \le 4) = F(4) - F(2) = 0.64 - 0.32 = 0.32$. Es el mismo rectángulo de antes, calculado con la acumulada.</p>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Lo que hicimos en la simulación, al revés</span>
+  <p>La acumulada va de <strong>un tiempo a una altura</strong>: “a los 5 s terminó el 0.8”. En la caja hicimos lo contrario: salía $U = 0.6$ de la máquina y buscábamos <strong>qué tiempo corresponde a esa altura</strong> (3.75 s). Recorrer la acumulada al revés va a tener nombre propio: <a href="#/inversa">transformada inversa</a>.</p>
+</div>
+
+<h2>Esperanza: el punto de equilibrio</h2>
+<div class="con-figura">
+  <div>
+    <p>La <strong>esperanza</strong> $E[X]$ es el promedio a la larga: si simulás muchísimos clientes y promediás sus demoras, te da $E[X]$.</p>
+    <p>Una forma de verla: poné cada valor sobre una regla con un peso igual a su probabilidad. $E[X]$ es el punto donde la regla queda en equilibrio. En la caja, 8 de cada 10 clientes tardan 2.5 s en promedio y 2 de cada 10 tardan 10.5 s. El equilibrio queda en 4.1 s, más cerca de los muchos que de los pocos.</p>
+  </div>
+  <figure class="figura" data-widget="mini" data-tipo="esperanza">
+    <figcaption><b>Balancín.</b> El apoyo se corre hasta que la regla queda horizontal: ese punto es $E[X]$.</figcaption>
+  </figure>
+</div>
+
+<p>La cuenta cambia según el tipo de variable, pero la idea es la misma: <strong>cada valor multiplicado por qué tan probable es, todo sumado</strong>.</p>
+<figure class="figura" data-widget="mini" data-tipo="sumaIntegral">
+  <figcaption><b>Discreta suma, continua integra.</b> Con pocos valores se suman barras. Con infinitos valores se cortan rebanadas cada vez más finas y la suma se vuelve un área: eso es la integral.</figcaption>
+</figure>
+<div class="grilla dos">
+  <div class="formula anotada" data-widget="anotada">
+    $$E[X] = \htmlClass{ta}{\sum_k} \htmlClass{tb}{x_k} \, \htmlClass{tc}{p_X(x_k)}$$
+    <ul class="anotaciones">
+      <li data-t="ta"><span class="termino">$\sum_k$</span>Sumar sobre todos los valores posibles (discreta).</li>
+      <li data-t="tb"><span class="termino">$x_k$</span>Cada valor posible: 2.5 s, 10.5 s.</li>
+      <li data-t="tc"><span class="termino">$p_X(x_k)$</span>Su probabilidad: 0.8, 0.2.</li>
+    </ul>
+  </div>
+  <div class="formula anotada" data-widget="anotada">
+    $$E[X] = \htmlClass{ta}{\int} \htmlClass{tb}{x} \, \htmlClass{tc}{f_X(x)\,dx}$$
+    <ul class="anotaciones">
+      <li data-t="ta"><span class="termino">$\int$</span>La “suma” de infinitas rebanadas (continua).</li>
+      <li data-t="tb"><span class="termino">$x$</span>El valor de cada rebanada.</li>
+      <li data-t="tc"><span class="termino">$f_X(x)\,dx$</span>La probabilidad de esa rebanada: alto × ancho (finito).</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Varianza: cuánto se desparrama</h2>
+<div class="con-figura">
+  <div>
+    <p>Dos cajas pueden tener el mismo promedio y comportarse muy distinto: en una todos tardan casi lo mismo, en otra hay cobros cortísimos y larguísimos. La <strong>varianza</strong> mide ese desparramo: tomá la distancia de cada valor al promedio, elevala al cuadrado (así las de la izquierda no restan) y promediá.</p>
+    <div class="formula anotada" data-widget="anotada">
+      $$\operatorname{Var}(X) = \htmlClass{ta}{E}\big[(\htmlClass{tb}{X - \mu})^{\htmlClass{tc}{2}}\big]$$
+      <ul class="anotaciones">
+        <li data-t="tb"><span class="termino">$X - \mu$</span>Distancia de un valor al promedio $\mu = E[X]$.</li>
+        <li data-t="tc"><span class="termino">$(\;)^2$</span>Al cuadrado: todas positivas, y las grandes pesan más.</li>
+        <li data-t="ta"><span class="termino">$E[\;\cdot\;]$</span>Promedio de esas distancias al cuadrado.</li>
+      </ul>
+    </div>
+    <p>Se mide en unidades al cuadrado (s²). Su raíz, el <strong>desvío</strong> $\sigma = \sqrt{\operatorname{Var}(X)}$, vuelve a segundos: “cuánto se aleja un cobro típico del promedio”. Para calcularla a mano suele ser más corto $\operatorname{Var}(X) = E[X^2] - E[X]^2$.</p>
+  </div>
+  <figure class="figura" data-widget="mini" data-tipo="varianza">
+    <figcaption><b>Misma media, distinto desparramo.</b> Cada raya es una distancia al promedio (naranja). Arriba son cortas: varianza chica.</figcaption>
+  </figure>
+</div>
 
 <h2>Por qué promediar funciona</h2>
-<p>En la simulación vimos que con pocos clientes la proporción “bailaba” y con muchos se quedaba quieta cerca de 80 %. Son dos resultados:</p>
-<div class="grilla dos">
-  <div class="tarjeta"><h3>Ley de los grandes números</h3><p>El promedio de muchas repeticiones independientes se acerca al valor esperado. Por eso Monte Carlo da la respuesta correcta si simulás lo suficiente.</p></div>
-  <div class="tarjeta"><h3>Teorema central del límite</h3><p>La suma (o el promedio) de muchas variables independientes se parece a una normal, sea cual sea la distribución original.</p></div>
+<p>En la caja vimos que con pocos clientes la proporción “bailaba” y con muchos se quedaba quieta. Son dos resultados distintos, uno sobre <em>a dónde</em> va el promedio y otro sobre <em>cómo</em> baila.</p>
+<div class="figuras-fila">
+  <figure class="figura" data-widget="mini" data-tipo="lgn">
+    <figcaption><b>Ley de los grandes números.</b> Tres simulaciones distintas. Cada curva es el promedio de las demoras hasta ese cliente. Todas terminan pegadas a 4.1 s.</figcaption>
+  </figure>
+  <figure class="figura" data-widget="mini" data-tipo="tcl">
+    <figcaption><b>Teorema central del límite.</b> Repetimos muchas tandas de $n$ clientes y anotamos el promedio de cada tanda. Con $n$ grande los promedios forman una campana (normal) alrededor de 4.1 s.</figcaption>
+  </figure>
 </div>
-<div class="formula">$$\frac{\sum_{i=1}^n X_i - n\mu}{\sigma\sqrt n} \xrightarrow{n\to\infty} \mathcal N(0,1) \qquad\Rightarrow\qquad \text{error de Monte Carlo} \approx \frac{\sigma}{\sqrt n}$$</div>
-<p>Consecuencia práctica: el error baja como $1/\sqrt n$. Para ganar <strong>una cifra decimal</strong> de precisión hay que simular <strong>100 veces más</strong> casos.</p>
+<ul>
+  <li><strong>Ley de los grandes números:</strong> el promedio de muchas repeticiones independientes se acerca a $E[X]$. Por eso Monte Carlo da la respuesta correcta si simulás lo suficiente.</li>
+  <li><strong>Teorema central del límite:</strong> el promedio de muchas variables independientes tiene forma de campana, sea cual sea la forma original (la caja tiene dos escalones y aun así sale campana).</li>
+</ul>
+<p>Juntando los dos sale cuánto error tiene una simulación. Llamemos $\bar X_n$ al promedio de los $n$ clientes simulados:</p>
+<div class="formula anotada" data-widget="anotada">
+  $$\htmlClass{ta}{\bar X_n} = \frac{\htmlClass{tb}{X_1 + X_2 + \dots + X_n}}{\htmlClass{tc}{n}} \qquad \text{error típico} \approx \frac{\htmlClass{td}{\sigma}}{\sqrt{\htmlClass{tc}{n}}}$$
+  <ul class="anotaciones">
+    <li data-t="ta"><span class="termino">$\bar X_n$</span>El promedio que da la simulación (la estimación).</li>
+    <li data-t="tb"><span class="termino">$X_1, \dots, X_n$</span>La demora de cada cliente simulado.</li>
+    <li data-t="tc"><span class="termino">$n$</span>Cuántos clientes simulamos.</li>
+    <li data-t="td"><span class="termino">$\sigma$</span>El desvío de un cobro (lo de la sección anterior).</li>
+  </ul>
+</div>
+<p>En palabras: el baile del promedio alrededor del valor real (el ancho de la campana de la derecha) se achica como $1/\sqrt n$. Para que el error baje a la mitad hay que simular <strong>4 veces más</strong> clientes; para que baje 10 veces, <strong>100 veces más</strong>.</p>
 
 <h2>Las distribuciones que van a aparecer</h2>
-<p>No hace falta memorizarlas ahora; cada una aparece cuando la necesitemos. Esta tabla queda para consulta.</p>
+<p>No hace falta memorizarlas ahora; cada una aparece cuando la necesitemos y ahí se explica. Esta tabla queda para consulta.</p>
 <div class="tabla-envoltura"><table>
   <thead><tr><th>Distribución</th><th>Probabilidad / densidad</th><th>Media</th><th>Varianza</th><th>Para qué la usamos</th></tr></thead>
   <tbody>
@@ -65,24 +168,26 @@
     <tr><td>Bernoulli($p$)</td><td>$P(1)=p$</td><td>$p$</td><td>$p(1-p)$</td><td>Un sí/no: ¿paga por transferencia?</td></tr>
     <tr><td>Binomial($n,p$)</td><td>$\binom nk p^k(1-p)^{n-k}$</td><td>$np$</td><td>$np(1-p)$</td><td>Cuántos de $n$ clientes pagan por transferencia</td></tr>
     <tr><td>Geométrica($p$)</td><td>$(1-p)^{k-1}p$</td><td>$\frac1p$</td><td>$\frac{1-p}{p^2}$</td><td>Cuántos intentos hasta el primer éxito</td></tr>
-    <tr><td>Poisson($\mu$)</td><td>$\frac{\mu^k}{k!}e^{-\mu}$</td><td>$\mu$</td><td>$\mu$</td><td>Cuántos clientes llegan en una hora</td></tr>
-    <tr><td>Exponencial($\lambda$)</td><td>$\lambda e^{-\lambda x}$</td><td>$\frac1\lambda$</td><td>$\frac1{\lambda^2}$</td><td>Cuánto pasa entre un cliente y el siguiente</td></tr>
-    <tr><td>Normal($\mu,\sigma^2$)</td><td>$\frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$</td><td>$\mu$</td><td>$\sigma^2$</td><td>Promedios de muchas cosas (TCL)</td></tr>
+    <tr><td>Poisson($\mu$)</td><td>$\frac{\mu^k}{k!}e^{-\mu}$</td><td>$\mu$</td><td>$\mu$</td><td>Cuántos clientes llegan en una hora (<a href="#/poisson">3.1</a>)</td></tr>
+    <tr><td>Exponencial($\lambda$)</td><td>$\lambda e^{-\lambda x}$</td><td>$\frac1\lambda$</td><td>$\frac1{\lambda^2}$</td><td>Cuánto pasa entre un cliente y el siguiente (<a href="#/poisson">3.1</a>)</td></tr>
+    <tr><td>Normal($\mu,\sigma^2$)</td><td>$\frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$</td><td>$\mu$</td><td>$\sigma^2$</td><td>Promedios de muchas cosas (la campana de arriba)</td></tr>
   </tbody>
 </table></div>
 
 <h2>Condicional e independencia</h2>
-<div class="formula">$$P(A\mid B) = \frac{P(A\cap B)}{P(B)}, \qquad A, B \text{ independientes} \iff P(A\cap B) = P(A)P(B)$$</div>
-<p>En nuestra simulación suponemos que cada cliente es <strong>independiente</strong> del anterior: que uno pague por transferencia no cambia lo que hace el siguiente. Cuando eso deje de ser cierto vamos a necesitar <a href="#/markov">cadenas de Markov</a>.</p>
-
-<div class="aviso parcial">
-  <span class="titulo-aviso">Ojo en el parcial</span>
-  <p>Exponencial: $\lambda$ es una tasa (cuántos por segundo) y $1/\lambda$ es el tiempo medio. Poisson: media = varianza. Son las dos confusiones que más arrastran errores a los temas siguientes.</p>
+<div class="formula anotada" data-widget="anotada">
+  $$\htmlClass{ta}{P(A\mid B)} = \frac{\htmlClass{tb}{P(A\cap B)}}{\htmlClass{tc}{P(B)}}$$
+  <ul class="anotaciones">
+    <li data-t="ta"><span class="termino">$P(A\mid B)$</span>Probabilidad de $A$ sabiendo que ya pasó $B$.</li>
+    <li data-t="tb"><span class="termino">$P(A\cap B)$</span>Probabilidad de que pasen las dos cosas.</li>
+    <li data-t="tc"><span class="termino">$P(B)$</span>Nos quedamos solo con los casos donde pasó $B$.</li>
+  </ul>
 </div>
+<p>$A$ y $B$ son <strong>independientes</strong> si saber uno no cambia el otro: $P(A\mid B) = P(A)$, o lo que es lo mismo, $P(A\cap B) = P(A)\,P(B)$. En nuestra simulación suponemos que cada cliente es independiente del anterior: que uno pague por transferencia no cambia lo que hace el siguiente. Cuando eso deje de ser cierto vamos a necesitar <a href="#/markov">cadenas de Markov</a>.</p>
 
 <div class="hilo-salida">
   <span class="etiqueta-hilo">Qué nos llevamos</span>
-  <p>Variable aleatoria, densidad (dónde se amontonan los valores), acumulada (la recta 0–1 leída al revés) y por qué promediar muchos casos converge al valor real.</p>
+  <p>Variable aleatoria (discreta o continua), densidad (el contorno de la pila; área = probabilidad), acumulada (cuánto ya terminó; leída al revés es la simulación), esperanza (equilibrio), varianza (desparramo) y por qué el promedio de muchos casos converge con error $\sigma/\sqrt n$.</p>
   <span class="etiqueta-hilo" style="margin-top:10px">Lo que queda pendiente</span>
   <p>Todo se apoya en “una máquina que tira números al azar entre 0 y 1”. Pero una computadora no tira dados: hace cuentas. ¿De dónde salen esos números?</p>
   <a class="siguiente-hilo" href="#/generadores">→ Generadores pseudoaleatorios</a>

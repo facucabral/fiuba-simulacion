@@ -12,7 +12,7 @@
 
 <div class="aviso tierra">
   <span class="titulo-aviso">Bajada a tierra</span>
-  <p>Ya lo hiciste sin saberlo. La recta de 0 a 1 es una regla de un metro: pintás un tramo por cada opción, del largo de su probabilidad, y tirás un dardo al azar. El color donde cae es el resultado. Si mañana aparece el pago con débito, solo hay que pintar un tramo más.</p>
+  <p>Ya lo hiciste sin saberlo. La recta de 0 a 1 es una regla de un metro: pintás un tramo por cada opción, del largo de su probabilidad, y sacás un número $U$ al azar. El tramo donde cae es el resultado. Si mañana aparece el pago con débito, solo hay que pintar un tramo más.</p>
 </div>
 
 <h2>Con tres formas de pago</h2>
@@ -31,20 +31,53 @@
 
 <h2>La receta: el método del intervalo</h2>
 <p>Si $X$ toma los valores $x_1, x_2, \dots$ con probabilidades $p_1, p_2, \dots$, se arman las acumuladas $F_k = p_1 + \dots + p_k$ y:</p>
-<div class="formula destacada">$$X = x_k \quad \text{si} \quad F_{k-1} &lt; U \le F_k \qquad (F_0 = 0)$$</div>
+<div class="formula anotada destacada" data-widget="anotada">
+  $$X = \htmlClass{ta}{x_k} \quad \text{si} \quad \htmlClass{tb}{F_{k-1}} &lt; \htmlClass{tc}{U} \le \htmlClass{td}{F_k} \qquad (F_0 = 0)$$
+  <ul class="anotaciones">
+    <li data-t="tc"><span class="termino">$U$</span>El número que sale de la máquina, entre 0 y 1.</li>
+    <li data-t="tb"><span class="termino">$F_{k-1}$</span>Borde izquierdo del tramo $k$: las probabilidades sumadas hasta la opción anterior.</li>
+    <li data-t="td"><span class="termino">$F_k$</span>Borde derecho: sumando también la opción $k$.</li>
+    <li data-t="ta"><span class="termino">$x_k$</span>El resultado: la opción cuyo tramo contiene a $U$.</li>
+  </ul>
+</div>
 <p>Para ganar velocidad conviene ordenar los valores de mayor a menor probabilidad: el más frecuente se encuentra en la primera comparación.</p>
 
 <h2>Urnas y monedas (Guía 1, Ej. 7 y 8)</h2>
-<p>Antes de las computadoras, la “máquina” era una urna con bolas o una moneda. Las guías piden demostrar que con eso se puede simular cualquier experimento discreto:</p>
-<div class="grilla dos">
-  <div class="tarjeta">
-    <h3>Urna</h3>
-    <p>$p = (\tfrac13, \tfrac15, \tfrac14, \tfrac17, p_5)$. Denominador común: $\text{mcm}(3,5,4,7) = 420$. Bolas: $140, 84, 105, 60$ y $p_5 = 1 - \tfrac{389}{420} = \tfrac{31}{420}$ → 31 bolas. Total 420. Con probabilidades racionales siempre se puede.</p>
+<p>Antes de las computadoras, la “máquina de números” era una urna con bolitas o una moneda. Las guías piden mostrar que con eso alcanza para simular cualquier experimento discreto.</p>
+
+<h3>La urna (Ej. 7)</h3>
+<div class="con-figura">
+  <div>
+    <p><strong>Qué se pide:</strong> armar una urna para sacar 5 resultados con probabilidades $\tfrac13, \tfrac15, \tfrac14, \tfrac17$ y la que falte.</p>
+    <p><strong>Idea:</strong> si cada bolita es igual de probable, la probabilidad de un color es <em>bolitas de ese color ÷ total</em>. Hay que convertir cada fracción en una cantidad entera de bolitas.</p>
+    <p><strong>Cuenta:</strong></p>
+    <ol class="pasos">
+      <li>Denominador común: $\text{mcm}(3, 5, 4, 7) = 420$ bolitas en total.</li>
+      <li>Cada fracción pasada a 420: $\tfrac{140}{420}, \tfrac{84}{420}, \tfrac{105}{420}, \tfrac{60}{420}$.</li>
+      <li>La que falta, por complemento: $420 - 389 = 31$ bolitas, o sea $p_5 = \tfrac{31}{420}$.</li>
+    </ol>
+    <p><strong>Resultado:</strong> con probabilidades racionales siempre se puede armar la urna.</p>
   </div>
-  <div class="tarjeta">
-    <h3>Moneda con rechazo</h3>
-    <p>Tres tiradas dan un número binario de 0 a 7. Se acepta si está en $\{0,\dots,5\}$: probabilidad $\tfrac68 = \tfrac34$. Cada valor aceptado tiene probabilidad $\frac{1/8}{3/4} = \tfrac16$: equiprobables. Es la primera aparición de una idea que vuelve más adelante: <em>tirar y descartar</em>.</p>
+  <figure class="figura" data-widget="mini" data-tipo="urna">
+    <figcaption><b>La urna como una barra.</b> Cada color ocupa tantas bolitas como su probabilidad × 420.</figcaption>
+  </figure>
+</div>
+
+<h3>Un dado con una moneda (Ej. 8)</h3>
+<div class="con-figura">
+  <div>
+    <p><strong>Qué se pide:</strong> simular un dado (6 caras equiprobables) tirando una moneda.</p>
+    <p><strong>Idea:</strong> tres tiradas dan 8 resultados igual de probables (cada uno $\tfrac18$), que se leen como números binarios de 0 a 7. Sobran dos: <strong>se descartan y se vuelve a tirar</strong>.</p>
+    <p><strong>Cuenta:</strong></p>
+    <ol class="pasos">
+      <li>Se acepta si salió 0 a 5: probabilidad $\tfrac68 = \tfrac34$ por intento.</li>
+      <li>Sabiendo que se aceptó, cada número tiene $\dfrac{1/8}{6/8} = \tfrac16$.</li>
+    </ol>
+    <p><strong>Resultado:</strong> las 6 caras quedan equiprobables. Esta idea, <em>generar y descartar lo que no sirve</em>, vuelve en <a href="#/rechazo">aceptación y rechazo</a>.</p>
   </div>
+  <figure class="figura" data-widget="mini" data-tipo="arbolMoneda">
+    <figcaption><b>Árbol de 3 tiradas.</b> 8 hojas de $\tfrac18$; las dos últimas se tachan y se vuelve a tirar.</figcaption>
+  </figure>
 </div>
 
 <h2>Binomial: cuántos de $n$ clientes pagan por transferencia (Guía 1, Ej. 17)</h2>

@@ -26,13 +26,35 @@
   <p>El tiempo <strong>entre llegadas</strong> (cuándo viene el próximo cliente) no tiene nada que ver con la <strong>duración del cobro</strong> (cuánto tarda en la caja), que es lo que simulamos en los temas anteriores. Son dos variables distintas del mismo modelo.</p>
 </div>
 
-<p>En el interactivo, cada punto es una llegada. Mirá una realización, después simulá 500 y fijate cómo queda el histograma de “cuántos llegaron”.</p>
+<p>En el interactivo miramos la puerta durante $T$ minutos. Qué hace cada control:</p>
+<ul>
+  <li><strong>$\lambda_1$ (puerta principal, azul):</strong> cuántos clientes entran por minuto <em>en promedio</em>. Con $\lambda_1 = 2$ entran 2 por minuto en promedio, pero en momentos al azar: a veces 0, a veces 4.</li>
+  <li><strong>$\lambda_2$ (segunda puerta, violeta):</strong> lo mismo para otra puerta. En 0 está cerrada. Sirve para ver qué pasa al <em>juntar</em> dos flujos (más abajo).</li>
+  <li><strong>$T$:</strong> cuántos minutos miramos. Cambia el largo de la línea de tiempo.</li>
+</ul>
+<p>Arriba ves <strong>una</strong> observación: cada punto es un cliente. Abajo, al tocar “+500 veces”, repetimos la observación 500 veces y contamos cuántos entraron en cada una: las barras son qué proporción de observaciones tuvo 0, 1, 2… clientes, y los puntos negros son lo que predice la fórmula de Poisson.</p>
 
 <div data-widget="poisson"></div>
 
 <h2>Cómo se simulan las llegadas</h2>
 <p>Si los clientes llegan sin ponerse de acuerdo y a ritmo parejo, el tiempo entre una llegada y la siguiente es <strong>exponencial</strong> con tasa $\lambda$ (clientes por unidad de tiempo):</p>
-<div class="formula">$$T_i \sim \text{Exp}(\lambda): \quad f(t) = \lambda e^{-\lambda t},\quad P(T &gt; t) = e^{-\lambda t},\quad E[T] = \tfrac1\lambda$$</div>
+<div class="grilla dos">
+  <div class="formula anotada" data-widget="anotada">
+    $$f(t) = \htmlClass{ta}{\lambda}\, e^{-\htmlClass{ta}{\lambda} \htmlClass{tb}{t}}$$
+    <ul class="anotaciones">
+      <li data-t="ta"><span class="termino">$\lambda$</span>Ritmo: clientes por minuto (una <em>tasa</em>).</li>
+      <li data-t="tb"><span class="termino">$t$</span>Minutos que pasan entre un cliente y el siguiente.</li>
+    </ul>
+  </div>
+  <div class="formula anotada" data-widget="anotada">
+    $$\htmlClass{ta}{P(T_i &gt; t)} = \htmlClass{tb}{e^{-\lambda t}}, \qquad \htmlClass{tc}{E[T_i] = \tfrac1\lambda}$$
+    <ul class="anotaciones">
+      <li data-t="ta"><span class="termino">$P(T_i &gt; t)$</span>Probabilidad de esperar más de $t$ minutos al próximo cliente.</li>
+      <li data-t="tb"><span class="termino">$e^{-\lambda t}$</span>Cae rápido: esperas largas son raras.</li>
+      <li data-t="tc"><span class="termino">$1/\lambda$</span>Espera promedio. Ritmo 2 por minuto → medio minuto entre clientes.</li>
+    </ul>
+  </div>
+</div>
 <p>Y ya sabemos generarla con la <a href="#/inversa">transformada inversa</a>: $T_i = -\frac1\lambda\ln U_i$. El algoritmo es sumar interarribos: la primera llegada en $T_1$, la segunda en $T_1 + T_2$, y así. El tiempo hasta la $n$-ésima llegada es la suma de $n$ exponenciales (Erlang), con media $n/\lambda$.</p>
 <div class="aviso parcial">
   <span class="titulo-aviso">λ contra 1/λ</span>
@@ -41,7 +63,17 @@
 
 <h2>Contar llegadas: el proceso de Poisson</h2>
 <p>Si los interarribos son exponenciales, la cantidad de llegadas en una ventana de largo $\tau$ sigue una distribución de <strong>Poisson</strong> de media $\lambda\tau$. Es la línea negra del histograma del interactivo.</p>
-<div class="formula destacada">$$P\big(N(t+\tau) - N(t) = k\big) = \frac{(\lambda\tau)^k}{k!}\,e^{-\lambda\tau}, \qquad E[N(t)] = \lambda t$$</div>
+<div class="formula anotada destacada" data-widget="anotada">
+  $$P\big(\htmlClass{ta}{N(t+\tau) - N(t)} = \htmlClass{tb}{k}\big) = \frac{(\htmlClass{tc}{\lambda\tau})^{k}}{\htmlClass{td}{k!}}\,\htmlClass{te}{e^{-\lambda\tau}}$$
+  <ul class="anotaciones">
+    <li data-t="ta"><span class="termino">$N(t+\tau) - N(t)$</span>Cuántos clientes entraron en una ventana de $\tau$ minutos.</li>
+    <li data-t="tb"><span class="termino">$k$</span>La cantidad exacta por la que preguntamos (0, 1, 2…).</li>
+    <li data-t="tc"><span class="termino">$\lambda\tau$</span>Cuántos se esperan en esa ventana: ritmo × duración (en las mismas unidades).</li>
+    <li data-t="td"><span class="termino">$k!$</span>Factorial: $k\cdot(k-1)\cdots 1$, con $0! = 1$.</li>
+    <li data-t="te"><span class="termino">$e^{-\lambda\tau}$</span>La probabilidad de que no entre nadie ($k = 0$).</li>
+  </ul>
+</div>
+<p>En promedio entran $E[N(t)] = \lambda t$ clientes en $t$ minutos, y en la Poisson la media y la varianza valen lo mismo.</p>
 <p>$N(t)$ cuenta cuántas llegadas hubo en $[0,t]$. La definición de la cátedra:</p>
 <ol>
   <li>$N(0) = 0$.</li>

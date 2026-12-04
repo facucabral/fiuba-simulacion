@@ -23,58 +23,109 @@
 <p>La solución es una regla fija que toma el número anterior y calcula el siguiente: $X_{n+1} = f(X_n)$. Se arranca con un primer valor elegido, la <strong>semilla</strong> $X_0$. Con la misma semilla sale siempre la misma secuencia (reproducible), pero si la regla es buena, la secuencia <em>parece</em> azar. Por eso se llaman <strong>pseudo</strong>aleatorios: son determinísticos disfrazados de azar.</p>
 
 <h3>El primer intento: cuadrados medios (Von Neumann, 1946)</h3>
-<p>John von Neumann, uno de los inventores de Monte Carlo, necesitaba números al azar para las primeras computadoras. Su regla: elevar al cuadrado un número de 4 cifras y quedarse con las 4 del medio.</p>
-<div class="aviso intuicion">
-  <span class="titulo-aviso">Probémoslo desde 6100</span>
-  <p>$6100^2 = 37\,\underline{2100}\,00 \to 2100$; $\;2100^2 = 04\,\underline{4100}\,00 \to 4100$; $\;4100^2 = 16\,\underline{8100}\,00 \to 8100$; $\;8100^2 = 65\,\underline{6100}\,00 \to 6100$. <strong>Volvió al principio en 4 pasos.</strong> Con otras semillas cae en 0 y se queda ahí para siempre.</p>
+<div class="con-figura">
+  <div>
+    <p>John von Neumann, uno de los inventores de Monte Carlo, necesitaba números al azar para las primeras computadoras. Su máquina:</p>
+    <ol class="pasos">
+      <li><strong>Entra</strong> un número de 4 cifras.</li>
+      <li>Se eleva <strong>al cuadrado</strong> (da hasta 8 cifras).</li>
+      <li><strong>Sale</strong> el número formado por las 4 cifras del medio. Dividido por 10000, cae en la recta 0–1.</li>
+      <li>Esa salida vuelve a entrar.</li>
+    </ol>
+    <p>Mirá la figura desde 6100: salen 2100, 4100, 8100… y <strong>vuelve a 6100 en 4 pasos</strong>. Desde ahí repite todo igual: solo 4 puntos en la recta. Con otras semillas cae en 0000 y se queda ahí para siempre.</p>
+    <p>Ese es el problema de cualquier regla así: como hay una cantidad finita de valores posibles, <strong>tarde o temprano se repite</strong>, y desde ahí repite todo. La pregunta pasa a ser cómo elegir una regla que tarde lo máximo posible.</p>
+  </div>
+  <figure class="figura" data-widget="mini" data-tipo="cuadradosMedios">
+    <figcaption><b>Cuadrados medios.</b> En naranja, las 4 cifras del medio: esa es la salida. Abajo, dónde cae cada salida en la recta 0–1.</figcaption>
+  </figure>
 </div>
-<p>Ese es el gran problema de cualquier regla así: como hay una cantidad finita de valores posibles, <strong>tarde o temprano se repite</strong>, y desde ahí repite todo igual. La pregunta pasa a ser cómo elegir una regla que tarde lo máximo posible en repetirse.</p>
 
 <h2>La regla que se usa: el congruencial lineal (LCG)</h2>
-<p>En 1949 Lehmer propuso multiplicar, sumar y quedarse con el resto de dividir por un número fijo $m$:</p>
-<div class="formula destacada">$$X_{n+1} = (a\,X_n + c) \bmod m, \qquad U_n = \frac{X_n}{m}$$</div>
-<p>“$\bmod m$” es el resto de la división por $m$, así que $X_n$ siempre queda entre $0$ y $m-1$. Dividiendo por $m$ se obtiene un número entre 0 y 1: <strong>ese $U_n$ es el que usábamos en la caja</strong>.</p>
+<p>En 1949 Lehmer propuso otra máquina, que es la que se usa: <strong>multiplicar, sumar y quedarse con el resto</strong> de dividir por un número fijo $m$.</p>
+<div class="formula anotada destacada" data-widget="anotada">
+  $$\htmlClass{ta}{X_{n+1}} = (\htmlClass{tb}{a}\,\htmlClass{tc}{X_n} + \htmlClass{td}{c}) \htmlClass{te}{\bmod m}, \qquad \htmlClass{tf}{U_{n+1} = \frac{X_{n+1}}{m}}$$
+  <ul class="anotaciones">
+    <li data-t="tc"><span class="termino">$X_n$</span>El número que entra (al principio, la semilla $X_0$).</li>
+    <li data-t="tb"><span class="termino">$a$</span>Multiplicador: por cuánto se multiplica.</li>
+    <li data-t="td"><span class="termino">$c$</span>Incremento: cuánto se suma.</li>
+    <li data-t="te"><span class="termino">$\bmod m$</span>Quedarse con el resto de dividir por $m$: el resultado queda entre $0$ y $m-1$.</li>
+    <li data-t="ta"><span class="termino">$X_{n+1}$</span>El número que sale… y vuelve a entrar en el paso siguiente.</li>
+    <li data-t="tf"><span class="termino">$U_{n+1}$</span>La salida pasada a la recta 0–1: el número que usábamos en la caja.</li>
+  </ul>
+</div>
+<p>Como la salida es un resto, solo hay $m$ valores posibles ($0, 1, \dots, m-1$). Conviene pensarlos como las <strong>horas de un reloj</strong>: la regla mueve la aguja de hora en hora y, cuando cae en una hora ya visitada, repite el recorrido. <strong>El generador ideal pasa por todas las horas antes de repetir</strong> (período $m$).</p>
 
-<div data-widget="secuencia" data-titulo="A mano: el ejemplo de la Teórica 2">
-  <div class="paso-visual" data-titulo="La regla">
-    <p>$m = 10$, $a = 7$, $c = 7$ y semilla $X_0 = 7$: “multiplicá por 7, sumá 7 y quedate con la última cifra”.</p>
+<div data-widget="secuencia" data-titulo="A mano: el ejemplo de la Teórica 2" data-guion="lcg" data-a="7" data-c="7" data-m="10" data-x0="7" data-cuantos="0,1,2,3,4,4">
+  <div class="paso-visual" data-titulo="La máquina">
+    <p>$m = 10$, $a = 7$, $c = 7$, semilla $X_0 = 7$.</p>
+    <p>En criollo: <strong>multiplicá por 7, sumá 7 y quedate con la última cifra</strong> (el resto de dividir por 10).</p>
   </div>
-  <div class="paso-visual" data-titulo="Primeros pasos">
-    <p>$7\cdot7+7 = 56 \to \htmlClass{q-cambio}{6}$; $\;7\cdot6+7 = 49 \to \htmlClass{q-cambio}{9}$; $\;7\cdot9+7 = 70 \to \htmlClass{q-cambio}{0}$; $\;7\cdot0+7 = 7 \to \htmlClass{q-cambio}{7}$.</p>
+  <div class="paso-visual" data-titulo="Entra 7">
+    <p>$7\cdot7+7 = 56 \;\to\; \htmlClass{q-cambio}{6}$. Cae en la recta en $U = 0.6$.</p>
   </div>
-  <div class="paso-visual" data-titulo="Se repite">
-    <p>Volvió al 7: la secuencia es $7, 6, 9, 0, 7, 6, 9, 0, \dots$ Tiene <strong>período 4</strong>, cuando podría haber recorrido los 10 restos posibles. En la caja serían $U = 0.6, 0.9, 0.0, 0.7$ una y otra vez: 4 clientes repetidos.</p>
+  <div class="paso-visual" data-titulo="Entra 6">
+    <p>$7\cdot6+7 = 49 \;\to\; \htmlClass{q-cambio}{9}$. $U = 0.9$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Entra 9">
+    <p>$7\cdot9+7 = 70 \;\to\; \htmlClass{q-cambio}{0}$. $U = 0.0$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Entra 0">
+    <p>$7\cdot0+7 = 7 \;\to\; \htmlClass{q-cambio}{7}$. ¡Volvió a la semilla!</p>
+  </div>
+  <div class="paso-visual" data-titulo="Resultado">
+    <p>La secuencia es $7, 6, 9, 0, 7, 6, 9, 0, \dots$: <strong>período 4</strong> de 10 posibles. Las horas 1, 2, 3, 4, 5 y 8 no se visitan nunca.</p>
+    <p>En la caja serían 4 clientes repetidos una y otra vez.</p>
   </div>
 </div>
 
-<div class="aviso tierra">
-  <span class="titulo-aviso">Bajada a tierra</span>
-  <p>Pensá los $m$ restos posibles como las horas de un reloj. La regla mueve la aguja de hora en hora. Como el reloj tiene finitas horas, en algún momento la aguja cae en una hora ya visitada y desde ahí repite el recorrido. <strong>El mejor generador es el que pasa por todas las horas antes de repetir.</strong></p>
-</div>
-<div class="tabla-envoltura"><table>
-  <thead><tr><th>Símbolo</th><th>Nombre</th><th>Condición</th></tr></thead>
-  <tbody>
-    <tr><td>$m$</td><td>módulo (las horas del reloj)</td><td>$0 &lt; m$</td></tr>
-    <tr><td>$a$</td><td>multiplicador</td><td>$0 \le a &lt; m$</td></tr>
-    <tr><td>$c$</td><td>incremento</td><td>$0 \le c &lt; m$ ($c=0$: “multiplicativo”)</td></tr>
-    <tr><td>$X_0$</td><td>semilla</td><td>$0 \le X_0 &lt; m$</td></tr>
-  </tbody>
-</table></div>
-<p class="chico texto-2">Definición en la <a href="#" data-material="t02" data-pagina="9">Teórica 2, p. 9</a>. Tocá “Recorrer” en el reloj y probá otros ejemplos:</p>
+<p class="chico texto-2">Definición en la <a href="#" data-material="t02" data-pagina="9">Teórica 2, p. 9</a>. Los cuatro números tienen que ser enteros con $0 &lt; m$ y $a$, $c$, $X_0$ entre $0$ y $m-1$. Si $c = 0$ se llama <strong>multiplicativo</strong> (más abajo).</p>
 
+<h2>Cómo se lee el gráfico de pares</h2>
+<div class="con-figura">
+  <div>
+    <p>Que la aguja pase por todas las horas no alcanza: también queremos que <strong>no se pueda adivinar el siguiente número</strong>. Para verlo hay un gráfico que vas a encontrar en todos los interactivos de generadores:</p>
+    <ol class="pasos">
+      <li>Tomá un número de la secuencia y el que le sigue: $(U_n, U_{n+1})$.</li>
+      <li>Marcá un punto con el primero en horizontal y el segundo en vertical.</li>
+      <li>Repetí con el siguiente par, y así.</li>
+    </ol>
+    <p><strong>Cómo leerlo:</strong> si los puntos llenan el cuadrado como una nube pareja, conocer un número no te dice nada del siguiente (bien). Si forman <strong>rayas o patrones</strong>, el siguiente se puede adivinar mirando el anterior (mal), aunque los números por separado parezcan bien repartidos.</p>
+  </div>
+  <figure class="figura" data-widget="mini" data-tipo="leerPares">
+    <figcaption><b>Armando los pares.</b> En naranja, el par que se está marcando. Primero un generador bueno (nube); después “sumar 0.7” (dos rayas).</figcaption>
+  </figure>
+</div>
+
+<p>Ahora sí, el reloj completo. Probá otros $a$, $c$, $m$ y mirá las tres cosas: cuántas horas visita, si cumple el Teorema A (abajo) y cómo quedan los pares.</p>
 <div data-widget="lcg"></div>
 
 <h2>Teorema A: cuándo el período es el máximo</h2>
 <div class="aviso clave">
   <span class="titulo-aviso">Teorema A (Hull y Dobell, 1962)</span>
-  <p>Un LCG con $c \neq 0$ tiene período completo $m$ <strong>si y solo si</strong>:</p>
+  <p>Un LCG con $c \neq 0$ recorre las $m$ horas (período $m$) <strong>si y solo si</strong> se cumplen las tres:</p>
   <ol>
-    <li>$c$ y $m$ son coprimos (el único divisor común es 1).</li>
-    <li>$a-1$ es múltiplo de todo primo $p$ que divide a $m$.</li>
-    <li>Si $m$ es múltiplo de 4, $a-1$ también es múltiplo de 4.</li>
+    <li>$c$ y $m$ son <strong>coprimos</strong>: no tienen ningún divisor en común salvo el 1.</li>
+    <li>$a-1$ es múltiplo de <strong>cada primo que divide a $m$</strong>. (Para $m = 10 = 2\cdot5$, los primos son 2 y 5; para $m = 8 = 2^3$, solo el 2.)</li>
+    <li>Si $m$ es múltiplo de 4, $a-1$ también tiene que ser múltiplo de 4.</li>
   </ol>
 </div>
-<p>El caso típico que lo cumple (también en la slide): $m = 2^e$, $a = 2^k + 1$ con $2 \le k &lt; e$, $c = 1$. Chequeo: $c=1$ es coprimo con todo; el único primo de $2^e$ es 2 y $a-1 = 2^k$ es par; $m$ es múltiplo de 4 y $2^k$ también porque $k \ge 2$.</p>
+<p>¿Por qué hace falta cada una? Mirá qué pasa en un reloj de 8 horas cuando se rompe <strong>una sola</strong> condición. Todos arrancan en 0:</p>
+<div class="figuras-fila">
+  <figure class="figura" data-widget="mini" data-tipo="reloj" data-a="5" data-c="1" data-m="8" data-tono="--exito" data-titulo="a=5, c=1: cumple todo">
+    <figcaption><b>Las tres se cumplen.</b> $c = 1$ es coprimo con 8; $a-1 = 4$ es par; y $4 \mid 4$. Visita las 8 horas.</figcaption>
+  </figure>
+  <figure class="figura" data-widget="mini" data-tipo="reloj" data-a="5" data-c="2" data-m="8" data-tono="--error" data-titulo="c=2: falla la 1">
+    <figcaption><b>$c$ comparte el 2 con $m$.</b> Desde un par, par × 5 + 2 sigue siendo par: <b>nunca pisa los impares</b>. Se queda con la mitad.</figcaption>
+  </figure>
+  <figure class="figura" data-widget="mini" data-tipo="reloj" data-a="4" data-c="1" data-m="8" data-tono="--error" data-titulo="a=4: falla la 2">
+    <figcaption><b>$a - 1 = 3$ no es par.</b> Multiplicar por 4 “borra” información: $4X$ solo puede valer 0 o 4. La aguja cae en 5 y <b>se queda ahí</b>.</figcaption>
+  </figure>
+  <figure class="figura" data-widget="mini" data-tipo="reloj" data-a="3" data-c="1" data-m="8" data-tono="--error" data-titulo="a=3: falla la 3">
+    <figcaption><b>$8$ es múltiplo de 4 pero $a-1 = 2$ no.</b> Cumple las dos primeras y aun así <b>cierra a mitad de camino</b>: 0, 1, 4, 5 y vuelve.</figcaption>
+  </figure>
+</div>
+<p>La idea detrás: si $c$ o $a$ “comparten” un divisor con $m$, la aguja queda atrapada en un subconjunto de horas (las pares, o las de un mismo resto) del que no puede salir. Las tres condiciones son exactamente lo que hace falta para que no quede ningún subconjunto cerrado.</p>
+<p>El caso típico que lo cumple (también en la slide) es $m = 2^e$, $a = 2^k + 1$ con $k \ge 2$, $c = 1$: el reloj de 8 horas de arriba es $e = 3$, $k = 2$.</p>
 
 <h3>Receta para el parcial</h3>
 <ol class="receta">
@@ -85,30 +136,47 @@
   <li>Si las tres valen, período $= m$. Si alguna falla, el período es menor: generá la secuencia hasta que se repita y contá.</li>
 </ol>
 
-<div data-widget="secuencia" data-titulo="Ejemplo: Guía 1, ejercicio 1">
+<div data-widget="secuencia" data-titulo="Ejemplo: Guía 1, ejercicio 1" data-guion="lcg" data-a="1" data-c="7" data-m="10" data-x0="7" data-cuantos="0,3,10,10,10" data-pares="3">
   <div class="paso-visual" data-titulo="El generador">
-    <p>$X_{n+1} = (1\cdot X_n + 7) \bmod 10$, o sea, <strong>sumar 7 y quedarse con la última cifra</strong>.</p>
+    <p>$X_{n+1} = (1\cdot X_n + 7) \bmod 10$.</p>
+    <p>En criollo: <strong>sumar 7 y quedarse con la última cifra</strong>.</p>
   </div>
-  <div class="paso-visual" data-titulo="a) Desde X₀ = 7">
-    <p>$7 \to 4 \to 1 \to 8 \to 5 \to 2 \to 9 \to 6 \to 3 \to 0 \to 7 \to 4$. Los 11 primeros: $4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4$. Período 10: recorre todo.</p>
+  <div class="paso-visual" data-titulo="Primeros saltos">
+    <p>Desde $X_0 = 7$: $7+7 = 14 \to 4$; $\;4 + 7 = 11 \to 1$; $\;1 + 7 = 8$.</p>
   </div>
-  <div class="paso-visual" data-titulo="b) Desde X₀ = 1">
-    <p>$8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8$. Es el mismo ciclo, empezado en otro lugar.</p>
+  <div class="paso-visual" data-titulo="a) Hasta repetir">
+    <p>$7 \to 4 \to 1 \to 8 \to 5 \to 2 \to 9 \to 6 \to 3 \to 0 \to 7$.</p>
+    <p><strong>Período 10</strong>: visita todas las horas. Los 11 primeros (desde $X_1$): $4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4$. Con $X_0 = 1$ (inciso b) es el mismo ciclo empezado en otro lugar.</p>
   </div>
-  <div class="paso-visual" data-titulo="c) ¿Por qué no sirve?">
-    <p>¡Cumple el Teorema A! ($\gcd(7,10)=1$; $a-1=0$ es múltiplo de 2 y de 5; 10 no es múltiplo de 4.) El problema no es el período sino la <strong>independencia</strong>: con $a=1$ cada número es el anterior más 0.7 (módulo 1). Si ves un valor, sabés el siguiente. Los pares $(U_n, U_{n+1})$ caen sobre una sola recta.</p>
+  <div class="paso-visual" data-titulo="c) ¿Cumple el Teorema A?">
+    <p>Sí: $\gcd(7, 10) = 1$ ✓ · $a - 1 = 0$ es múltiplo de 2 y de 5 ✓ · 10 no es múltiplo de 4 ✓.</p>
   </div>
-  <div class="paso-visual" data-titulo="La mejora">
-    <p>Con $m = 10$ el teorema obliga a $a \equiv 1$, así que hay que cambiar $m$. Por ejemplo $m = 2^{e}$ grande, $a = 4k+1$ con $a$ lejos de 1 y $c$ impar: período completo y pares mucho más mezclados. Probalo en el reloj con $m=16$, $a=5$, $c=3$.</p>
+  <div class="paso-visual" data-titulo="c) ¿Entonces por qué no sirve?">
+    <p>Mirá los pares: caen sobre <strong>dos rayas</strong>. Con $a = 1$, cada número es el anterior más 0.7 (dando la vuelta en 1): si ves uno, sabés el siguiente.</p>
+    <p><strong>Mejora:</strong> con $m = 10$ el teorema obliga a $a = 1$, así que hay que cambiar $m$. Por ejemplo $m = 16$, $a = 5$, $c = 3$: período completo y pares mucho más mezclados (probalo en el reloj).</p>
   </div>
 </div>
 
 <h2>Multiplicativos ($c = 0$)</h2>
-<p>Sin incremento, $X = 0$ es un punto fijo: si alguna vez sale 0, se queda ahí. Por eso el período máximo es $m-1$, y se alcanza cuando $m$ es primo y $a$ es una <em>raíz primitiva</em> módulo $m$ (sus potencias recorren todos los restos no nulos). Son un poco más rápidos porque se ahorran la suma.</p>
-<div class="aviso intuicion">
-  <span class="titulo-aviso">Ejemplo rápido (Guía 1, Ej. 5)</span>
-  <p>$X_{n+1} = 4X_n \bmod 7$, $X_0 = 1$: $4, 2, 1, 4, 2, 1, \dots$ período 3. Como $100 = 3\cdot 33 + 1$, $X_{100} = X_1 = 4$. El máximo posible con $m=7$ es 6. Con $X_{n+1} = 7X_n \bmod 13$, $X_0=1$: $7, 10, 5, 9, \dots$ así que $X_4 = 9$, y 7 es raíz primitiva de 13: período 12.</p>
+<div class="grilla dos">
+  <div class="tarjeta">
+    <h3>La idea</h3>
+    <p>Sin incremento, si alguna vez sale 0, se queda en 0 para siempre ($a\cdot 0 = 0$). Entonces el 0 no puede estar en el ciclo y el período máximo es $m-1$.</p>
+  </div>
+  <div class="tarjeta">
+    <h3>Cuándo llega al máximo</h3>
+    <p>Cuando $m$ es primo y $a$ es una <em>raíz primitiva</em> de $m$: sus potencias $a, a^2, a^3, \dots$ recorren todos los restos de 1 a $m-1$. Ventaja: se ahorran la suma.</p>
+  </div>
 </div>
+<p><strong>Guía 1, Ej. 5</strong>, en tres renglones:</p>
+<div class="tabla-envoltura"><table>
+  <thead><tr><th></th><th>$X_{n+1} = 4X_n \bmod 7$, $X_0 = 1$</th><th>$X_{n+1} = 7X_n \bmod 13$, $X_0 = 1$</th></tr></thead>
+  <tbody>
+    <tr><td>Secuencia</td><td>$4, 2, 1, 4, 2, 1, \dots$</td><td>$7, 10, 5, 9, 11, 12, 6, 3, 8, 4, 2, 1, \dots$</td></tr>
+    <tr><td>Período</td><td>3 (el máximo sería 6)</td><td>12 = $m-1$: 7 es raíz primitiva de 13</td></tr>
+    <tr><td>Lo que piden</td><td>$100 = 3\cdot33 + 1$ → $X_{100} = X_1 = 4$</td><td>$X_4 = 9$</td></tr>
+  </tbody>
+</table></div>
 
 <h2>Generadores famosos (y famosos por malos)</h2>
 <div class="grilla">

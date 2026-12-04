@@ -5,6 +5,7 @@
 import { crearMarcoWidget, crear, segmentado, prepararLienzo, alCambiarAspecto } from "../nucleo/utilidades.js";
 import { crearPlano, dibujarEjes, dibujarBarras, limpiar, marcasEntre } from "../nucleo/graficos.js";
 import { estadisticoChi2, TABLA_CHI2 } from "../nucleo/estadistica.js";
+import { dibujarCurvaChi2 } from "../figuras/curvaChi2.js";
 
 const CASOS = [
   { id: "t2", nombre: "Teórica 2 · últimos dígitos (n=114)", etiquetas: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], observados: [17, 16, 13, 10, 8, 12, 12, 12, 7, 7], alfa: 0.01 },
@@ -25,13 +26,17 @@ export function montar(contenedor) {
   const tabla = crear("div", { clase: "tabla-envoltura" });
   const lienzo = crear("canvas", { "aria-label": "Observado contra esperado" });
   const veredicto = crear("div", { clase: "veredicto" });
+  const curva = crear("canvas", { "aria-label": "Curva χ² con el umbral y D²" });
 
   cuerpo.append(
     crear("div", { clase: "fila-botones" }, [selectorCaso, selectorAlfa]),
     crear("p", { clase: "chico texto-2", texto: "Hipótesis H₀: todas las categorías son equiprobables (p_i = 1/K). Podés editar las frecuencias observadas." }),
     tabla,
-    crear("div", { clase: "widget-columnas" }, [crear("div", { clase: "lienzo-envoltura" }, [lienzo]), veredicto]),
-    crear("div", { clase: "leyenda" }, [crear("span", { html: '<i style="background:var(--dato-0)"></i>Observado N_i' }), crear("span", { html: '<i style="background:var(--borde-fuerte)"></i>Esperado n·p_i' })]),
+    crear("div", { clase: "widget-columnas" }, [
+      crear("div", {}, [crear("h5", { clase: "subtitulo-widget", texto: "Contado contra esperado, por categoría" }), crear("div", { clase: "lienzo-envoltura" }, [lienzo]),
+        crear("div", { clase: "leyenda" }, [crear("span", { html: '<i style="background:var(--dato-0)"></i>contado N_i' }), crear("span", { html: '<i style="background:var(--borde-fuerte)"></i>esperado n·p_i' })])]),
+      crear("div", {}, [crear("h5", { clase: "subtitulo-widget", texto: "Dónde cae D² en la curva χ²" }), crear("div", { clase: "lienzo-envoltura" }, [curva]), veredicto]),
+    ]),
   );
 
   function cargar(nuevo) {
@@ -75,6 +80,12 @@ export function montar(contenedor) {
   }
 
   function dibujar(resultado) {
+    {
+      const critico = TABLA_CHI2[alfa][resultado.gradosLibertad];
+      const { contexto, ancho, alto } = prepararLienzo(curva, 0.5);
+      limpiar(contexto, ancho, alto);
+      dibujarCurvaChi2(contexto, { x: 8, y: 22, ancho: ancho - 16, alto: alto - 40 }, { gl: resultado.gradosLibertad, umbral: critico, alfa, d2: Number(resultado.d2.toFixed(2)) });
+    }
     const { contexto, ancho, alto } = prepararLienzo(lienzo, 0.55);
     limpiar(contexto, ancho, alto);
     const K = observados.length;

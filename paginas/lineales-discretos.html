@@ -21,7 +21,19 @@
 
 <h2>El sistema</h2>
 <p>La forma general agrega un término constante $\mathbf b$ (en la terminal era el 0.05):</p>
-<div class="formula destacada">$$\mathbf x_t = A\,\mathbf x_{t-1} + \mathbf b$$</div>
+<div class="formula anotada destacada" data-widget="anotada">
+  $$\htmlClass{ta}{\mathbf x_t} = \htmlClass{tb}{A}\,\htmlClass{tc}{\mathbf x_{t-1}} + \htmlClass{td}{\mathbf b}$$
+  <ul class="anotaciones">
+    <li data-t="ta"><span class="termino">$\mathbf x_t$</span>El estado en el paso $t$ (un vector: una componente por variable).</li>
+    <li data-t="tc"><span class="termino">$\mathbf x_{t-1}$</span>El estado un paso antes.</li>
+    <li data-t="tb"><span class="termino">$A$</span>Matriz: cómo se combina el estado anterior para dar el nuevo.</li>
+    <li data-t="td"><span class="termino">$\mathbf b$</span>Un aporte fijo en cada paso (en la terminal, el 0.05).</li>
+  </ul>
+</div>
+<div class="aviso intuicion">
+  <span class="titulo-aviso">Misma letra, otra cosa</span>
+  <p>Desde acá $\lambda$ es un <strong>autovalor</strong> de la matriz $A$, no la tasa de llegadas de Poisson. Son cosas distintas que comparten la letra.</p>
+</div>
 <p><strong>Punto fijo</strong>: un estado que no cambia, $\mathbf x^* = A\mathbf x^* + \mathbf b$. Despejando:</p>
 <div class="formula">$$\mathbf x^* = (I - A)^{-1}\mathbf b \qquad (\text{si } I - A \text{ es invertible})$$</div>
 <p class="chico texto-2">Chequeo con la terminal: $q^* = \frac{0.05}{1 - 0.55} = \frac19$. Es la misma cuenta en una dimensión.</p>
@@ -32,7 +44,16 @@
 
 <h2>Por qué mandan los autovalores</h2>
 <p>Con $\mathbf y_t = \mathbf x_t - \mathbf x^*$ (la distancia al punto fijo) queda $\mathbf y_t = A\,\mathbf y_{t-1}$, o sea $\mathbf y_t = A^t \mathbf y_0$. Si $A = E\Lambda E^{-1}$:</p>
-<div class="formula">$$\mathbf y_t = E\,\Lambda^t E^{-1}\mathbf y_0 = c_1\lambda_1^t\,\mathbf e_1 + c_2\lambda_2^t\,\mathbf e_2$$</div>
+<div class="formula anotada" data-widget="anotada">
+  $$\htmlClass{ta}{\mathbf y_t} = \htmlClass{tb}{c_1}\,\htmlClass{tc}{\lambda_1^t}\,\htmlClass{td}{\mathbf e_1} + c_2\,\lambda_2^t\,\mathbf e_2$$
+  <ul class="anotaciones">
+    <li data-t="ta"><span class="termino">$\mathbf y_t$</span>Distancia al punto fijo en el paso $t$.</li>
+    <li data-t="td"><span class="termino">$\mathbf e_1$</span>Autovector: una dirección en la que $A$ solo estira o achica.</li>
+    <li data-t="tc"><span class="termino">$\lambda_1^t$</span>Su autovalor elevado a $t$: cuánto se estiró esa dirección después de $t$ pasos.</li>
+    <li data-t="tb"><span class="termino">$c_1$</span>Cuánto de esa dirección había al principio (sale de $\mathbf y_0$).</li>
+  </ul>
+</div>
+<p class="chico texto-2">En forma matricial es $\mathbf y_t = E\,\Lambda^t E^{-1}\mathbf y_0$, con los autovectores como columnas de $E$ y los autovalores en la diagonal de $\Lambda$.</p>
 <p>Cada componente se multiplica por $\lambda_i$ en cada paso. Si $|\lambda_i| &lt; 1$, $\lambda_i^t \to 0$; si $|\lambda_i| &gt; 1$, explota. Si $\lambda$ es <strong>negativo</strong>, además cambia de signo cada paso (la trayectoria salta de un lado al otro). Si son <strong>complejos</strong> $\lambda = r e^{i\theta}$, la trayectoria gira un ángulo $\theta$ por paso y se achica o agranda según $r = |\lambda|$: espiral.</p>
 
 <h2>La tabla (Teórica 7, p. 10)</h2>
