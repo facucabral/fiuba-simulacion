@@ -25,6 +25,9 @@ ANCHO_MAXIMO_FOTO = 1800
 
 # (ruta relativa a la carpeta de la cursada, ruta destino dentro de material/)
 MATERIAL_PUBLICO: list[tuple[str, str]] = [
+    ("08-recursos/Parcial 1C 2026 Parte 1.jpg", "parciales/parcial-2026-05-19-hoja-1.webp"),
+    ("08-recursos/Parcial 1C 2026 Parte 2.jpg", "parciales/parcial-2026-05-19-hoja-2.webp"),
+    ("08-recursos/Parcial 1C 2025.jpg", "parciales/parcial-2025-05-26.webp"),
     ("03-clases/pdfs/Presentación de la materia.pdf", "slides/00-presentacion-de-la-materia.pdf"),
     ("03-clases/pdfs/Teórica 1 Introduccion a la Simulacion.pdf", "slides/01-introduccion-a-la-simulacion.pdf"),
     ("03-clases/pdfs/Teórica 2 Simulacion eventos aleatorios.pdf", "slides/02-simulacion-eventos-aleatorios.pdf"),

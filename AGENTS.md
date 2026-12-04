@@ -4,6 +4,8 @@ Apuntes interactivos de Simulación (FIUBA, TB028, cátedra Caiafa, 2C 2026). Mi
 
 ## Contexto
 
+- **Antes de crear o modificar contenido, leer `P:/GitHub/ConfiguracionIA/memoria/apuntes-fiuba.md`** (guía común de los apuntes FIUBA: proceso, cómo explicar, gráficos, examen, privacidad). Cada pedido o aprendizaje nuevo que sirva para todos los apuntes se agrega ahí; lo propio de esta materia, en `docs/contexto.md`.
+
 - Leer `docs/contexto.md` antes de cambiar algo.
 - Material de la cursada (privado): `P:/FIUBA/Asignaturas/Simulacion 2C 2026`. Ahí están las transcripciones, el mapa de fuentes de Gemini y el consenso de las tres propuestas (`07-apunte/`).
 - No copiar al repo transcripciones, TP, monografías de otros alumnos ni datos personales. `fuentes-privadas/` y `colaboracion/` están en `.gitignore`.

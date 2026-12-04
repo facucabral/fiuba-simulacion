@@ -7,6 +7,7 @@ export const categorias = [
   { id: "guias", titulo: "Guías de ejercicios", descripcion: "Las guías de la práctica (Marcelo Benítez). No hay guía 5: la de colas se llama guía 6." },
   { id: "practicas", titulo: "Prácticas", descripcion: "Presentaciones de las clases prácticas que están publicadas." },
   { id: "programa", titulo: "Programa", descripcion: "Cronograma oficial del cuatrimestre." },
+  { id: "parciales", titulo: "Enunciados de parciales", descripcion: "Fotos de los enunciados. Las resoluciones están en Parciales anteriores resueltos." },
 ];
 
 export const material = [
@@ -36,6 +37,9 @@ export const material = [
   { id: "p01b", categoria: "practicas", titulo: "Práctica 1 · Repaso de probabilidad", archivo: "practicas/p01-repaso-probabilidad.pdf", paginas: 28, tema: "probabilidad" },
 
   { id: "crono", categoria: "programa", titulo: "Cronograma 2C 2026 (V3)", archivo: "programa/cronograma-2c-2026.pdf", paginas: 2, tema: "inicio" },
+  { id: "p2026a", categoria: "parciales", tipo: "imagen", titulo: "Parcial 1C 2026 · 19/05/2026 (hoja 1)", archivo: "parciales/parcial-2026-05-19-hoja-1.webp", tema: "parciales" },
+  { id: "p2026b", categoria: "parciales", tipo: "imagen", titulo: "Parcial 1C 2026 · 19/05/2026 (hoja 2)", archivo: "parciales/parcial-2026-05-19-hoja-2.webp", tema: "parciales" },
+  { id: "p2025", categoria: "parciales", tipo: "imagen", titulo: "Parcial 1C 2025 · 26/05/2025", archivo: "parciales/parcial-2025-05-26.webp", tema: "parciales" },
 ];
 
 export const buscarMaterial = (id) => material.find((item) => item.id === id);
