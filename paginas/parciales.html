@@ -1,0 +1,154 @@
+<header class="encabezado">
+  <span class="antetitulo">Práctica · Exámenes reales de la cátedra</span>
+  <h1>Parciales <em>anteriores</em>, resueltos</h1>
+  <p class="bajada">Los dos parciales más recientes que conseguimos (1C 2026 y 1C 2025), con la resolución completa y lo que se repite de un año al otro. Hacelos primero en papel, con reloj.</p>
+</header>
+
+<div class="aviso clave">
+  <span class="titulo-aviso">Lo que se repite</span>
+  <ul>
+    <li><strong>Siempre hay una inversa con tramos.</strong> En 2025 y en 2026 fue <em>la misma</em> densidad triangular en $[0,2]$. En 2026 además pidieron aplicarla a tres $U$ dados e indicar el tramo.</li>
+    <li><strong>Siempre hay Markov con justificación.</strong> 2025: demostrar que existe la distribución límite. 2026: simular con números dados, calcular $\pi$ y decir <em>dónde</em> se usa la ergodicidad.</li>
+    <li><strong>Sistemas dinámicos: equilibrio + clasificar + justificar.</strong> En 2026 solo lineales (uno discreto y uno continuo), que es el corte de este cuatrimestre. En 2025 entraban no lineales y bifurcaciones.</li>
+    <li>Son <strong>ejercicios de cuenta</strong>, sin preguntas de teoría sueltas. Cada inciso pide justificar.</li>
+    <li>No apareció χ² ni generadores en ninguno de los dos. Entran igual según la práctica: no los saltees.</li>
+  </ul>
+</div>
+
+<p class="chico texto-2">Los enunciados están transcriptos de fotos de los exámenes, con la redacción levemente ordenada. Las resoluciones son propias.</p>
+
+<h2>Parcial 1C 2026 <span class="chip entra">El más parecido al tuyo</span></h2>
+<ol class="pasos">
+  <li><strong>Inversa.</strong> El tiempo de atención $T$ (en horas) de pacientes en una guardia tiene densidad $f(t) = t$ si $0 \le t \le 1$ y $f(t) = 2 - t$ si $1 &lt; t \le 2$. (a) Obtener la expresión para generar $T$ por transformada inversa a partir de $U \sim \mathcal U(0,1)$. (b) Con los números $0.72,\ 0.18,\ 0.55$, generar tres valores de $T$ e indicar el tramo usado en cada caso.</li>
+  <li><strong>Markov.</strong> Una máquina se inspecciona al inicio de cada turno: estado 0 operativa, 1 degradada, 2 fuera de servicio. $P = \begin{bmatrix}0.75&amp;0.25&amp;0\\0.5&amp;0.25&amp;0.25\\0&amp;0.5&amp;0.5\end{bmatrix}$. En los ítems que haga falta, suponer ergodicidad e indicar dónde se aplica y por qué. (a) Arranca el lunes en el estado 0: con $0.83,\ 0.45,\ 0.62$, simular los próximos 3 turnos indicando los intervalos. (b) Distribución estacionaria. (c) ¿Qué porcentaje del tiempo produce (estados 0 o 1)? ¿Y fuera de servicio?</li>
+  <li><strong>Lineal discreto.</strong> $x_{n+1} = 0.5x_n - 0.5y_n + 1.5$, $\;y_{n+1} = 0.5x_n + 0.5y_n - 0.5$ (producción y empleo). (a) Punto(s) de equilibrio. (b) Clasificarlos, justificando.</li>
+  <li><strong>Lineal continuo.</strong> $\dot x = -2x + y + 1$, $\;\dot y = x - 2y + 4$ (precios de dos mercados). (a) Punto(s) de equilibrio. (b) Clasificarlos, justificando.</li>
+</ol>
+
+<div data-widget="pestanas">
+<section data-pestana="Ej. 1" id="p26-1">
+<h3 data-ejercicio="p26-1">Inversa con dos tramos</h3>
+<ol class="pasos" data-revelar>
+  <li><strong>Es densidad:</strong> es un triángulo de base 2 y altura 1, área $\frac{2\cdot1}{2} = 1$ ✓.</li>
+  <li><strong>Acumulada, tramo 1</strong> ($0 \le t \le 1$): $F(t) = \int_0^t s\,ds = \frac{t^2}{2}$. En el borde, $F(1) = \frac12$: <strong>ese es el corte de la inversa</strong>.</li>
+  <li><strong>Acumulada, tramo 2</strong> ($1 &lt; t \le 2$): $F(t) = \frac12 + \int_1^t (2-s)\,ds = 1 - \frac{(2-t)^2}{2}$. Control: $F(2) = 1$ ✓.</li>
+  <li><strong>Invertir.</strong> Si $u \le \frac12$: $u = \frac{t^2}{2} \Rightarrow T = \sqrt{2u}$. Si $u &gt; \frac12$: $(2-t)^2 = 2(1-u) \Rightarrow T = 2 - \sqrt{2(1-u)}$. Se toma la raíz con signo $-$ porque $t \le 2$.</li>
+  <li><strong>Algoritmo:</strong> generar $U$; si $U \le 0.5$ devolver $\sqrt{2U}$, si no devolver $2 - \sqrt{2(1-U)}$.</li>
+  <li><strong>(b)</strong> $0.72 &gt; 0.5$ → tramo 2: $2 - \sqrt{0.56} \approx 1.252$ h. $\quad 0.18 \le 0.5$ → tramo 1: $\sqrt{0.36} = 0.6$ h. $\quad 0.55 &gt; 0.5$ → tramo 2: $2 - \sqrt{0.9} \approx 1.051$ h.</li>
+</ol>
+<div class="aviso parcial"><span class="titulo-aviso">Dónde se pierden puntos</span><p>El corte se compara con $u$, no con $t$: se decide el tramo mirando si $U$ es menor o mayor que $F(1) = 0.5$. Y el signo de la raíz: $2 + \sqrt{\cdot}$ daría valores mayores que 2, fuera del soporte.</p></div>
+</section>
+
+<section data-pestana="Ej. 2" id="p26-2">
+<h3 data-ejercicio="p26-2">Markov: simular, estacionario y ergodicidad</h3>
+<ol class="pasos" data-revelar>
+  <li><strong>(a) Intervalos.</strong> Cada fila corta la recta 0–1 en tramos (acumulando la fila):
+    <div class="tabla-envoltura"><table>
+      <thead><tr><th>Desde</th><th>→ 0</th><th>→ 1</th><th>→ 2</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>$[0,\ 0.75)$</td><td>$[0.75,\ 1)$</td><td>—</td></tr>
+        <tr><td>1</td><td>$[0,\ 0.5)$</td><td>$[0.5,\ 0.75)$</td><td>$[0.75,\ 1)$</td></tr>
+        <tr><td>2</td><td>—</td><td>$[0,\ 0.5)$</td><td>$[0.5,\ 1)$</td></tr>
+      </tbody>
+    </table></div>
+  </li>
+  <li><strong>Simulación.</strong> Turno 1: estoy en 0, $0.83 \in [0.75, 1)$ → <strong>1</strong>. Turno 2: estoy en 1, $0.45 \in [0, 0.5)$ → <strong>0</strong>. Turno 3: estoy en 0, $0.62 \in [0, 0.75)$ → <strong>0</strong>. Trayectoria: $0 \to 1 \to 0 \to 0$.</li>
+  <li><strong>(b)</strong> $\pi = \pi P$ con $\pi_0+\pi_1+\pi_2 = 1$. Columna 0: $\pi_0 = 0.75\pi_0 + 0.5\pi_1 \Rightarrow \pi_0 = 2\pi_1$. Columna 2: $\pi_2 = 0.25\pi_1 + 0.5\pi_2 \Rightarrow \pi_2 = 0.5\pi_1$.</li>
+  <li>Normalizar: $(2 + 1 + 0.5)\pi_1 = 1 \Rightarrow \pi_1 = \frac27$. <strong>$\pi = \left(\frac47,\ \frac27,\ \frac17\right) \approx (0.571,\ 0.286,\ 0.143)$</strong>. Control con la columna 1: $0.25\cdot\frac47 + 0.25\cdot\frac27 + 0.5\cdot\frac17 = \frac27$ ✓.</li>
+  <li><strong>(c)</strong> Produciendo: $\pi_0 + \pi_1 = \frac67 \approx 85.7\,\%$ del tiempo. Fuera de servicio: $\pi_2 = \frac17 \approx 14.3\,\%$.</li>
+  <li><strong>Dónde va la ergodicidad:</strong> en (b) y (c), no en (a). La cadena es finita, <strong>irreducible</strong> ($0 \leftrightarrow 1 \leftrightarrow 2$ se comunican) y <strong>aperiódica</strong> (hay lazos, $p_{00} &gt; 0$). Entonces es ergódica: $\pi$ es única, es el límite de $\mathbf p(n)$ sin importar el arranque, y además la <strong>fracción del tiempo</strong> que pasa en cada estado a la larga es $\pi_j$. Eso último es lo que convierte $\pi$ en el “porcentaje del tiempo” de (c).</li>
+</ol>
+</section>
+
+<section data-pestana="Ej. 3" id="p26-3">
+<h3 data-ejercicio="p26-3">Lineal discreto</h3>
+<ol class="pasos" data-revelar>
+  <li><strong>Equilibrio:</strong> pedimos $x_{n+1} = x_n = x$ y lo mismo con $y$. $x = 0.5x - 0.5y + 1.5 \Rightarrow x + y = 3$. $\;y = 0.5x + 0.5y - 0.5 \Rightarrow -x + y = -1$.</li>
+  <li>Sumando: $2y = 2 \Rightarrow y = 1$, y $x = 2$. <strong>Equilibrio $(2, 1)$</strong>. Control: $0.5\cdot2 - 0.5\cdot1 + 1.5 = 2$ ✓.</li>
+  <li><strong>Matriz:</strong> $A = \begin{bmatrix}0.5&amp;-0.5\\0.5&amp;0.5\end{bmatrix}$, $\operatorname{tr} = 1$, $\det = 0.25 + 0.25 = 0.5$. $\lambda^2 - \lambda + 0.5 = 0 \Rightarrow \lambda = 0.5 \pm 0.5i$.</li>
+  <li><strong>Clasificación:</strong> como es <em>discreto</em>, se mira el módulo: $|\lambda| = \sqrt{0.25 + 0.25} = \sqrt{0.5} \approx 0.707 &lt; 1$. Complejos con módulo menor que 1: <strong>espiral estable</strong> (foco atractor). Las trayectorias giran y se acercan a $(2,1)$.</li>
+</ol>
+</section>
+
+<section data-pestana="Ej. 4" id="p26-4">
+<h3 data-ejercicio="p26-4">Lineal continuo</h3>
+<ol class="pasos" data-revelar>
+  <li><strong>Equilibrio:</strong> $\dot x = \dot y = 0$. De la primera, $y = 2x - 1$. En la segunda: $x - 2(2x-1) + 4 = 0 \Rightarrow -3x + 6 = 0 \Rightarrow x = 2$, $y = 3$. <strong>Equilibrio $(2, 3)$</strong>.</li>
+  <li><strong>Matriz:</strong> $A = \begin{bmatrix}-2&amp;1\\1&amp;-2\end{bmatrix}$, $\operatorname{tr} = -4$, $\det = 3$. $\lambda^2 + 4\lambda + 3 = 0 \Rightarrow \lambda_1 = -1$, $\lambda_2 = -3$.</li>
+  <li><strong>Clasificación:</strong> como es <em>continuo</em>, se mira la parte real. Reales y los dos negativos: <strong>nodo estable</strong>. (No es espiral: discriminante $16 - 12 = 4 &gt; 0$.)</li>
+  <li>Extra que suma: autovectores $(1,1)$ para $-1$ y $(1,-1)$ para $-3$. Lo que se aparta en la dirección $(1,-1)$ se apaga rápido; lo último en apagarse es la dirección $(1,1)$, en la que los dos precios se mueven juntos.</li>
+</ol>
+<div class="aviso error"><span class="titulo-aviso">El error que vio la cátedra</span><p>$|-3| = 3 &gt; 1$ no significa inestable: eso es en discreto. En continuo, $\operatorname{Re}(\lambda) &lt; 0$ es estable.</p></div>
+</section>
+</div>
+
+<h2>Parcial 1C 2025</h2>
+<ol class="pasos">
+  <li><strong>Markov.</strong> Un paseo al azar sobre los vértices de un triángulo: en cada paso se mueve al vértice siguiente en sentido horario con probabilidad $p$, si no, al siguiente en sentido antihorario. (a) Matriz de transición. (b) Demostrar que existe la distribución límite.</li>
+  <li><strong>Inversa.</strong> $f(x) = x$ si $0 \le x &lt; 1$, $f(x) = 2 - x$ si $1 \le x \le 2$, 0 en otro caso. Dar un algoritmo para generar números con esa distribución.</li>
+  <li><strong>No lineal continuo</strong> <span class="chip no-entra">Segundo parcial</span> $\dot x = x(2 - x - y)$, $\;\dot y = y(3 - y - 2x)$. Equilibrios y su estabilidad.</li>
+  <li><strong>No lineal discreto</strong> <span class="chip no-entra">Segundo parcial</span> $x_{n+1} = 0.5x_n + y_n$, $\;y_{n+1} = x_n^2 + 0.5y_n$. Equilibrios y su estabilidad.</li>
+  <li><strong>Bifurcación</strong> <span class="chip no-entra">Segundo parcial</span> $\dot x = \mu x - x^3$. Equilibrios en función de $\mu$, existencia de bifurcación, justificando con los equilibrios y su estabilidad.</li>
+</ol>
+<p class="chico texto-2">La foto del 2025 es poco nítida en los ejercicios 3 a 5: los signos son los que se leen y los que dan el modelo clásico (competencia de especies y pitchfork).</p>
+
+<div data-widget="pestanas">
+<section data-pestana="Ej. 1" id="p25-1">
+<h3 data-ejercicio="p25-1">Paseo al azar en un triángulo</h3>
+<ol class="pasos" data-revelar>
+  <li><strong>(a)</strong> Vértices 1, 2, 3 en sentido horario. Desde cada uno: al siguiente horario con $p$, al anterior con $1-p$, nunca se queda. $P = \begin{bmatrix}0&amp;p&amp;1-p\\1-p&amp;0&amp;p\\p&amp;1-p&amp;0\end{bmatrix}$.</li>
+  <li><strong>(b) Irreducible</strong> si $0 &lt; p &lt; 1$: desde cualquier vértice se llega a cualquier otro.</li>
+  <li><strong>Aperiódica:</strong> no tiene lazos, así que hay que mirar los tiempos de retorno. Se vuelve en 2 pasos (ida y vuelta: $p(1-p) &gt; 0$) y en 3 (la vuelta completa: $p^3 &gt; 0$). $\operatorname{mcd}(2,3) = 1$ → período 1.</li>
+  <li>Otra forma, más directa: $P^2$ tiene todas sus entradas positivas (diagonal $2p(1-p)$, fuera de ella $p^2$ y $(1-p)^2$). Una matriz con alguna potencia toda positiva es regular → <strong>existe el límite</strong> y no depende del arranque.</li>
+  <li><strong>Cuál es:</strong> las columnas también suman 1 (doblemente estocástica), así que $\pi = \left(\frac13, \frac13, \frac13\right)$.</li>
+  <li><strong>La trampa:</strong> con $p = 0$ o $p = 1$ el paseo siempre gira para el mismo lado, el período es 3 y <strong>no hay límite</strong> ($\mathbf p(n)$ rota sin estabilizarse). Hay que decirlo.</li>
+</ol>
+</section>
+
+<section data-pestana="Ej. 2" id="p25-2">
+<h3 data-ejercicio="p25-2">Inversa (la misma de 2026)</h3>
+<ol class="pasos" data-revelar>
+  <li>$F(x) = \frac{x^2}{2}$ en $[0,1)$; $F(x) = 1 - \frac{(2-x)^2}{2}$ en $[1,2]$; corte en $F(1) = \frac12$.</li>
+  <li><strong>Algoritmo:</strong> generar $U$; si $U &lt; \frac12$, $X = \sqrt{2U}$; si no, $X = 2 - \sqrt{2(1-U)}$. Desarrollo completo en el Ej. 1 de 2026, más arriba.</li>
+</ol>
+</section>
+
+<section data-pestana="Ej. 3" id="p25-3">
+<h3 data-ejercicio="p25-3">No lineal continuo (competencia)</h3>
+<ol class="pasos" data-revelar>
+  <li><strong>Equilibrios:</strong> $x = 0$ o $x + y = 2$; $y = 0$ o $2x + y = 3$. Combinando: $(0,0)$, $(0,3)$, $(2,0)$ y, del sistema $x+y=2$, $2x+y=3$: $(1,1)$.</li>
+  <li><strong>Jacobiana:</strong> $J = \begin{bmatrix}2-2x-y &amp; -x\\ -2y &amp; 3-2y-2x\end{bmatrix}$.</li>
+  <li>$(0,0)$: $\operatorname{diag}(2, 3)$ → $\lambda = 2, 3$: <strong>nodo inestable</strong>. $\quad(0,3)$: $\begin{bmatrix}-1&amp;0\\-6&amp;-3\end{bmatrix}$ → $-1, -3$: <strong>nodo estable</strong>.</li>
+  <li>$(2,0)$: $\begin{bmatrix}-2&amp;-2\\0&amp;-1\end{bmatrix}$ → $-2, -1$: <strong>nodo estable</strong>. $\quad(1,1)$: $\begin{bmatrix}-1&amp;-1\\-2&amp;-1\end{bmatrix}$, $\det = -1 &lt; 0$ → $\lambda = -1 \pm \sqrt2$: <strong>silla</strong>.</li>
+  <li>Lectura: las dos especies no conviven; según dónde arranque, gana una u otra (la silla separa las dos cuencas).</li>
+</ol>
+</section>
+
+<section data-pestana="Ej. 4" id="p25-4">
+<h3 data-ejercicio="p25-4">No lineal discreto</h3>
+<ol class="pasos" data-revelar>
+  <li><strong>Equilibrios:</strong> $x = 0.5x + y \Rightarrow y = 0.5x$. $\;y = x^2 + 0.5y \Rightarrow y = 2x^2$. Igualando: $0.5x = 2x^2 \Rightarrow x = 0$ o $x = \frac14$. Puntos $(0,0)$ y $\left(\frac14, \frac18\right)$.</li>
+  <li><strong>Jacobiana:</strong> $J = \begin{bmatrix}0.5&amp;1\\2x&amp;0.5\end{bmatrix}$.</li>
+  <li>$(0,0)$: $\lambda = 0.5$ (doble), $|\lambda| &lt; 1$: <strong>estable</strong> (nodo).</li>
+  <li>$\left(\frac14,\frac18\right)$: $(0.5 - \lambda)^2 = 0.5 \Rightarrow \lambda = 0.5 \pm 0.707$, o sea $1.207$ y $-0.207$. Uno fuera del círculo unidad y otro dentro: <strong>silla</strong> (inestable).</li>
+</ol>
+</section>
+
+<section data-pestana="Ej. 5" id="p25-5">
+<h3 data-ejercicio="p25-5">Bifurcación pitchfork</h3>
+<ol class="pasos" data-revelar>
+  <li><strong>Equilibrios:</strong> $x(\mu - x^2) = 0 \Rightarrow x = 0$ siempre, y $x = \pm\sqrt\mu$ solo si $\mu &gt; 0$.</li>
+  <li><strong>Estabilidad</strong> con $f'(x) = \mu - 3x^2$: en $x = 0$ vale $\mu$ (estable si $\mu &lt; 0$, inestable si $\mu &gt; 0$). En $\pm\sqrt\mu$ vale $-2\mu &lt; 0$: estables.</li>
+  <li><strong>Bifurcación en $\mu = 0$</strong>, tipo pitchfork supercrítica: un equilibrio estable se vuelve inestable y nacen dos estables simétricos.</li>
+</ol>
+</section>
+</div>
+
+<h2>Antecedente: 2023</h2>
+<p>Ese año el parcial fue <strong>multiple choice</strong> con 10 preguntas encadenadas sobre un mismo sistema no lineal, y cada respuesta valía solo si estaba justificada. Se permitían las tablas de clasificación. Puede no repetirse, pero refuerza lo mismo: <strong>la justificación es la mitad del puntaje</strong>.</p>
+
+<div class="hilo-salida">
+  <span class="etiqueta-hilo">Para repasar justo antes</span>
+  <p>El <a href="#/machete">machete</a> está ordenado como estos parciales: inversa con tramos, Markov con justificación y lineales, con las frases para justificar listas para usar.</p>
+  <a class="siguiente-hilo" href="#/machete">→ Machete del recuperatorio</a>
+</div>

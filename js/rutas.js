@@ -23,6 +23,7 @@ export const paginas = [
   { id: "mi-practica", grupo: "practica", titulo: "Tu práctica", resumen: "Todo lo que hay para practicar y cuánto llevás hecho.", claves: "practica progreso resueltos avance" },
   { id: "machete", grupo: "practica", titulo: "Machete del recuperatorio", resumen: "Fórmulas, recetas y los errores que marca la cátedra, en una página.", claves: "machete resumen formulas tabla errores cheatsheet" },
   { id: "ejercicios", grupo: "practica", titulo: "Ejercicios de guía resueltos", resumen: "Los ejercicios de cuenta de las guías 1 a 4, paso a paso.", claves: "guia ejercicios resueltos lcg chi poisson markov autovalores", amplia: true },
+  { id: "parciales", grupo: "practica", titulo: "Parciales anteriores resueltos", resumen: "Los parciales de 1C 2026 y 1C 2025 de la cátedra, resueltos, y lo que se repite.", claves: "parcial anterior 2026 2025 resuelto examen real inversa markov ergodicidad lineal" },
   { id: "simulacro", grupo: "practica", titulo: "Simulacro de recuperatorio", resumen: "Un examen propio con el formato del 9/10 y su resolución.", claves: "simulacro parcial examen modelo resolucion" },
   { id: "quiz", grupo: "practica", titulo: "Quiz por tema", resumen: "Preguntas rápidas con explicación para fijar conceptos.", claves: "quiz preguntas test verdadero falso" },
 

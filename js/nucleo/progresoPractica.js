@@ -12,6 +12,7 @@ export const ejerciciosDeGuia = [
   "g4-5", "g4-7", "g4-8", "g4-11", "g4-12", "g4-16b",
 ];
 export const ejerciciosDelSimulacro = ["s-1", "s-2", "s-3", "s-4", "s-5"];
+export const ejerciciosDeParciales = ["p26-1", "p26-2", "p26-3", "p26-4", "p25-1", "p25-2", "p25-3", "p25-4", "p25-5"];
 export const PREGUNTAS_POR_RONDA = 10;
 
 const leerResueltos = () => new Set(leerGuardado("resueltos", []));
@@ -40,6 +41,7 @@ export function resumenPractica() {
   return {
     guias: contar(ejerciciosDeGuia, resueltos),
     simulacro: contar(ejerciciosDelSimulacro, resueltos),
+    parciales: contar(ejerciciosDeParciales, resueltos),
     quiz: { hechos: leerGuardado("record-general", 0), total: PREGUNTAS_POR_RONDA },
   };
 }
@@ -50,6 +52,7 @@ export function insigniaDePagina(id) {
   const fraccion = ({ hechos, total }) => ({ texto: `${hechos}/${total}`, completa: hechos === total && total > 0 });
   if (id === "ejercicios") return fraccion(r.guias);
   if (id === "simulacro") return fraccion(r.simulacro);
+  if (id === "parciales") return fraccion(r.parciales);
   if (id === "quiz") return r.quiz.hechos ? fraccion(r.quiz) : null;
   return null;
 }

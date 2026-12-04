@@ -115,6 +115,38 @@
   <div class="tarjeta"><h3>Ergódica</h3><p>Irreducible + aperiódica + recurrente positiva. <strong>Converge</strong> a un $\pi$ único con todas las componentes positivas.</p></div>
 </div>
 
+<h3>Para qué sirve “ergódica” en el parcial</h3>
+<p>Cuando la cadena es ergódica pasan tres cosas, y cada una responde a una pregunta típica:</p>
+<ol class="pasos">
+  <li>$\pi = \pi P$ tiene <strong>una sola</strong> solución: “encontrar la distribución estacionaria” tiene respuesta única.</li>
+  <li>$\mathbf p(n) \to \pi$ desde cualquier arranque: “probabilidad a largo plazo” o “distribución límite”.</li>
+  <li>La <strong>fracción del tiempo</strong> que la cadena pasa en el estado $j$, a la larga, es $\pi_j$: “qué porcentaje del tiempo está en…”.</li>
+</ol>
+<p>En el parcial de 1C 2026 pidieron indicar <em>dónde</em> se usa: en el estacionario y en el porcentaje del tiempo, no en simular unos pocos pasos. Para justificarla en una cadena finita alcanza con dos cosas: <strong>irreducible</strong> (todos los estados se comunican) y <strong>aperiódica</strong> (un lazo $p_{ii} &gt; 0$ alcanza; sin lazos, el mcd de los largos de los ciclos tiene que ser 1).</p>
+
+<h3>Simular la cadena con números dados</h3>
+<p>Es la recta 0–1 del primer tema, una vez por paso. Cada <strong>fila</strong> de $P$ corta la recta en tramos (acumulando la fila), y en cada paso se usa la fila del estado en el que estás.</p>
+<div class="con-figura">
+  <div>
+    <p>Con la máquina del parcial 1C 2026, arrancando en el estado 0 y con $U = 0.83,\ 0.45,\ 0.62$:</p>
+    <ol class="pasos">
+      <li>Fila 0 $= (0.75, 0.25, 0)$: $[0, 0.75) \to 0$, $[0.75, 1) \to 1$. Sale $0.83$ → <strong>1</strong>.</li>
+      <li>Fila 1 $= (0.5, 0.25, 0.25)$: $[0, 0.5) \to 0$, $[0.5, 0.75) \to 1$, $[0.75, 1) \to 2$. Sale $0.45$ → <strong>0</strong>.</li>
+      <li>De nuevo la fila 0. Sale $0.62$ → <strong>0</strong>.</li>
+    </ol>
+    <p>Resultado: $0 \to 1 \to 0 \to 0$. Escribí los intervalos: los piden explícitamente.</p>
+  </div>
+  <div class="tabla-envoltura"><table>
+    <thead><tr><th>Desde</th><th>→ 0</th><th>→ 1</th><th>→ 2</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>$[0, 0.75)$</td><td>$[0.75, 1)$</td><td>—</td></tr>
+      <tr><td>1</td><td>$[0, 0.5)$</td><td>$[0.5, 0.75)$</td><td>$[0.75, 1)$</td></tr>
+      <tr><td>2</td><td>—</td><td>$[0, 0.5)$</td><td>$[0.5, 1)$</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<p class="chico texto-2">El ejercicio completo, con $\pi = (4/7,\ 2/7,\ 1/7)$, está en <a href="#/parciales">Parciales anteriores</a>.</p>
+
 <h3>PageRank, el ejemplo de la clase</h3>
 <p>Un navegante que hace clic al azar en los links es una cadena de Markov sobre las páginas; la importancia de cada página es su $\pi_j$. La versión simple no garantiza ergodicidad (páginas sin salida, grupos cerrados); Google le agrega un “salto al azar” a cualquier página con probabilidad chica, que la hace irreducible y aperiódica.</p>
 

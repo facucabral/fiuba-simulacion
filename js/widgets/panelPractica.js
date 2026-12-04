@@ -4,6 +4,7 @@ import { resumenPractica } from "../nucleo/progresoPractica.js";
 
 const TARJETAS = [
   { id: "ejercicios", tipo: "Guías de la cátedra", titulo: "Ejercicios resueltos", texto: "Los de cuenta de las guías 1 a 4, paso a paso.", tinte: "--u-practica", dato: (r) => r.guias, unidad: "resueltos", detalle: true },
+  { id: "parciales", tipo: "Exámenes reales", titulo: "Parciales 2026 y 2025", texto: "Los de la cátedra, resueltos.", tinte: "--u-aleatorio", dato: (r) => r.parciales, unidad: "ejercicios" },
   { id: "simulacro", tipo: "Formato del 9/10", titulo: "Simulacro", texto: "Un examen completo para hacer con reloj.", tinte: "--u-dinamica", dato: (r) => r.simulacro, unidad: "ejercicios" },
   { id: "quiz", tipo: "Conceptos", titulo: "Quiz por tema", texto: "Preguntas rápidas con explicación.", tinte: "--u-extra", dato: (r) => r.quiz, unidad: "mejor ronda" },
   { id: "machete", tipo: "Repaso", titulo: "Machete", texto: "Todo en una hoja: fórmulas, recetas y trampas.", tinte: "--u-procesos", dato: null, unidad: "" },
