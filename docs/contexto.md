@@ -24,6 +24,10 @@ Fecha: 2026-12-01. Objetivo inmediato: preparar el primer recuperatorio del vier
 
 ## Pendientes posibles
 
+- **λ y parámetros (1.2 y 2.4):** λ aparece suelto en la tabla de 1.2 y como deslizador sin nombre en el interactivo de inversa, antes de presentarse en 3.1. Presentarlo como tasa (eventos por unidad de tiempo, espera media 1/λ) antes de usarlo. Rotular el deslizador “λ · tasa…”, “a · medio ancho”, “α · peso de la cola”. En cada distribución, decir qué hace cada parámetro (escala, forma, normalización), leer cada término (e^{−λx} = seguir esperando, 37 % en x = 1/λ, −ln(1−U) = exponencial de media 1, 1/λ escala) y dar chequeos de sentido común (duplicar λ divide X por 2).
+- **Discretas (2.3), binomial:** hoy usa “Bernoulli” sin presentarlo y aprieta todo en un párrafo. Reescribir: Bernoulli = una pregunta sí/no (recta en 2 tramos); binomial = cuántos “sí” en n (no confundir con Poisson, que cuenta llegadas en un tiempo). Ejemplo n=3, p=0.2 con las dos formas: 3 uniformes (0.35, 0.12, 0.77 → 1) contra la tabla 0.512 / 0.384 / 0.096 / 0.008 con una sola U (0.6 → 1). Anotar la fórmula término a término (p^k(1−p)^{n−k} = un orden; C(n,k) = cuántos órdenes). Explicar el costo (n uniformes contra una búsqueda corta si p es chico) y sacar “buscar desde la moda”. Figura: n urnas chicas contra una urna grande.
+- **Tests (χ²), dudas de Facundo del 4/12:** explicar los grados de libertad en criollo (los K conteos suman n, solo K−1 diferencias son libres; analogía de las 96 empanadas). Mostrar que la curva χ²_gl es la distribución de D² con un generador perfecto, con promedio = gl, y que el umbral se corre a la derecha con más gl. Aclarar que no hay un “D² correcto”: con un generador bueno D² fluctúa alrededor de gl, todo lo que queda bajo el umbral se acepta y un D² casi 0 también es sospechoso. Mencionar que bajar α sube el umbral. Ideal: figura animada que repita el experimento con un dado perfecto y arme el histograma de D².
+
 - Machete en PDF (`herramientas/generarMachetePdf.ps1`, adaptar rutas).
 - Reducir el peso de los PDFs de las teóricas.
 - Si aparece el enunciado del parcial del 9/10, agregarlo resuelto.

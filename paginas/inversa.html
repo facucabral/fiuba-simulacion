@@ -32,8 +32,8 @@
 <p>Por qué funciona, en tres renglones:</p>
 <ol class="pasos">
   <li>$P(X \le x) = P(F_X^{-1}(U) \le x)$: reemplazamos $X$ por cómo la fabricamos.</li>
-  <li>$\phantom{P(X \le x)} = P(U \le F_X(x))$: aplicamos $F_X$ a los dos lados (es creciente, no da vuelta la desigualdad).</li>
-  <li>$\phantom{P(X \le x)} = F_X(x)$: porque la máquina no prefiere zonas, $P(U \le u) = u$.</li>
+  <li>$P(F_X^{-1}(U) \le x) = P(U \le F_X(x))$: aplicamos $F_X$ a los dos lados (es creciente, no da vuelta la desigualdad).</li>
+  <li>$P(U \le F_X(x)) = F_X(x)$: porque la máquina no prefiere zonas, $P(U \le u) = u$.</li>
 </ol>
 <p>O sea, $X$ tiene exactamente la acumulada $F_X$.</p>
 <div class="aviso intuicion">
