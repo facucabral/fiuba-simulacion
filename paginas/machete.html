@@ -85,7 +85,7 @@
 <div class="grilla">
   <div class="tarjeta"><h3>Rechazo</h3><p>$c = \max\frac{f_X}{f_Y}$ (derivar e igualar a 0). Generar $t$ de $Y$ y $U$; aceptar si $U \le \frac{f_X(t)}{c\,f_Y(t)}$. Aceptación $1/c$, intentos medios $c$.</p></div>
   <div class="tarjeta"><h3>Discreta</h3><p>$X = x_k$ si $F_{k-1} &lt; U \le F_k$. Superposición: elegir la componente con $p_i$, después generar de $f_i$.</p></div>
-  <div class="tarjeta"><h3>LCG y Teorema A</h3><p>$X_{n+1} = (aX_n + c) \bmod m$, $U_n = X_n/m$. Período $m$ si: 1) $\gcd(c,m) = 1$; 2) $a-1$ múltiplo de cada primo de $m$; 3) si $4 \mid m$, $4 \mid a-1$.</p></div>
+  <div class="tarjeta"><h3>LCG y Teorema A</h3><p>$X_{n+1} = (aX_n + c) \bmod m$, $U_n = X_n/m$. Período $m$ si: 1) $\operatorname{mcd}(c,m) = 1$; 2) $a-1$ múltiplo de cada primo de $m$; 3) si $4 \mid m$, $4 \mid a-1$.</p></div>
 </div>
 <p><strong>χ²:</strong> $D^2 = \sum_{i=1}^{K}\frac{(N_i - np_i)^2}{np_i}$, gl $= K-1$ (menos parámetros estimados). Se acepta si $D^2 &lt; \chi^2_{K-1;\,1-\alpha}$. Esperados $\ge 5$.</p>
 <div class="tabla-envoltura"><table>

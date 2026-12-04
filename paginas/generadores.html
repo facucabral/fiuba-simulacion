@@ -104,7 +104,7 @@
   <span class="titulo-aviso">Teorema A (Hull y Dobell, 1962)</span>
   <p>Un LCG con $c \neq 0$ recorre las $m$ horas (período $m$) <strong>si y solo si</strong> se cumplen las tres:</p>
   <ol>
-    <li>$c$ y $m$ son <strong>coprimos</strong>: no tienen ningún divisor en común salvo el 1.</li>
+    <li>$c$ y $m$ son <strong>coprimos</strong>: no tienen ningún divisor en común salvo el 1. Se escribe $\operatorname{mcd}(c, m) = 1$ (máximo común divisor); la Teórica 2 dice “$c$ es relativo primo con $m$”.</li>
     <li>$a-1$ es múltiplo de <strong>cada primo que divide a $m$</strong>. (Para $m = 10 = 2\cdot5$, los primos son 2 y 5; para $m = 8 = 2^3$, solo el 2.)</li>
     <li>Si $m$ es múltiplo de 4, $a-1$ también tiene que ser múltiplo de 4.</li>
   </ol>
@@ -130,7 +130,7 @@
 <h3>Receta para el parcial</h3>
 <ol class="receta">
   <li>Factorizá $m$ en primos.</li>
-  <li>¿$\gcd(c, m) = 1$? Si $c=0$, el teorema no aplica (ver multiplicativos abajo).</li>
+  <li>¿$\operatorname{mcd}(c, m) = 1$? Si $c=0$, el teorema no aplica (ver multiplicativos abajo).</li>
   <li>¿$a-1$ es divisible por cada primo de $m$?</li>
   <li>¿$4 \mid m$? Entonces exigí $4 \mid a-1$.</li>
   <li>Si las tres valen, período $= m$. Si alguna falla, el período es menor: generá la secuencia hasta que se repita y contá.</li>
@@ -149,7 +149,7 @@
     <p><strong>Período 10</strong>: visita todas las horas. Los 11 primeros (desde $X_1$): $4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4$. Con $X_0 = 1$ (inciso b) es el mismo ciclo empezado en otro lugar.</p>
   </div>
   <div class="paso-visual" data-titulo="c) ¿Cumple el Teorema A?">
-    <p>Sí: $\gcd(7, 10) = 1$ ✓ · $a - 1 = 0$ es múltiplo de 2 y de 5 ✓ · 10 no es múltiplo de 4 ✓.</p>
+    <p>Sí: $\operatorname{mcd}(7, 10) = 1$ ✓ · $a - 1 = 0$ es múltiplo de 2 y de 5 ✓ · 10 no es múltiplo de 4 ✓.</p>
   </div>
   <div class="paso-visual" data-titulo="c) ¿Entonces por qué no sirve?">
     <p>Mirá los pares: caen sobre <strong>dos rayas</strong>. Con $a = 1$, cada número es el anterior más 0.7 (dando la vuelta en 1): si ves uno, sabés el siguiente.</p>
@@ -194,7 +194,7 @@
 <p>Un LCG tiene $m = 12$, $a = 7$, $c = 5$. ¿Tiene período completo? Generá la secuencia desde $X_0 = 0$.</p>
 <details class="desplegable">
   <summary>Ver la respuesta</summary>
-  <div class="contenido-desplegable"><p>Primos de 12: 2 y 3. $\gcd(5,12) = 1$ ✓; $a - 1 = 6$ es múltiplo de 2 y de 3 ✓; pero 12 es múltiplo de 4 y 6 no ✗. No tiene período completo: $0, 5, 4, 9, 8, 1, 0, \dots$ período 6.</p></div>
+  <div class="contenido-desplegable"><p>Primos de 12: 2 y 3. $\operatorname{mcd}(5,12) = 1$ ✓; $a - 1 = 6$ es múltiplo de 2 y de 3 ✓; pero 12 es múltiplo de 4 y 6 no ✗. No tiene período completo: $0, 5, 4, 9, 8, 1, 0, \dots$ período 6.</p></div>
 </details>
 
 <h2>Conexión con el TP</h2>
