@@ -1,0 +1,68 @@
+<header class="encabezado">
+  <span class="antetitulo">2 · Números y variables aleatorias · Teórica 3</span>
+  <h1>Variables <em>discretas</em></h1>
+  <p class="bajada">La recta 0–1 del primer tema, ahora con nombre y receta: cómo convertir un número uniforme en una opción entre varias.</p>
+</header>
+
+<div class="hilo-entrada">
+  <span class="etiqueta-hilo">Venimos de</span>
+  <p>Ya tenemos números $U$ entre 0 y 1 en los que podemos confiar (pasaron los tests).</p>
+  <p class="pregunta-hoy">En la caja dijimos “si $U &lt; 0.8$, efectivo”. ¿Cómo se hace eso en general, con tres, cuatro o veinte opciones?</p>
+</div>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra</span>
+  <p>Ya lo hiciste sin saberlo. La recta de 0 a 1 es una regla de un metro: pintás un tramo por cada opción, del largo de su probabilidad, y tirás un dardo al azar. El color donde cae es el resultado. Si mañana aparece el pago con débito, solo hay que pintar un tramo más.</p>
+</div>
+
+<h2>Con tres formas de pago</h2>
+<p>Supongamos 60 % efectivo, 25 % débito y 15 % transferencia. Pintamos los tramos uno después del otro:</p>
+<div class="tabla-envoltura"><table>
+  <thead><tr><th>Opción</th><th>Probabilidad $p_k$</th><th>Tramo de la recta</th><th>Acumulada $F_k$</th></tr></thead>
+  <tbody>
+    <tr><td>Efectivo</td><td>0.60</td><td>$0 &lt; U \le 0.60$</td><td>0.60</td></tr>
+    <tr><td>Débito</td><td>0.25</td><td>$0.60 &lt; U \le 0.85$</td><td>0.85</td></tr>
+    <tr><td>Transferencia</td><td>0.15</td><td>$0.85 &lt; U \le 1$</td><td>1</td></tr>
+  </tbody>
+</table></div>
+<p>Los bordes de los tramos son las probabilidades <strong>sumadas</strong> hasta ese punto: la acumulada $F_k$. Si sale $U = 0.72$, está entre 0.60 y 0.85 → débito.</p>
+
+<div data-widget="escalera"></div>
+
+<h2>La receta: el método del intervalo</h2>
+<p>Si $X$ toma los valores $x_1, x_2, \dots$ con probabilidades $p_1, p_2, \dots$, se arman las acumuladas $F_k = p_1 + \dots + p_k$ y:</p>
+<div class="formula destacada">$$X = x_k \quad \text{si} \quad F_{k-1} &lt; U \le F_k \qquad (F_0 = 0)$$</div>
+<p>Para ganar velocidad conviene ordenar los valores de mayor a menor probabilidad: el más frecuente se encuentra en la primera comparación.</p>
+
+<h2>Urnas y monedas (Guía 1, Ej. 7 y 8)</h2>
+<p>Antes de las computadoras, la “máquina” era una urna con bolas o una moneda. Las guías piden demostrar que con eso se puede simular cualquier experimento discreto:</p>
+<div class="grilla dos">
+  <div class="tarjeta">
+    <h3>Urna</h3>
+    <p>$p = (\tfrac13, \tfrac15, \tfrac14, \tfrac17, p_5)$. Denominador común: $\text{mcm}(3,5,4,7) = 420$. Bolas: $140, 84, 105, 60$ y $p_5 = 1 - \tfrac{389}{420} = \tfrac{31}{420}$ → 31 bolas. Total 420. Con probabilidades racionales siempre se puede.</p>
+  </div>
+  <div class="tarjeta">
+    <h3>Moneda con rechazo</h3>
+    <p>Tres tiradas dan un número binario de 0 a 7. Se acepta si está en $\{0,\dots,5\}$: probabilidad $\tfrac68 = \tfrac34$. Cada valor aceptado tiene probabilidad $\frac{1/8}{3/4} = \tfrac16$: equiprobables. Es la primera aparición de una idea que vuelve más adelante: <em>tirar y descartar</em>.</p>
+  </div>
+</div>
+
+<h2>Binomial: cuántos de $n$ clientes pagan por transferencia (Guía 1, Ej. 17)</h2>
+<ol class="pasos">
+  <li><strong>Sumar Bernoullis:</strong> simular los $n$ clientes uno por uno (una uniforme cada uno) y contar cuántos cayeron en el tramo de transferencia. Cuesta $n$ uniformes por muestra.</li>
+  <li><strong>Intervalo:</strong> calcular las $n+1$ probabilidades $\binom nk p^k(1-p)^{n-k}$ y usar la receta de arriba. Una sola uniforme por muestra, pero hay que precalcular y buscar.</li>
+</ol>
+<p>Para $n$ grande, la segunda es más rápida si se busca desde la moda; con $p$ chico (0.1) casi todo cae en los primeros valores y la búsqueda termina enseguida.</p>
+
+<div class="aviso parcial">
+  <span class="titulo-aviso">Ojo en el parcial</span>
+  <p>Las probabilidades tienen que sumar 1: calculá la última como complemento. Y cuidado con los bordes ($&lt;$ o $\le$): con variables continuas no importa, con la uniforme discreta de una calculadora sí.</p>
+</div>
+
+<div class="hilo-salida">
+  <span class="etiqueta-hilo">Qué nos llevamos</span>
+  <p>Para elegir entre opciones: cortar la recta 0–1 en tramos del largo de cada probabilidad. Los bordes son la acumulada en escalera.</p>
+  <span class="etiqueta-hilo" style="margin-top:10px">Lo que queda pendiente</span>
+  <p>La demora del cobro no es una opción entre pocas: puede ser cualquier número. En el interactivo, subí la cantidad de tramos: la escalera se vuelve una curva. ¿Cómo se usa esa curva para generar cualquier variable continua?</p>
+  <a class="siguiente-hilo" href="#/inversa">→ Transformada inversa</a>
+</div>

@@ -1,0 +1,51 @@
+<header class="encabezado">
+  <span class="antetitulo">4 · Sistemas dinámicos · Teórica 7 · práctica 6 · fuera del corte del parcial</span>
+  <h1>No lineales: <em>linealizar</em> y simular</h1>
+  <p class="bajada">Los sistemas no lineales pueden tener varios puntos fijos. La herramienta es mirar cada uno con lupa: cerca del punto fijo, el sistema se comporta como uno lineal cuya matriz es la Jacobiana.</p>
+</header>
+
+<div class="aviso">
+  <p class="chico" style="margin:0"><strong>Alcance:</strong> según la práctica del 5/10, los no lineales no entraron en el parcial del 9/10. Si te sobra tiempo, la linealización es un paso corto desde lo lineal y conviene tenerla.</p>
+</div>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra</span>
+  <p>La Tierra es redonda, pero tu cuadra parece plana. Un sistema no lineal es curvo, pero si hacés zoom alrededor de un punto fijo se ve “recto”: lineal. Ahí usás todo lo que ya sabés (autovalores y la tabla), con la Jacobiana en lugar de $A$.</p>
+</div>
+
+<h2>Receta de la linealización</h2>
+<ol class="receta">
+  <li>Puntos fijos: discreto $\mathbf x^* = F(\mathbf x^*)$; continuo $G(\mathbf x^*) = 0$. Puede haber varios.</li>
+  <li>Jacobiana: $J = \begin{bmatrix}\partial F_1/\partial x & \partial F_1/\partial y\\ \partial F_2/\partial x & \partial F_2/\partial y\end{bmatrix}$.</li>
+  <li>Evaluala en cada punto fijo.</li>
+  <li>Autovalores de $J(\mathbf x^*)$ y la misma tabla: $|\lambda|$ vs 1 (discreto), $\operatorname{Re}\lambda$ vs 0 (continuo).</li>
+</ol>
+<p class="chico texto-2">Si algún autovalor cae justo en la frontera ($|\lambda|=1$ o $\operatorname{Re}\lambda = 0$) la linealización no alcanza para decidir.</p>
+
+<div data-widget="secuencia" data-titulo="Guía 4, ejercicio 15 (discreto)">
+  <div class="paso-visual" data-titulo="Puntos fijos">
+    <p>$x = xy$, $y = y(x-1)$. De la primera: $x(1-y) = 0$. Si $x = 0$: $y = -y \Rightarrow y=0$. Si $y = 1$: $1 = x - 1 \Rightarrow x = 2$. Puntos: $(0,0)$ y $(2,1)$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Jacobiana">
+    <p>$J = \begin{bmatrix} y & x\\ y & x-1\end{bmatrix}$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="En (0,0)">
+    <p>$J = \begin{bmatrix}0&0\\0&-1\end{bmatrix}$, autovalores $0$ y $-1$. Un $|\lambda| = 1$: <strong>punto neutral</strong> (la linealización no decide del todo).</p>
+  </div>
+  <div class="paso-visual" data-titulo="En (2,1)">
+    <p>$J = \begin{bmatrix}1&2\\1&1\end{bmatrix}$, $\lambda = 1 \pm \sqrt2$: $2.41$ y $-0.41$. <strong>Saddle</strong>.</p>
+  </div>
+</div>
+
+<div class="grilla dos">
+  <div class="tarjeta"><h3>Logística continua (Ej. 18)</h3><p>$\dot x = rx(1 - x/K)$. Equilibrios $0$ y $K$. $G'(x) = r(1 - 2x/K)$: $G'(0) = r &gt; 0$ inestable; $G'(K) = -r &lt; 0$ estable. La población converge a $K$.</p></div>
+  <div class="tarjeta"><h3>Lotka-Volterra (Ej. 17a)</h3><p>$\dot x = x - xy$, $\dot y = -y + xy$. Equilibrios $(0,0)$ y $(1,1)$. En $(1,1)$: $J = \begin{bmatrix}0&-1\\1&0\end{bmatrix}$, $\lambda = \pm i$: centro. Presas y predadores oscilan.</p></div>
+</div>
+
+<h2>Simular un sistema continuo</h2>
+<div class="grilla">
+  <div class="tarjeta"><h3>Euler</h3><p>$\mathbf x_{k+1} = \mathbf x_k + \Delta t\,G(\mathbf x_k)$. Simple, error proporcional a $\Delta t$, y puede volverse inestable si $\Delta t$ es grande. La slide lo marca “MALO!!”.</p></div>
+  <div class="tarjeta"><h3>Runge-Kutta 4</h3><p>Promedia cuatro pendientes por paso. Error proporcional a $\Delta t^4$: mucho más preciso con el mismo paso.</p></div>
+  <div class="tarjeta"><h3>Paso adaptativo</h3><p>Ajusta $\Delta t$ según el error estimado: <code>ode45</code> en MATLAB, <code>scipy.integrate.ode</code> con <code>dopri5</code> (Dormand–Prince) en Python.</p></div>
+</div>
+<p>El modelo SIR de la teórica ($\dot S = -\alpha SI$, $\dot I = \alpha SI - bI$, $\dot R = bI$) se simula así. Sus equilibrios son todos los puntos con $I = 0$: una epidemia termina cuando no quedan infectados, no cuando no quedan susceptibles.</p>

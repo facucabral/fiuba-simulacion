@@ -1,0 +1,86 @@
+<header class="encabezado">
+  <span class="antetitulo">4 · Sistemas dinámicos · Teórica 7 · práctica 6</span>
+  <h1>Sistemas lineales <em>continuos</em></h1>
+  <p class="bajada">Misma pregunta que en discreto, otra regla: en tiempo continuo lo que decide es el <strong>signo de la parte real</strong> de los autovalores. Es el error que más se cometió en el parcial.</p>
+</header>
+
+<div class="hilo-entrada">
+  <span class="etiqueta-hilo">Venimos de</span>
+  <p>En discreto, cada paso multiplica por los autovalores y la estabilidad se decide comparando $|\lambda|$ con 1.</p>
+  <p class="pregunta-hoy">Si la heladera se describe con la velocidad de cambio en cada instante (no minuto a minuto), ¿qué decide si vuelve a lo normal?</p>
+</div>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra</span>
+  <p>En continuo la regla no dice “cuánto vale dentro de un minuto” sino “a qué velocidad cambia ahora”: si la heladera está 5 °C arriba, se enfría a cierta velocidad; si está 1 °C arriba, más despacio. Lo que sale es un decaimiento exponencial $e^{\lambda t}$. Entonces el autovalor ya no es un multiplicador por paso sino una <strong>velocidad</strong>: si $\lambda = -3$, $e^{-3t}$ se apaga rapidísimo y es estable, aunque $|\lambda| = 3$ sea “grande”. Si $\lambda = 0.1$, crece despacio pero crece. La frontera deja de ser $|\lambda| = 1$ y pasa a ser <strong>el signo</strong>: $\operatorname{Re}(\lambda) = 0$.</p>
+</div>
+
+<p>Esto es lo más importante de la página. Elegí un mismo $\lambda$ y mirá qué hace en discreto ($\lambda^t$) y en continuo ($e^{\lambda t}$):</p>
+
+<div data-widget="frontera"></div>
+
+<h2>El sistema</h2>
+<div class="formula destacada">$$\frac{d\mathbf x}{dt} = A\,\mathbf x + \mathbf b$$</div>
+<p><strong>Equilibrio</strong>: donde la derivada se anula (nada cambia), $A\mathbf x^* + \mathbf b = 0 \Rightarrow \mathbf x^* = -A^{-1}\mathbf b$. Con $\mathbf y = \mathbf x - \mathbf x^*$ queda $\dot{\mathbf y} = A\mathbf y$, cuya solución es</p>
+<div class="formula">$$\mathbf y(t) = c_1 e^{\lambda_1 t}\mathbf e_1 + c_2 e^{\lambda_2 t}\mathbf e_2, \qquad |e^{\lambda t}| = e^{\operatorname{Re}(\lambda)\,t}$$</div>
+<p>La parte imaginaria solo hace girar ($e^{i\omega t}$ tiene módulo 1). Lo que crece o decrece es $e^{\operatorname{Re}(\lambda)t}$.</p>
+
+<div class="grilla dos">
+  <div class="tarjeta"><h3>Discreto</h3><p>$\mathbf x_t = A\mathbf x_{t-1} + \mathbf b$<br>Punto fijo: $(I-A)^{-1}\mathbf b$<br>Se mira <strong>$|\lambda|$ contra 1</strong></p></div>
+  <div class="tarjeta"><h3>Continuo</h3><p>$\dot{\mathbf x} = A\mathbf x + \mathbf b$<br>Equilibrio: $-A^{-1}\mathbf b$<br>Se mira <strong>$\operatorname{Re}(\lambda)$ contra 0</strong></p></div>
+</div>
+
+<h2>La tabla (Teórica 7, p. 24)</h2>
+<div class="tabla-envoltura"><table>
+  <thead><tr><th></th><th>Estable: $\operatorname{Re}(\lambda) &lt; 0$</th><th>Lyapunov estable: $\operatorname{Re}(\lambda) = 0$</th><th>Inestable: $\operatorname{Re}(\lambda) &gt; 0$</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Reales</strong></td><td>Punto estable: ambos $&lt; 0$</td><td>Punto neutral: uno $= 0$, el otro $\le 0$</td><td>Saddle: uno $&gt; 0$ y otro $&lt; 0$ · Punto inestable: ambos $&gt; 0$</td></tr>
+    <tr><td><strong>Complejos</strong></td><td>Espiral estable: $\operatorname{Re} &lt; 0$</td><td>Centro neutral: $\operatorname{Re} = 0$ (imaginarios puros)</td><td>Espiral inestable: $\operatorname{Re} &gt; 0$</td></tr>
+  </tbody>
+</table></div>
+
+<div class="aviso error">
+  <span class="titulo-aviso">El error del parcial del 9/10</span>
+  <p>“Acuérdense que en tiempo continuo lo que vamos a buscar son la parte real de los autovalores… algunos en el parcial buscaron el módulo.” (Marcelo, práctica del 19/10). Probá el ejemplo “Trampa del módulo” en el clasificador: $\lambda = -2, -3$ tienen módulo mayor que 1 y son <strong>estables</strong>.</p>
+</div>
+
+<div data-widget="clasificador" data-tipo="continuo"></div>
+
+<div data-widget="secuencia" data-titulo="Ejemplo propio: oscilador amortiguado">
+  <div class="paso-visual" data-titulo="De orden 2 a primer orden">
+    <p>$\ddot x + 0.6\dot x + x = 0$. Con $x_1 = x$, $x_2 = \dot x$: $\dot x_1 = x_2$, $\dot x_2 = -x_1 - 0.6x_2$. $\;A = \begin{bmatrix}0&1\\-1&-0.6\end{bmatrix}$, $\mathbf b = 0$, equilibrio en el origen.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Autovalores">
+    <p>$\operatorname{tr}A = -0.6$, $\det A = 1$. $\;\lambda^2 + 0.6\lambda + 1 = 0 \Rightarrow \lambda = \frac{-0.6 \pm \sqrt{0.36 - 4}}{2} = -0.3 \pm 0.954i$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Clasificar">
+    <p>Complejos con $\operatorname{Re}(\lambda) = -0.3 &lt; 0$: <strong>espiral estable</strong>. Oscila (por la parte imaginaria) y se apaga (por la real). Fijate que $|\lambda| = 1$: si hubieras mirado el módulo dirías “centro”, y está mal.</p>
+  </div>
+</div>
+
+<h2>Probá vos</h2>
+<p>$\dot x = -x + 3y$, $\;\dot y = -2x - y$. Clasificá el origen.</p>
+<details class="desplegable">
+  <summary>Ver la respuesta</summary>
+  <div class="contenido-desplegable"><p>$\operatorname{tr} = -2$, $\det = 1 + 6 = 7$: $\lambda = -1 \pm i\sqrt6$. Parte real negativa: <strong>espiral estable</strong>. Ojo: $|\lambda| = \sqrt7 &gt; 1$, y eso no importa en continuo.</p></div>
+</details>
+
+<h2>Atajo con traza y determinante (2×2)</h2>
+<p>Como $\lambda_1 + \lambda_2 = \operatorname{tr}A$ y $\lambda_1\lambda_2 = \det A$:</p>
+<ul>
+  <li>$\det A &lt; 0$ → autovalores reales de distinto signo → <strong>saddle</strong>.</li>
+  <li>$\det A &gt; 0$ y $\operatorname{tr}A &lt; 0$ → estable (punto o espiral). $\operatorname{tr}A &gt; 0$ → inestable.</li>
+  <li>$\operatorname{tr}A^2 - 4\det A &lt; 0$ → complejos → espiral (o centro si $\operatorname{tr}A = 0$).</li>
+</ul>
+<p class="chico texto-2">Este atajo vale solo en continuo. Sirve para verificar rápido, pero en el parcial mostrá los autovalores.</p>
+
+<h2>¿Y la simulación?</h2>
+<p>Para simular un sistema continuo hay que discretizarlo. Con Euler, $\mathbf x_{t+\Delta t} = \mathbf x_t + \Delta t\,A\mathbf x_t = (I + \Delta t A)\mathbf x_t$: un sistema <strong>discreto</strong> con autovalores $1 + \Delta t\lambda$. Si $\Delta t$ es grande, $|1+\Delta t\lambda|$ puede pasar de 1 y la simulación explota aunque el sistema real sea estable. Por eso la slide dice “Euler (MALO!!)” y se usa Runge-Kutta. Más en <a href="#/no-lineales">no lineales</a>.</p>
+
+<div class="hilo-salida">
+  <span class="etiqueta-hilo">Qué nos llevamos</span>
+  <p>Equilibrio $-A^{-1}\mathbf b$ y la tabla de continuo: se mira el <strong>signo de la parte real</strong> de los autovalores. Con esto termina lo que entra en el recuperatorio.</p>
+  <span class="etiqueta-hilo" style="margin-top:10px">Y ahora</span>
+  <p>Para cerrar el recorrido, hacé el <a href="#/simulacro">simulacro</a> con reloj y repasá con el <a href="#/machete">machete</a>. Si te sobra tiempo, el paso siguiente de la materia son los sistemas <a href="#/no-lineales">no lineales</a>: se analizan igual, haciendo zoom alrededor de cada equilibrio.</p>
+  <a class="siguiente-hilo" href="#/simulacro">→ Simulacro de recuperatorio</a>
+</div>

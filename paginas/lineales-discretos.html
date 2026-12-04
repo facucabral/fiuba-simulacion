@@ -1,0 +1,109 @@
+<header class="encabezado">
+  <span class="antetitulo">4 · Sistemas dinámicos · Teóricas 6 y 7 · práctica 5</span>
+  <h1>Sistemas lineales <em>discretos</em></h1>
+  <p class="bajada">El corazón del último ejercicio del parcial: encontrar el punto fijo, calcular los autovalores y decir con la tabla si es estable, inestable, silla o espiral.</p>
+</header>
+
+<div class="hilo-entrada">
+  <span class="etiqueta-hilo">Venimos de</span>
+  <p>La terminal de Markov ($q_n = 0.05 + 0.55\,q_{n-1}$) y la heladera ($\mathbf x_t = A\mathbf x_{t-1}$) son reglas que se aplican paso a paso. En el espacio de fases las vimos converger a un punto.</p>
+  <p class="pregunta-hoy">¿Cómo sabemos, sin simular, si un sistema así converge, oscila o explota?</p>
+</div>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra</span>
+  <p>En tiempo discreto cada paso <strong>multiplica</strong>. En la terminal, la distancia al estacionario se multiplicaba por 0.55 en cada control: se achicaba, convergía. Si el factor fuera 1.2, crecería sin parar. Con dos variables (la heladera) hay dos factores, uno por cada “dirección” del plano: son los <strong>autovalores</strong>. Lo que importa es su <strong>tamaño</strong> comparado con 1: $|\lambda|$.</p>
+</div>
+
+<p>Mirá antes de calcular: el clasificador dibuja trayectorias para cualquier matriz y te dice dónde cae en la tabla de la cátedra. Probá “Atractor”, “Saddle” y “Espiral inestable”.</p>
+
+<div data-widget="clasificador" data-tipo="discreto"></div>
+
+<h2>El sistema</h2>
+<p>La forma general agrega un término constante $\mathbf b$ (en la terminal era el 0.05):</p>
+<div class="formula destacada">$$\mathbf x_t = A\,\mathbf x_{t-1} + \mathbf b$$</div>
+<p><strong>Punto fijo</strong>: un estado que no cambia, $\mathbf x^* = A\mathbf x^* + \mathbf b$. Despejando:</p>
+<div class="formula">$$\mathbf x^* = (I - A)^{-1}\mathbf b \qquad (\text{si } I - A \text{ es invertible})$$</div>
+<p class="chico texto-2">Chequeo con la terminal: $q^* = \frac{0.05}{1 - 0.55} = \frac19$. Es la misma cuenta en una dimensión.</p>
+<div class="aviso clave">
+  <span class="titulo-aviso">Primer resultado (Teórica 6, p. 15)</span>
+  <p>Un sistema lineal tiene <strong>un único punto fijo</strong> (siempre que $I-A$ sea invertible). Si $\mathbf b = 0$, es el origen (la heladera). Si $I-A$ no es invertible (algún autovalor igual a 1), hay infinitos o ninguno.</p>
+</div>
+
+<h2>Por qué mandan los autovalores</h2>
+<p>Con $\mathbf y_t = \mathbf x_t - \mathbf x^*$ (la distancia al punto fijo) queda $\mathbf y_t = A\,\mathbf y_{t-1}$, o sea $\mathbf y_t = A^t \mathbf y_0$. Si $A = E\Lambda E^{-1}$:</p>
+<div class="formula">$$\mathbf y_t = E\,\Lambda^t E^{-1}\mathbf y_0 = c_1\lambda_1^t\,\mathbf e_1 + c_2\lambda_2^t\,\mathbf e_2$$</div>
+<p>Cada componente se multiplica por $\lambda_i$ en cada paso. Si $|\lambda_i| &lt; 1$, $\lambda_i^t \to 0$; si $|\lambda_i| &gt; 1$, explota. Si $\lambda$ es <strong>negativo</strong>, además cambia de signo cada paso (la trayectoria salta de un lado al otro). Si son <strong>complejos</strong> $\lambda = r e^{i\theta}$, la trayectoria gira un ángulo $\theta$ por paso y se achica o agranda según $r = |\lambda|$: espiral.</p>
+
+<h2>La tabla (Teórica 7, p. 10)</h2>
+<div class="tabla-envoltura"><table>
+  <thead><tr><th></th><th>Estable: $|\lambda| &lt; 1$</th><th>Lyapunov estable: $|\lambda| = 1$</th><th>Inestable: $|\lambda| &gt; 1$</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Reales</strong></td><td>Punto estable: $|\lambda_1|, |\lambda_2| &lt; 1$</td><td>Punto neutral: un $|\lambda|=1$ y el otro $\le 1$</td><td>Saddle: $|\lambda_1| &gt; 1$, $|\lambda_2| &lt; 1$ · Punto inestable: ambos $&gt; 1$</td></tr>
+    <tr><td><strong>Complejos</strong></td><td>Espiral estable (foco): $|\lambda_1| = |\lambda_2| &lt; 1$</td><td>Centro neutral: $|\lambda| = 1$</td><td>Espiral inestable: $|\lambda| &gt; 1$</td></tr>
+  </tbody>
+</table></div>
+<p class="chico texto-2">La tabla original está en la <a href="#" data-material="t07" data-pagina="10">Teórica 7, p. 10</a>. Para el 9/10 se permitió llevarla impresa.</p>
+
+
+
+<div class="aviso intuicion">
+  <span class="titulo-aviso">¿La heladera vuelve a lo normal?</span>
+  <p>$A = \begin{bmatrix}0.8 & 0.1\\ 0.05 & 0.85\end{bmatrix}$: $\operatorname{tr}A = 1.65$, $\det A = 0.68 - 0.005 = 0.675$. $\;\lambda^2 - 1.65\lambda + 0.675 = 0 \Rightarrow \lambda = \frac{1.65 \pm 0.15}{2}$: $0.9$ y $0.75$. Los dos módulos son menores que 1: <strong>punto estable</strong>. Sí vuelve, y el que manda es el 0.9 (el más lento): cada minuto el exceso que queda es, a la larga, un 90 % del anterior.</p>
+</div>
+
+<h3>Receta</h3>
+<ol class="receta">
+  <li>Escribí el sistema en forma matricial: $A$ y $\mathbf b$.</li>
+  <li>Punto fijo: resolvé $(I-A)\mathbf x^* = \mathbf b$.</li>
+  <li>Autovalores: $\det(A - \lambda I) = 0$. En $2\times2$: $\lambda^2 - \operatorname{tr}(A)\,\lambda + \det(A) = 0$.</li>
+  <li>Calculá $|\lambda_i|$. Si son complejos $a \pm bi$, $|\lambda| = \sqrt{a^2+b^2}$.</li>
+  <li>Ubicá en la tabla: ¿reales o complejos? ¿Cada módulo es menor, igual o mayor que 1?</li>
+</ol>
+
+<div data-widget="secuencia" data-titulo="Ejemplo propio de práctica">
+  <div class="paso-visual" data-titulo="El sistema">
+    <p>$x_t = 0.5x_{t-1} + 0.2y_{t-1} + 1$, $\;y_t = 0.1x_{t-1} + 0.6y_{t-1} + 2$. Entonces $A = \begin{bmatrix}0.5&0.2\\0.1&0.6\end{bmatrix}$, $\mathbf b = \begin{bmatrix}1\\2\end{bmatrix}$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Punto fijo">
+    <p>$I-A = \begin{bmatrix}0.5&-0.2\\-0.1&0.4\end{bmatrix}$, $\det = 0.2 - 0.02 = 0.18$. $\;\mathbf x^* = \frac{1}{0.18}\begin{bmatrix}0.4&0.2\\0.1&0.5\end{bmatrix}\begin{bmatrix}1\\2\end{bmatrix} = \frac{1}{0.18}\begin{bmatrix}0.8\\1.1\end{bmatrix} \approx \begin{bmatrix}4.44\\6.11\end{bmatrix}$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Autovalores">
+    <p>$\operatorname{tr} A = 1.1$, $\det A = 0.30 - 0.02 = 0.28$. $\;\lambda^2 - 1.1\lambda + 0.28 = 0 \Rightarrow \lambda = \frac{1.1 \pm \sqrt{1.21 - 1.12}}{2} = \frac{1.1 \pm 0.3}{2}$: $\lambda_1 = 0.7$, $\lambda_2 = 0.4$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Clasificar">
+    <p>Reales, $|0.7| &lt; 1$ y $|0.4| &lt; 1$: <strong>punto estable (atractor)</strong>. Desde cualquier condición inicial el sistema converge a $(4.44,\ 6.11)$. Es el primer ejemplo del clasificador.</p>
+  </div>
+</div>
+
+<h2>Probá vos</h2>
+<p>$x_t = 1.1x_{t-1} + 0.2y_{t-1} + 1$, $\;y_t = 0.5y_{t-1} + 1$. Punto fijo y clasificación.</p>
+<details class="desplegable">
+  <summary>Ver la respuesta</summary>
+  <div class="contenido-desplegable"><p>$A = \begin{bmatrix}1.1 & 0.2\\ 0 & 0.5\end{bmatrix}$ es triangular: $\lambda = 1.1$ y $0.5$ → <strong>saddle</strong>. De la segunda ecuación $y^* = 2$; de la primera $x^* = 1.1x^* + 0.4 + 1 \Rightarrow x^* = -14$. Punto fijo $(-14, 2)$.</p></div>
+</details>
+
+<h2>Dos ejemplos de la guía</h2>
+<div class="grilla dos">
+  <div class="tarjeta">
+    <h3>Fibonacci (Guía 4, Ej. 8)</h3>
+    <p>$A = \begin{bmatrix}1&1\\1&0\end{bmatrix}$: $\lambda^2 - \lambda - 1 = 0$, $\lambda = \frac{1\pm\sqrt5}{2}$: $1.618$ y $-0.618$. Un módulo mayor y otro menor que 1: <strong>saddle</strong>. La serie crece como $1.618^t$ (la razón áurea).</p>
+  </div>
+  <div class="tarjeta">
+    <h3>Tres variables (Guía 4, Ej. 12)</h3>
+    <p>$A = \begin{bmatrix}1&-1&0\\-1&-3&1\\0&1&1\end{bmatrix}$: autovalores $1$ y $-1 \pm \sqrt6$, o sea $1$, $1.45$ y $-3.45$. Hay un $|\lambda| &gt; 1$: <strong>inestable</strong>, diverge alternando signo (domina $-3.45$). Como hay un $\lambda = 1$, $I - A$ no es invertible: los puntos fijos forman una recta.</p>
+  </div>
+</div>
+
+<div class="aviso parcial">
+  <span class="titulo-aviso">Ojo en el parcial</span>
+  <p>En <strong>discreto</strong> se compara el <strong>módulo</strong> con 1. Un $\lambda = -0.9$ es estable (se acerca oscilando) y un $\lambda = -1.5$ es inestable aunque sea negativo. El signo negativo no hace estable a nada: eso es en continuo. Y si los autovalores son complejos, los dos tienen el mismo módulo: alcanza con calcular uno.</p>
+</div>
+
+<div class="hilo-salida">
+  <span class="etiqueta-hilo">Qué nos llevamos</span>
+  <p>Punto fijo $(I-A)^{-1}\mathbf b$, autovalores con $\lambda^2 - \operatorname{tr}A\,\lambda + \det A = 0$ y la tabla: en discreto se compara $|\lambda|$ con 1.</p>
+  <span class="etiqueta-hilo" style="margin-top:10px">Lo que queda pendiente</span>
+  <p>Medimos la heladera una vez por minuto. Pero la temperatura cambia todo el tiempo, no a saltos. Si la regla describe la <em>velocidad</em> de cambio en cada instante, ¿sigue valiendo comparar con 1?</p>
+  <a class="siguiente-hilo" href="#/lineales-continuos">→ Sistemas lineales continuos</a>
+</div>

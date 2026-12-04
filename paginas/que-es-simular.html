@@ -1,0 +1,64 @@
+<header class="encabezado">
+  <span class="antetitulo">1 · Introducción · Teórica 1</span>
+  <h1>¿Qué es <em>simular</em>?</h1>
+  <p class="bajada">Arrancamos sin fórmulas: con una caja de supermercado, una pregunta y una máquina que tira números entre 0 y 1.</p>
+</header>
+
+<div class="hilo-entrada">
+  <span class="etiqueta-hilo">El problema de partida</span>
+  <p>El encargado de un supermercado quiere saber <strong>con qué frecuencia un cobro tarda más de 10 segundos</strong> y si le conviene abrir una segunda caja. Podría pararse una semana con un cronómetro… o imitar la caja en una computadora y probar mil escenarios en un minuto.</p>
+  <p class="pregunta-hoy">¿Cómo se “imita” una caja si no sabemos qué va a hacer cada cliente?</p>
+</div>
+
+<h2>Lo que sabemos de la caja</h2>
+<p>No sabemos qué va a hacer <em>el próximo</em> cliente, pero mirando una tarde sí sabemos cómo se comportan <em>en conjunto</em>:</p>
+<ul>
+  <li>De cada 10 clientes, unos <strong>8 pagan en efectivo</strong> y <strong>2 por transferencia</strong>.</li>
+  <li>Los que pagan en efectivo tardan entre <strong>0 y 5 segundos</strong>; los de transferencia, entre <strong>6 y 15</strong> (hay que abrir la app, escanear, esperar la confirmación).</li>
+</ul>
+<p>Con eso alcanza para fabricar clientes de mentira que se comporten como los de verdad.</p>
+
+<h2>La máquina de números</h2>
+<p>Imaginá una máquina que, cada vez que apretás un botón, te da un número al azar entre 0 y 1, sin preferir ninguna zona: 0.34, 0.91, 0.07… Ahora le ponemos una regla:</p>
+<div class="formula destacada">Si sale un número <strong>menor que 0.8</strong> → el cliente paga en <strong>efectivo</strong>. Si sale <strong>entre 0.8 y 1</strong> → paga por <strong>transferencia</strong>.</div>
+<p>Como la máquina no prefiere ninguna zona, el 80 % de las veces cae en el primer tramo (mide 0.8 de largo) y el 20 % en el segundo. <strong>Eso ya es una simulación</strong>: cada número es un cliente inventado que respeta las proporciones reales. Probalo:</p>
+
+<div data-widget="caja"></div>
+
+<p>Tocá “1 cliente” varias veces: cada uno es impredecible. Después tocá “+1000”: la proporción se acerca al 80 %. <strong>Uno solo no dice nada; muchos juntos dicen mucho.</strong></p>
+
+<h3>Segundo paso: cuánto tarda</h3>
+<p>Activá “Ver también la demora”. Ahora el <em>mismo</em> número decide también el tiempo: el tramo de efectivo (de 0 a 0.8) se estira sobre la recta de 0 a 5 segundos, y el de transferencia (de 0.8 a 1) se estira sobre 6 a 15 segundos.</p>
+<div class="aviso intuicion">
+  <span class="titulo-aviso">Fijate en algo</span>
+  <p>El tramo de transferencia es <strong>chico</strong> (solo 0.2 de largo) pero se reparte sobre un rango de tiempos <strong>grande</strong> (9 segundos). Por eso los tiempos largos aparecen pocas veces y bien desparramados, y los cortos muchas veces y amontonados. Con solo cortar y estirar la recta 0–1 elegimos qué valores son frecuentes y cuáles raros.</p>
+</div>
+<p>Ahora mirá la última métrica: <strong>qué fracción de cobros tarda más de 10 s</strong>. Esa es la respuesta a la pregunta del encargado, y la sacamos contando clientes inventados.</p>
+
+<h2>Esto tiene nombre: Monte Carlo</h2>
+<p>Lo que acabás de hacer (inventar muchos casos al azar con las reglas del problema y <strong>contar</strong> qué pasa) se llama <strong>método de Monte Carlo</strong>. El nombre viene del casino de Montecarlo, en Mónaco, por la ruleta. Lo bautizaron en los años 40 los científicos del Proyecto Manhattan (Ulam, Von Neumann), que lo usaban para estimar cosas que no podían calcular con fórmulas.</p>
+<p>La idea completa es la del interactivo: <strong>cuantos más casos simulás, más se acerca lo contado al valor real</strong>. Con 10 clientes podés tener 60 % o 100 % de efectivo; con 1000 vas a estar muy cerca de 80 %. Por qué pasa eso y cuánto error queda lo vemos en el próximo tema.</p>
+
+<h2>Las palabras de la materia, con la caja</h2>
+<div class="grilla">
+  <div class="tarjeta"><h3>Sistema</h3><p>La parte del mundo que nos interesa: la caja real con sus clientes.</p></div>
+  <div class="tarjeta"><h3>Modelo</h3><p>Una versión simplificada que la imita: “80/20 y estos tiempos”. Deja cosas afuera a propósito (si el cliente charla, si se cae la app).</p></div>
+  <div class="tarjeta"><h3>Simulación</h3><p>Hacer correr el modelo muchas veces y mirar qué pasa.</p></div>
+</div>
+<p>Nuestro modelo es <strong>estocástico</strong>: tiene azar adentro, así que cada corrida da distinto y hay que repetir para sacar conclusiones. Más adelante también vamos a ver modelos <strong>determinísticos</strong>, sin azar, donde la misma entrada siempre da la misma salida (por ejemplo, cómo se enfría una heladera). Y nuestro modelo es <strong>discreto</strong>: las cosas pasan en instantes puntuales (llega un cliente, termina un cobro), no de forma continua.</p>
+
+<h2>Verificar y validar</h2>
+<p>Dos preguntas que hay que hacerse siempre, con la caja:</p>
+<ul>
+  <li><strong>Verificar:</strong> ¿el programa hace lo que dice el modelo? Si pedimos 80 % efectivo, ¿sale 80 %?</li>
+  <li><strong>Validar:</strong> ¿el modelo se parece a la realidad? ¿De verdad la gente tarda 0–5 s en efectivo?</li>
+</ul>
+<p class="chico texto-2">La teórica 1 da otros ejemplos del mismo espíritu: simuladores de vuelo y la búsqueda del avión MH370, donde se simularon miles de trayectorias posibles para decidir dónde buscar.</p>
+
+<div class="hilo-salida">
+  <span class="etiqueta-hilo">Qué nos llevamos</span>
+  <p>Simular es inventar muchos casos al azar respetando las reglas del problema y contar. Con una recta de 0 a 1, cortes y estiramientos ya simulamos qué paga y cuánto tarda cada cliente.</p>
+  <span class="etiqueta-hilo" style="margin-top:10px">Lo que queda pendiente</span>
+  <p>Usamos palabras como “al azar”, “proporción” o “se acerca al valor real” sin definirlas. ¿Cuáles son las reglas de probabilidad detrás de lo que hicimos, y por qué promediar muchos casos funciona?</p>
+  <a class="siguiente-hilo" href="#/probabilidad">→ Probabilidad para simular</a>
+</div>

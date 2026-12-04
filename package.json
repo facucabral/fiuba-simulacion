@@ -1,0 +1,9 @@
+{
+  "name": "fiuba-simulacion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 5173",
+    "test": "node --test pruebas/resultados.test.js"
+  }
+}

@@ -1,0 +1,206 @@
+<header class="encabezado">
+  <span class="antetitulo">Práctica · Guías 1 a 4 de la cátedra</span>
+  <h1>Ejercicios de guía <em>resueltos</em></h1>
+  <p class="bajada">Los ejercicios de cuenta que se pueden tomar en papel. Intentalos primero: cada resolución se abre de a un paso. Marcá los que ya te salen para llevar la cuenta.</p>
+</header>
+
+<div class="aviso">
+  <p class="chico" style="margin:0">Los enunciados son de las guías de la cátedra (en la <a href="#/material">biblioteca</a>). Las resoluciones son propias, verificadas numéricamente; donde la guía tiene una errata se aclara y se sigue la corrección hecha en la práctica.</p>
+</div>
+
+<div data-widget="pestanas">
+<section data-pestana="Guía 1 · Generadores y χ²" id="guia1">
+
+<h3 data-ejercicio="g1-1">Ej. 1 · LCG con a = 1, c = 7, m = 10</h3>
+<p>Generar 11 valores desde $X_0 = 7$ y desde $X_0 = 1$, y explicar por qué no sirve.</p>
+<ol class="pasos" data-revelar>
+  <li>$X_{n+1} = (X_n + 7) \bmod 10$: sumar 7 y quedarse con la unidad.</li>
+  <li>Desde 7: $4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4$. Desde 1: $8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8$. Mismo ciclo de largo 10.</li>
+  <li>Cumple el Teorema A (período completo), pero $U_{n+1} = U_n + 0.7 \pmod 1$: totalmente predecible, los pares caen en una recta.</li>
+  <li>Mejora: con $m=10$ el teorema obliga a $a \equiv 1$; hay que agrandar $m$ (p. ej. $2^{e}$), tomar $a = 4k+1$ lejos de 1 y $c$ impar.</li>
+</ol>
+
+<h3 data-ejercicio="g1-5">Ej. 5 · Multiplicativos</h3>
+<p>(a) $X_{100}$ para $X_{n+1} = 4X_n \bmod 7$, $X_0 = 1$, y período máximo posible con $m=7$. (b) Para $X_{n+1} = 7X_n \bmod 13$, $X_0=1$: ¿cuáles son verdaderas? I. período máximo 12; II. más rápido que uno con $c\ne0$; III. $X_4 = 9$.</p>
+<ol class="pasos" data-revelar>
+  <li>(a) $1 \to 4 \to 16 \bmod 7 = 2 \to 8 \bmod 7 = 1$: período 3. $100 = 3\cdot33 + 1 \Rightarrow X_{100} = X_1 = 4$.</li>
+  <li>Multiplicativo: nunca sale 0, así que el máximo es $m - 1 = 6$ (se logra con $a = 3$ o $5$, raíces primitivas de 7).</li>
+  <li>(b) $7, 49 \bmod 13 = 10, 70 \bmod 13 = 5, 35 \bmod 13 = 9$. III es verdadera.</li>
+  <li>$7^6 \bmod 13 = 12 \neq 1$ y $7^4 = 9 \ne 1$: el orden de 7 es 12, período 12 = máximo ($m-1$). I verdadera. II también: se ahorra la suma en cada paso.</li>
+</ol>
+
+<h3 data-ejercicio="g1-11">Ej. 11 · Inversa de $f_X = \frac54 x^{-2}$ en $(1,5)$</h3>
+<ol class="pasos" data-revelar>
+  <li>Densidad válida: $\int_1^5 \frac54x^{-2}dx = \frac54(1-\frac15) = 1$.</li>
+  <li>$F_X(x) = \frac54(1 - \frac1x)$.</li>
+  <li>$u = \frac54(1-\frac1x) \Rightarrow X = \dfrac{5}{5 - 4U}$.</li>
+</ol>
+
+<h3 data-ejercicio="g1-12">Ej. 12 · Puntos uniformes en la región y &gt; x del cuadrado</h3>
+<ol class="pasos" data-revelar>
+  <li>Techo fácil: el cuadrado entero. Generar $X, Y \sim \mathcal U(0,1)$ independientes.</li>
+  <li>Si $Y &gt; X$ se acepta el punto; si no, se descarta y se repite.</li>
+  <li>Los aceptados son uniformes en el triángulo porque el cuadrado es uniforme y el recorte no favorece ninguna zona. Se acepta la mitad: área $\frac12$, $c = 2$.</li>
+  <li>Sin rechazo: generar dos uniformes y devolver $(\min, \max)$ también funciona.</li>
+</ol>
+
+<h3 data-ejercicio="g1-14">Ej. 14 · Triangular simétrica en $[-a, a]$</h3>
+<ol class="pasos" data-revelar>
+  <li>Área 1: $c = 1/a$; $f_X(x) = (a - |x|)/a^2$.</li>
+  <li>$F_X(x) = \frac{(x+a)^2}{2a^2}$ si $x&lt;0$, $1 - \frac{(a-x)^2}{2a^2}$ si $x\ge0$; $F_X(0) = \frac12$.</li>
+  <li>$X = -a + a\sqrt{2U}$ si $U &lt; \frac12$; $X = a - a\sqrt{2(1-U)}$ si $U \ge \frac12$.</li>
+</ol>
+
+<h3 data-ejercicio="g1-18">Ej. 18 · Primer dígito de la guía telefónica (α = 1 %)</h3>
+<p>Observados para los dígitos 0 a 9: $0, 0, 24, 2, 25, 3, 32, 15, 2, 2$.</p>
+<ol class="pasos" data-revelar>
+  <li>$n = 105$, $K = 10$, esperado $10.5$ por dígito.</li>
+  <li>$D^2 = \sum \frac{(N_i - 10.5)^2}{10.5} \approx 130.3$; gl $= 9$, $t = 21.67$. Se <strong>rechaza</strong> la uniformidad.</li>
+  <li>Solo dígitos 2 a 9: $K = 8$, esperado $105/8 = 13.125$, $D^2 \approx 83.3$; gl $= 7$, $t = 18.48$. Se rechaza otra vez.</li>
+  <li>Interpretación: los primeros dígitos de números reales no son uniformes (la guía telefónica no empieza con 0 ni 1, y los prefijos de zona concentran valores).</li>
+</ol>
+
+<h3 data-ejercicio="g1-19">Ej. 19 · 96 tiros de un dado (α = 5 %)</h3>
+<p>Resultados de 1 a 6: $25, 8, 17, 20, 13, 13$. La guía dice “moneda”: es un dado.</p>
+<ol class="pasos" data-revelar>
+  <li>Esperado: $96/6 = 16$ por cara.</li>
+  <li>$D^2 = \frac{81 + 64 + 1 + 16 + 9 + 9}{16} = 11.25$.</li>
+  <li>gl $= 5$, $t = 11.07$. $11.25 &gt; 11.07$: se <strong>rechaza</strong> que sea equilibrado.</li>
+</ol>
+</section>
+
+<section data-pestana="Guía 2 · Poisson" id="guia2">
+
+<h3 data-ejercicio="g2-4">Ej. 4 · 6 eventos en [7, 12] con λ = 1</h3>
+<ol class="pasos" data-revelar>
+  <li>Incrementos estacionarios: solo importa el largo, $\tau = 5$, media $\lambda\tau = 5$.</li>
+  <li>$P(N = 6) = \frac{5^6}{6!}e^{-5} \approx 0.146$. Promedio de eventos: 5.</li>
+</ol>
+
+<h3 data-ejercicio="g2-6">Ej. 6 · Call center: más de 12 llamadas en un minuto</h3>
+<ol class="pasos" data-revelar>
+  <li>Una llamada cada 5 s: $\lambda = \frac15$ por segundo; en 60 s la media es $12$.</li>
+  <li>$P(N &gt; 12) = 1 - \sum_{k=0}^{12}\frac{12^k}{k!}e^{-12} \approx 1 - 0.576 = 0.424$.</li>
+</ol>
+
+<h3 data-ejercicio="g2-10">Ej. 10 · Taxi tras 10 minutos de espera</h3>
+<ol class="pasos" data-revelar>
+  <li>Un taxi por minuto en promedio: interarribo $\text{Exp}(1)$.</li>
+  <li>Falta de memoria: los 10 minutos no cambian nada. $P(T &lt; 1) = 1 - e^{-1} \approx 0.632$.</li>
+</ol>
+
+<h3 data-ejercicio="g2-13">Ej. 13 · Servidor fuera de servicio 20 segundos</h3>
+<ol class="pasos" data-revelar>
+  <li>10 pedidos por minuto, $\tau = \frac13$ min: media $\frac{10}{3}$.</li>
+  <li>Ningún pedido desatendido = ninguna llegada: $P(N = 0) = e^{-10/3} \approx 0.036$.</li>
+</ol>
+
+<h3 data-ejercicio="g2-14">Ej. 14 · Multiplexer con λ₁ = 1 y λ₂ = 2</h3>
+<ol class="pasos" data-revelar>
+  <li>a) Primera llegada por la línea 2: $\frac{\lambda_2}{\lambda_1+\lambda_2} = \frac23$.</li>
+  <li>b) Tiempo hasta la primera llegada en cualquiera: mínimo de exponenciales, $\text{Exp}(3)$: $f(t) = 3e^{-3t}$.</li>
+  <li>c) La unión es Poisson de tasa 3: $P(N(t) = k) = \frac{(3t)^k}{k!}e^{-3t}$.</li>
+  <li>d) En general, $\lambda = \lambda_1 + \dots + \lambda_n$.</li>
+</ol>
+
+<h3 data-ejercicio="g2-16">Ej. 16 · Separación y condicionamiento</h3>
+<ol class="pasos" data-revelar>
+  <li>(i) Dado que llegaron 100 paquetes, los amarillos son $\text{Bin}(100, 0.95)$: se esperan 95.</li>
+  <li>(ii) Los amarillos forman un Poisson de tasa $0.95\cdot50 = 47.5$, independiente de los verdes: $P(200) = \frac{47.5^{200}}{200!}e^{-47.5} \approx 10^{-60}$, prácticamente imposible.</li>
+  <li>Rojos (30) y negros (10): dado un total de 60, los rojos son $\text{Bin}(60, \frac{30}{40})$: $P(40) = \binom{60}{40}0.75^{40}0.25^{20} \approx 0.038$.</li>
+  <li>100 en 30 s, ¿20 en los primeros 10 s? Cada llegada cae en el primer tercio con probabilidad $\frac13$: $\binom{100}{20}\left(\frac13\right)^{20}\left(\frac23\right)^{80} \approx 0.0013$.</li>
+</ol>
+
+<h3 data-ejercicio="g2-24">Ej. 24 · λ = 2 por hora</h3>
+<ol class="pasos" data-revelar>
+  <li>a) Ninguno entre las 20 y 21 h: $e^{-2} \approx 0.135$.</li>
+  <li>b) El 4.º evento llega en promedio a $4/\lambda = 2$ horas: a las 14 h.</li>
+  <li>c) Dos o más entre las 18 y 20 h (media 4): $1 - e^{-4}(1 + 4) \approx 0.908$.</li>
+</ol>
+</section>
+
+<section data-pestana="Guía 3 · Markov" id="guia3">
+
+<h3 data-ejercicio="g3-1">Ej. 1 · Dos estados con P[A|B] = 0.1, P[B|A] = 0.4</h3>
+<ol class="pasos" data-revelar>
+  <li>$P[B|A]$ es pasar de A a B: $p_{AB} = 0.4$, $p_{AA} = 0.6$. $\;P[A|B]$ es pasar de B a A: $p_{BA} = 0.1$, $p_{BB} = 0.9$.</li>
+  <li>$P = \begin{bmatrix}0.6 & 0.4\\ 0.1 & 0.9\end{bmatrix}$ (filas: desde A, desde B).</li>
+  <li>Extra: $\pi = \left(\frac{0.1}{0.5}, \frac{0.4}{0.5}\right) = (0.2, 0.8)$.</li>
+</ol>
+
+<h3 data-ejercicio="g3-4">Ej. 4 · Máquina trabajando / rota (con P₂₁ = 0.4)</h3>
+<ol class="pasos" data-revelar>
+  <li>Errata: la fila 2 de la guía suma 0.7. Corregido en la práctica: $P_{21} = 0.4$. $\;P = \begin{bmatrix}0.95 & 0.05\\0.4 & 0.6\end{bmatrix}$.</li>
+  <li>b) $\pi = (\frac{0.4}{0.45}, \frac{0.05}{0.45}) = (\frac89, \frac19)$: no trabaja el 11.1 % del tiempo.</li>
+  <li>c) Desde “trabajando”, operativa tras 2 controles: $0.95^2 + 0.05\cdot0.4 = 0.9225$.</li>
+  <li>d) Verificaciones medias entre roturas: $1/\pi_2 = 9$.</li>
+</ol>
+
+<h3 data-ejercicio="g3-6">Ej. 6 · Dos urnas</h3>
+<ol class="pasos" data-revelar>
+  <li>Estado = urna de la que se saca. Desde la 1: roja (0.6) → urna 1, negra (0.4) → urna 2. Desde la 2: roja (0.2) → 1, negra (0.8) → 2.</li>
+  <li>$P = \begin{bmatrix}0.6&0.4\\0.2&0.8\end{bmatrix}$, $\alpha = 0.4$, $\beta = 0.2$: $\pi = (\frac13, \frac23)$.</li>
+  <li>$P(\text{roja}) = \frac13\cdot0.6 + \frac23\cdot0.2 = \frac13$.</li>
+</ol>
+
+<h3 data-ejercicio="g3-7">Ej. 7 · ¿Converge $P^n$?</h3>
+<p>$P = \begin{bmatrix}\frac12&\frac12&0\\0&\frac12&\frac12\\\frac12&0&\frac12\end{bmatrix}$</p>
+<ol class="pasos" data-revelar>
+  <li>Irreducible: $0\to1\to2\to0$. Aperiódica: tiene lazos ($p_{ii} = \frac12$). Entonces es ergódica y converge.</li>
+  <li>Las columnas también suman 1 (doblemente estocástica): $\pi = (\frac13, \frac13, \frac13)$.</li>
+  <li>Con autovalores: $1$ y $\frac12 + \frac12 e^{\pm 2\pi i/3} = \frac14 \pm \frac{\sqrt3}{4}i$, de módulo $\frac12 &lt; 1$. Converge.</li>
+</ol>
+
+<h3 data-ejercicio="g3-10">Ej. 10 · Llegar tarde a largo plazo</h3>
+<ol class="pasos" data-revelar>
+  <li>Estados (tarde, puntual): $P = \begin{bmatrix}0.2&0.8\\0.4&0.6\end{bmatrix}$.</li>
+  <li>$\pi_T = \frac{\beta}{\alpha+\beta} = \frac{0.4}{0.8 + 0.4} = \frac13$: llega tarde un 33 % de los días. El 0.1 del primer día no importa a largo plazo.</li>
+</ol>
+</section>
+
+<section data-pestana="Guía 4 · Sistemas dinámicos" id="guia4">
+
+<h3 data-ejercicio="g4-5">Ej. 5 · Pasar a primer orden autónomo</h3>
+<ol class="pasos" data-revelar>
+  <li>a) $x_t = x_{t-1}(1 - x_{t-1})\sin t$ es no autónomo: reloj $c_t = c_{t-1} + 1$, $c_0 = 0$, y $x_t = x_{t-1}(1-x_{t-1})\sin(c_{t-1}+1)$.</li>
+  <li>b) $x_t = x_{t-1} + x_{t-2} - x_{t-3}$: con $y_t = x_{t-1}$, $z_t = y_{t-1}$ queda $x_t = x_{t-1} + y_{t-1} - z_{t-1}$, $y_t = x_{t-1}$, $z_t = y_{t-1}$.</li>
+</ol>
+
+<h3 data-ejercicio="g4-7">Ej. 7 · $x_t = ax_{t-1} + by_{t-1}$, $y_t = cx_{t-1} + dy_{t-1}$</h3>
+<p>La guía pide simular; en papel lo que se pide es predecir el comportamiento según $a, b, c, d$.</p>
+<ol class="pasos" data-revelar>
+  <li>$A = \begin{bmatrix}a&b\\c&d\end{bmatrix}$, $\mathbf b = 0$: el punto fijo es el origen (si 1 no es autovalor).</li>
+  <li>$\lambda^2 - (a+d)\lambda + (ad - bc) = 0$.</li>
+  <li>Ejemplo $a = d = 0.9$, $b = -0.3$, $c = 0.3$: $\lambda = 0.9 \pm 0.3i$, $|\lambda| = \sqrt{0.9} \approx 0.95 &lt; 1$. Espiral estable: desde $(1,1)$ gira hacia el origen.</li>
+  <li>Con $a = d = 1$, $b = -0.3$, $c = 0.3$: $|\lambda| = \sqrt{1.09} &gt; 1$, espiral inestable. Con $b = c = 0$: los ejes se desacoplan y manda cada $|a|$, $|d|$. Probalo en el <a href="#/lineales-discretos">clasificador</a>.</li>
+</ol>
+
+<h3 data-ejercicio="g4-8">Ej. 8 · Fibonacci</h3>
+<ol class="pasos" data-revelar>
+  <li>$x_t = x_{t-1} + y_{t-1}$, $y_t = x_{t-1}$: $A = \begin{bmatrix}1&1\\1&0\end{bmatrix}$.</li>
+  <li>$\lambda^2 - \lambda - 1 = 0$: $\lambda = 1.618$ y $-0.618$.</li>
+  <li>Saddle: la componente de $1.618$ crece y domina; $x_{t+1}/x_t \to 1.618$.</li>
+</ol>
+
+<h3 data-ejercicio="g4-11">Ej. 11 · Puntos de equilibrio</h3>
+<ol class="pasos" data-revelar>
+  <li>a) $x = 2x - x^2 \Rightarrow x(x - 1) = 0$: $x^* = 0$ y $x^* = 1$.</li>
+  <li>b) $x = 2xy$, $y = y(x-1)$. Si $x = 0$, $y = -y \Rightarrow y = 0$. Si $y = \frac12$, $\frac12 = \frac12(x-1) \Rightarrow x = 2$. Puntos: $(0,0)$ y $(2, \frac12)$.</li>
+  <li>c) $x_t = x_{t-1} - x_{t-2}^2 + 1$: en equilibrio $x = x - x^2 + 1 \Rightarrow x^* = \pm1$.</li>
+</ol>
+
+<h3 data-ejercicio="g4-12">Ej. 12 · Lineal de tres variables</h3>
+<ol class="pasos" data-revelar>
+  <li>$A = \begin{bmatrix}1&-1&0\\-1&-3&1\\0&1&1\end{bmatrix}$, $\mathbf b = 0$.</li>
+  <li>Autovalores: $1$ y $-1\pm\sqrt6$ ($1.45$ y $-3.45$).</li>
+  <li>Hay módulos mayores que 1: inestable. Domina $-3.45$, así que diverge cambiando de signo en cada paso. Y como hay un $\lambda = 1$, $I - A$ es singular: hay una recta de puntos fijos, no uno solo.</li>
+</ol>
+
+<h3 data-ejercicio="g4-16b">Ej. 16b · Péndulo como sistema de primer orden</h3>
+<ol class="pasos" data-revelar>
+  <li>$x_1 = \theta$, $x_2 = \dot\theta$: $\dot x_1 = x_2$, $\dot x_2 = -\frac gL\sin x_1$.</li>
+  <li>Equilibrios: $x_2 = 0$ y $\sin x_1 = 0$: $(k\pi, 0)$.</li>
+  <li>(Linealizando, aunque no entra) $J = \begin{bmatrix}0&1\\-\frac gL\cos x_1&0\end{bmatrix}$: en $(0,0)$ $\lambda = \pm i\sqrt{g/L}$, centro; en $(\pi,0)$ $\lambda = \pm\sqrt{g/L}$, saddle.</li>
+</ol>
+</section>
+</div>

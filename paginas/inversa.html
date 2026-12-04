@@ -1,0 +1,97 @@
+<header class="encabezado">
+  <span class="antetitulo">2 · Números y variables aleatorias · Teórica 3</span>
+  <h1>Transformada <em>inversa</em></h1>
+  <p class="bajada">Cómo convertir una uniforme en un valor continuo (una demora, un tiempo de falla) con la distribución que queramos.</p>
+</header>
+
+<div class="hilo-entrada">
+  <span class="etiqueta-hilo">Venimos de</span>
+  <p>Para elegir entre opciones cortamos la recta 0–1 en tramos: los bordes formaban una escalera, la acumulada. Con muchos tramos de tiempo, la escalera se volvía una curva suave.</p>
+  <p class="pregunta-hoy">¿Cómo usamos esa curva para generar una demora que puede ser cualquier número?</p>
+</div>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra</span>
+  <p>Es lo mismo que hicimos con la caja, sin tramos. La acumulada $F_X$ es una rampa que sube de 0 a 1. Sale un $U$ de la máquina: lo marcás en el eje vertical, caminás en horizontal hasta chocar con la rampa y bajás al eje de tiempos. Ahí está tu demora. Donde la rampa es <strong>empinada</strong> (densidad alta), un rango chico de tiempos cubre mucha altura: caen muchos valores. Donde es <strong>plana</strong>, caen pocos.</p>
+</div>
+
+<p>Probalo antes de ver las fórmulas: cada flecha naranja es un $U$ que rebota en la curva.</p>
+
+<div data-widget="inversa"></div>
+
+<h2>El método</h2>
+<p>Caminar en horizontal hasta la curva y bajar es <strong>leer la acumulada al revés</strong>: dado un $u$, buscar el $x$ con $F_X(x) = u$. Eso es la función inversa $F_X^{-1}$.</p>
+<div class="formula destacada">$$U \sim \mathcal U(0,1) \quad\Rightarrow\quad X = F_X^{-1}(U) \ \text{ tiene acumulada } F_X$$</div>
+<p>Por qué funciona, en una línea: $P(X \le x) = P(F_X^{-1}(U) \le x) = P(U \le F_X(x)) = F_X(x)$, porque $F_X$ es creciente y $P(U \le u) = u$ (la máquina no prefiere zonas).</p>
+<div class="aviso intuicion">
+  <span class="titulo-aviso">La caja era un caso particular</span>
+  <p>Con la regla “0–0.8 → 0 a 5 s, 0.8–1 → 6 a 15 s” la acumulada son dos rectas (una empinada y otra plana). Estirar cada tramo era exactamente aplicar $F^{-1}$ a esa acumulada.</p>
+</div>
+
+<h3>Receta</h3>
+<ol class="receta">
+  <li>Verificá que $f_X$ sea una densidad: $f_X \ge 0$ y $\int f_X = 1$.</li>
+  <li>Integrá para obtener $F_X(x) = \int_{-\infty}^{x} f_X(t)\,dt$ (con sus tramos).</li>
+  <li>Igualá $u = F_X(x)$ y despejá $x$. Eso es $F_X^{-1}(u)$.</li>
+  <li>Algoritmo: generar $U$, devolver $X = F_X^{-1}(U)$.</li>
+</ol>
+
+<h2>Ejemplos para tener a mano</h2>
+<div class="tabla-envoltura"><table>
+  <thead><tr><th>Distribución</th><th>$F_X(x)$</th><th>$X = F_X^{-1}(U)$</th></tr></thead>
+  <tbody>
+    <tr><td>Uniforme $[a,b]$ (Guía 1, Ej. 13)</td><td>$\frac{x-a}{b-a}$</td><td>$a + (b-a)U$ → $\alpha = b-a$, $\beta = a$</td></tr>
+    <tr><td>Exponencial($\lambda$)</td><td>$1 - e^{-\lambda x}$, $x \ge 0$</td><td>$-\frac{1}{\lambda}\ln(1-U)$ (o $-\frac1\lambda\ln U$)</td></tr>
+    <tr><td>Pareto ($x_m = 1$, $\alpha$)</td><td>$1 - x^{-\alpha}$, $x\ge 1$</td><td>$(1-U)^{-1/\alpha}$</td></tr>
+    <tr><td>Weibull ($\lambda$, $k$)</td><td>$1 - e^{-(x/\lambda)^k}$</td><td>$\lambda\,(-\ln(1-U))^{1/k}$</td></tr>
+    <tr><td>Laplace ($\lambda=1$)</td><td>$\tfrac12 e^{x}$ si $x&lt;0$; $1-\tfrac12e^{-x}$ si $x\ge0$</td><td>$\ln(2U)$ si $U&lt;\tfrac12$; $-\ln(2(1-U))$ si no</td></tr>
+  </tbody>
+</table></div>
+<p class="chico texto-2">Como $1-U$ también es uniforme, en la exponencial se puede usar $-\frac1\lambda\ln U$. La cátedra usa las dos.</p>
+
+<div data-widget="secuencia" data-titulo="Guía 1, ejercicio 11">
+  <div class="paso-visual" data-titulo="¿Es densidad?">
+    <p>$f_X(x) = \frac54 x^{-2}$ en $1 &lt; x &lt; 5$ (la guía escribe $t^{-2}$, es la misma variable). Es positiva y $\int_1^5 \frac54 x^{-2}dx = \frac54\left[-\frac1x\right]_1^5 = \frac54\left(1 - \frac15\right) = 1$. ✓</p>
+  </div>
+  <div class="paso-visual" data-titulo="Acumulada">
+    <p>$F_X(x) = \int_1^x \frac54 t^{-2}dt = \frac54\left(1 - \frac1x\right)$ para $1 \le x \le 5$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Despejar">
+    <p>$u = \frac54\left(1-\frac1x\right) \Rightarrow 1 - \frac1x = \frac{4u}{5} \Rightarrow \frac1x = \frac{5-4u}{5} \Rightarrow \htmlClass{q-cambio}{x = \frac{5}{5-4u}}$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Control">
+    <p>$u=0 \Rightarrow x=1$ y $u=1 \Rightarrow x=5$: recorre el soporte. Algoritmo: generar $U$, devolver $5/(5-4U)$.</p>
+  </div>
+</div>
+
+<div data-widget="secuencia" data-titulo="Guía 1, ejercicio 14: triangular en [−a, a]">
+  <div class="paso-visual" data-titulo="La altura c">
+    <p>El área del triángulo es 1: $\frac{2a \cdot c}{2} = 1 \Rightarrow c = \frac1a$. Entonces $f_X(x) = \frac{a-|x|}{a^2}$ en $[-a,a]$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Acumulada en dos tramos">
+    <p>$x&lt;0$: $F_X(x) = \frac{(x+a)^2}{2a^2}$. $\quad x \ge 0$: $F_X(x) = 1 - \frac{(a-x)^2}{2a^2}$. En $x=0$ vale $\frac12$: el corte de la inversa está en $u = \frac12$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Invertir cada tramo">
+    <p>$u &lt; \tfrac12$: $(x+a)^2 = 2a^2u \Rightarrow x = -a + a\sqrt{2u}$. $\quad u \ge \tfrac12$: $(a-x)^2 = 2a^2(1-u) \Rightarrow x = a - a\sqrt{2(1-u)}$.</p>
+  </div>
+</div>
+
+<h2>Probá vos</h2>
+<p>Escribí el algoritmo de transformada inversa para $f_X(x) = 3x^2$ en $[0,1]$.</p>
+<details class="desplegable">
+  <summary>Ver la respuesta</summary>
+  <div class="contenido-desplegable"><p>$F_X(x) = x^3$, $u = x^3 \Rightarrow X = U^{1/3}$.</p></div>
+</details>
+
+<div class="aviso parcial">
+  <span class="titulo-aviso">Ojo en el parcial</span>
+  <p>Al despejar con raíces, elegí el signo que cae dentro del soporte. Si la acumulada tiene tramos, la inversa también, y los cortes se ubican en los valores de $u$ donde cambia el tramo. Y si $F_X$ no se puede invertir con fórmula (la normal, por ejemplo), el método no es práctico: ahí entra el <a href="#/rechazo">rechazo</a>.</p>
+</div>
+
+<div class="hilo-salida">
+  <span class="etiqueta-hilo">Qué nos llevamos</span>
+  <p>Para generar una variable continua: integrar la densidad, despejar la acumulada y aplicarla a $U$. En el parcial se pide escribir ese despeje y el algoritmo.</p>
+  <span class="etiqueta-hilo" style="margin-top:10px">Lo que queda pendiente</span>
+  <p>Todo depende de poder despejar $x$ de $u = F_X(x)$. Para la normal, por ejemplo, no hay fórmula. ¿Qué hacemos cuando el despeje no sale?</p>
+  <a class="siguiente-hilo" href="#/rechazo">→ Aceptación y rechazo</a>
+</div>

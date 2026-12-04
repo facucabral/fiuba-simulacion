@@ -1,0 +1,78 @@
+<header class="encabezado">
+  <span class="antetitulo">2 · Números y variables aleatorias · Teórica 3</span>
+  <h1>Aceptación y <em>rechazo</em></h1>
+  <p class="bajada">Cuando la acumulada no se puede despejar, se genera de una distribución fácil y se descartan algunos valores para corregir la forma.</p>
+</header>
+
+<div class="hilo-entrada">
+  <span class="etiqueta-hilo">Venimos de</span>
+  <p>La transformada inversa genera cualquier variable continua… siempre que podamos despejar $x$ de $u = F_X(x)$.</p>
+  <p class="pregunta-hoy">¿Cómo generamos valores de una densidad cuya acumulada no se puede invertir, como la normal?</p>
+</div>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra</span>
+  <p>Querés pintar puntos al azar con la forma de una montaña rara. Ponés encima un techo fácil (una caja, o una curva que sabés generar) que tape toda la montaña, tirás dardos parejos bajo el techo y te quedás solo con los que cayeron <strong>debajo de la montaña</strong>. Los que quedan tienen exactamente la forma de la montaña. Cuanto más ajustado el techo, menos dardos tirás a la basura. Ya viste esta idea con la moneda de la guía: tirar y descartar lo que no sirve.</p>
+</div>
+
+<p>Miralo antes de las fórmulas: verde es un dardo aceptado (cayó bajo la montaña), rojo uno descartado.</p>
+
+<div data-widget="rechazo"></div>
+
+<h2>Rechazo I: con una caja</h2>
+<p>Si $f_X$ vive en $[a,b]$ y está acotada por $M$: generar $T \sim \mathcal U(a,b)$ y $Y \sim \mathcal U(0, M)$. Si $Y \le f_X(T)$ se acepta $X = T$; si no, se repite. La probabilidad de aceptar es el área bajo $f_X$ (1) sobre el área de la caja: $\frac{1}{M(b-a)}$.</p>
+
+<h2>Rechazo II: con una densidad auxiliar $f_Y$</h2>
+<p>Es la versión general que está en la <a href="#" data-material="t03" data-pagina="8">Teórica 3, p. 8</a> (Harchol-Balter):</p>
+<ol class="receta">
+  <li>Elegir $Y$ fácil de generar, con $f_Y(t) &gt; 0$ donde $f_X(t) &gt; 0$, y una constante $c$ tal que $\dfrac{f_X(t)}{f_Y(t)} \le c$ para todo $t$.</li>
+  <li>Generar un valor $t$ de $Y$.</li>
+  <li>Generar $U \sim \mathcal U(0,1)$. Si $U \le \dfrac{f_X(t)}{c\,f_Y(t)}$, devolver $X = t$. Si no, volver al paso 2.</li>
+</ol>
+<div class="aviso clave">
+  <span class="titulo-aviso">Dos resultados para memorizar</span>
+  <p>La mejor constante es $c^* = \max_t \dfrac{f_X(t)}{f_Y(t)}$. La probabilidad de aceptar en cada intento es $\dfrac1c$, así que la cantidad de intentos es geométrica con media $c$. Porcentaje de rechazo: $1 - \dfrac1c$.</p>
+</div>
+
+<div data-widget="secuencia" data-titulo="El ejemplo de la Teórica 3">
+  <div class="paso-visual" data-titulo="Las densidades">
+    <p>$f_X(t) = 20t(1-t)^3$ en $[0,1]$ y $f_Y(t) = 1$ (uniforme). Hay que tapar $f_X$ con $c\cdot 1$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Buscar el máximo">
+    <p>$\frac{d}{dt}\left[20t(1-t)^3\right] = 20(1-t)^2(1-4t) = 0 \Rightarrow t_m = \frac14$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="La constante">
+    <p>$c = f_X(\tfrac14) = 20\cdot\tfrac14\cdot\left(\tfrac34\right)^3 = \frac{135}{64} \approx 2.11$. Se acepta el $1/c \approx 47\%$ de los intentos.</p>
+  </div>
+</div>
+
+<h2>La normal por rechazo (Guía 1, Ej. 16)</h2>
+<p>Es el ejemplo clásico. Se genera $|Z|$ con $Z\sim\mathcal N(0,1)$ usando una exponencial de techo, y después se le pone un signo al azar.</p>
+<ol class="pasos">
+  <li>$f_X(t) = \sqrt{2/\pi}\;e^{-t^2/2}$ en $t \ge 0$ (media normal) y $f_Y(t) = e^{-t}$.</li>
+  <li>$\frac{f_X}{f_Y} = \sqrt{2/\pi}\;e^{t - t^2/2}$ es máximo en $t=1$: $c = \sqrt{2e/\pi} \approx 1.315$.</li>
+  <li>Condición de aceptación: $U \le \frac{f_X(t)}{c f_Y(t)} = e^{-(t-1)^2/2}$. Es exactamente el paso 3 de la guía.</li>
+  <li>Se acepta el $1/c \approx 76\%$, o sea se rechaza ~24 %.</li>
+  <li>Con un signo $\pm1$ equiprobable, $X = \pm |Z|$ es $\mathcal N(0,1)$ por simetría.</li>
+</ol>
+<div class="aviso parcial">
+  <span class="titulo-aviso">Errata de la slide</span>
+  <p>La <a href="#" data-material="t03" data-pagina="9">Teórica 3, p. 9</a> reporta 61.8 % de rechazos para este caso. Con $c = \sqrt{2e/\pi}$ el rechazo teórico es $1 - 1/c \approx 24\%$. Si en el código la densidad de $|Z|$ quedó sin el factor 2, la aceptación cae a la mitad y da ~62 %: probablemente esa sea la diferencia.</p>
+</div>
+
+<h2>Superposición (composición)</h2>
+<p>Si la densidad es una mezcla $f_X = \sum_i p_i f_i$ con $\sum p_i = 1$: primero se elige qué componente usar con probabilidades $p_i$ (una <a href="#/discretas">variable discreta</a>) y después se genera de esa $f_i$. Sirve, por ejemplo, para densidades por tramos: cada tramo es una componente con peso igual a su área.</p>
+<p>Es exactamente la demora de la caja: primero se elige el medio de pago (efectivo con 0.8, transferencia con 0.2) y después se genera el tiempo de ese grupo (uniforme en 0–5 s o en 6–15 s).</p>
+
+<div class="aviso parcial">
+  <span class="titulo-aviso">Ojo en el parcial</span>
+  <p>El techo tiene que cubrir a $f_X$ <strong>en todo el soporte</strong>: si elegís $c$ menor que el máximo, la muestra sale deformada (probalo con el deslizador). Y $f_Y$ tiene que ser positiva donde $f_X$ lo es: una uniforme en $[0,1]$ no sirve como techo de una exponencial.</p>
+</div>
+
+<div class="hilo-salida">
+  <span class="etiqueta-hilo">Qué nos llevamos</span>
+  <p>Con inversa, rechazo y superposición podemos generar cualquier variable: qué paga cada cliente y cuánto tarda.</p>
+  <span class="etiqueta-hilo" style="margin-top:10px">Lo que queda pendiente</span>
+  <p>Hasta acá simulamos clientes sueltos, como si todos estuvieran ya en la fila. Pero en un supermercado los clientes <em>llegan</em> de a uno, en momentos al azar. ¿Cuándo llega cada cliente y cuántos llegan en una hora?</p>
+  <a class="siguiente-hilo" href="#/poisson">→ Procesos estocásticos y Poisson</a>
+</div>

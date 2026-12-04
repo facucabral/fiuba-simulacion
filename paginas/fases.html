@@ -1,0 +1,98 @@
+<header class="encabezado">
+  <span class="antetitulo">4 · Sistemas dinámicos · Teórica 6</span>
+  <h1>De Markov a los <em>sistemas dinámicos</em></h1>
+  <p class="bajada">Una regla fija que, paso a paso, dice cómo cambia el estado. Ya la usamos con las probabilidades de la terminal; ahora la usamos con cualquier cantidad.</p>
+</header>
+
+<div class="hilo-entrada">
+  <span class="etiqueta-hilo">Venimos de</span>
+  <p>En Markov, cada terminal se rompe al azar, pero la probabilidad de estar rota sigue una regla sin azar: $q_n = 0.05 + 0.55\,q_{n-1}$, con un punto fijo ($\frac19$) al que converge porque el factor $0.55$ es menor que 1.</p>
+  <p class="pregunta-hoy">¿Qué pasa cuando el estado no son probabilidades sino cantidades cualesquiera? ¿Cuándo converge, cuándo oscila, cuándo explota?</p>
+</div>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra: la heladera del supermercado</span>
+  <p>Una heladera tiene dos compartimentos: la parte de frío y el freezer. Abrís la puerta un rato y las dos temperaturas se alejan de lo que deberían. Medimos cada minuto cuántos grados están <em>por encima</em> de lo normal: $x_t$ (heladera) e $y_t$ (freezer). El motor enfría, y además cada compartimento le pasa un poco de calor al otro. No hay azar: si sabés cómo están ahora, sabés cómo van a estar dentro de un minuto. La pregunta es la de siempre: <strong>¿vuelven a lo normal?</strong></p>
+</div>
+
+<p>Una regla posible (inventada, para el ejemplo): cada minuto la heladera conserva el 80 % de su exceso y recibe un 10 % del exceso del freezer; el freezer conserva el 85 % del suyo y recibe un 5 % del de la heladera.</p>
+<div class="formula destacada">$$\begin{cases} x_t = 0.8\,x_{t-1} + 0.1\,y_{t-1}\\ y_t = 0.05\,x_{t-1} + 0.85\,y_{t-1}\end{cases} \qquad\Longleftrightarrow\qquad \mathbf x_t = \begin{bmatrix}0.8 & 0.1\\ 0.05 & 0.85\end{bmatrix}\mathbf x_{t-1}$$</div>
+<p>Es la misma forma que Markov: un vector multiplicado por una matriz en cada paso. La diferencia es que acá el vector no tiene por qué sumar 1, y la matriz puede ser cualquiera.</p>
+
+<h2>Dos formas de mirar la misma evolución</h2>
+<p>Hasta ahora graficábamos cada cantidad contra el tiempo. La idea nueva de esta unidad es dibujar el <strong>estado entero como un punto</strong>: un eje para $x$, otro para $y$. Cada minuto el punto salta a un lugar nuevo, y la evolución completa es un camino en ese plano. Ese plano es el <strong>espacio de fases</strong>. Tocá Play:</p>
+
+<div data-widget="puenteFases"></div>
+
+<p>Mirá el ejemplo de Markov: el punto $(p_0, p_1)$ se mueve siempre sobre la recta $p_0 + p_1 = 1$ (porque las probabilidades suman 1) y termina en el estacionario. La heladera, sin esa restricción, puede moverse por todo el plano, pero también termina en un punto: el $(0,0)$, “todo normal”.</p>
+
+<h2>Las palabras de la cátedra</h2>
+<ul>
+  <li><strong>Variables de estado</strong> $\mathbf x$: lo mínimo que hay que saber para predecir el futuro (las dos temperaturas).</li>
+  <li><strong>Tiempo discreto</strong> (ecuación de diferencias): $\mathbf x_t = F(\mathbf x_{t-1}, t)$, como medir cada minuto. <strong>Tiempo continuo</strong> (ecuación diferencial): $\frac{d\mathbf x}{dt} = G(\mathbf x, t)$, como mirar la temperatura todo el tiempo.</li>
+  <li><strong>Espacio de fases</strong>: donde viven las variables de estado; cada estado es un punto y la evolución es una trayectoria.</li>
+  <li>En un sistema determinístico <strong>las trayectorias no se cruzan ni se bifurcan</strong>: desde un estado hay un solo futuro.</li>
+</ul>
+<div class="grilla">
+  <div class="tarjeta"><h3>Punto fijo estable</h3><p>Atractor: las trayectorias cercanas convergen a él (la heladera vuelve a lo normal).</p></div>
+  <div class="tarjeta"><h3>Punto fijo inestable</h3><p>Repulsor: las trayectorias cercanas se alejan.</p></div>
+  <div class="tarjeta"><h3>Ciclo límite</h3><p>Una órbita cerrada que atrae: el sistema termina oscilando.</p></div>
+  <div class="tarjeta"><h3>Cuenca de atracción</h3><p>Todos los estados iniciales que terminan en un atractor dado. Ej.: una pelota que rebota y pierde energía termina quieta en el piso, desde cualquier altura.</p></div>
+</div>
+
+<h2>Clasificar un sistema (Guía 4, Ej. 4)</h2>
+<div class="tabla-envoltura"><table>
+  <thead><tr><th>Propiedad</th><th>Se mira…</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Lineal</strong> / no lineal</td><td>¿Las variables aparecen solo multiplicadas por constantes y sumadas? Un $x^2$, un $x\,y$ o un $\sin x$ lo hacen no lineal.</td><td>$x_t = x_{t-1}(1-x_{t-1})$ es no lineal.</td></tr>
+    <tr><td><strong>Orden</strong></td><td>¿Cuántos pasos hacia atrás usa? ($x_{t-3}$ → orden 3)</td><td>$x_t = x_{t-1} + x_{t-2}$ es de orden 2.</td></tr>
+    <tr><td><strong>Autónomo</strong></td><td>¿Aparece $t$ explícito? ($\sin t$, $t^2$…)</td><td>$x_t = x_{t-1} + \sin t$ es no autónomo.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Reducción a primer orden autónomo</h2>
+<p>¿Para qué? Para poder escribir cualquier sistema como “estado nuevo = matriz × estado anterior”, como la heladera, y analizarlo siempre con la misma herramienta.</p>
+<div class="aviso clave">
+  <span class="titulo-aviso">Clave</span>
+  <p>Cualquier sistema se puede escribir como uno <strong>autónomo de primer orden</strong> agregando variables de estado (aumentando la dimensión). Por eso toda la teoría se hace con $\mathbf x_t = F(\mathbf x_{t-1})$.</p>
+</div>
+<div class="grilla dos">
+  <div class="tarjeta">
+    <h3>Orden alto → nuevas variables</h3>
+    <p>Fibonacci $x_t = x_{t-1} + x_{t-2}$. Definí $y_t = x_{t-1}$:</p>
+    <p>$$\begin{cases}x_t = x_{t-1} + y_{t-1}\\ y_t = x_{t-1}\end{cases}$$</p>
+  </div>
+  <div class="tarjeta">
+    <h3>No autónomo → variable “reloj”</h3>
+    <p>$x_t = x_{t-1}(1-x_{t-1})\sin t$. Definí $c_t = c_{t-1} + 1$ con $c_0 = 0$ (así $c_t = t$):</p>
+    <p>$$\begin{cases}x_t = x_{t-1}(1-x_{t-1})\sin(c_{t-1}+1)\\ c_t = c_{t-1}+1\end{cases}$$</p>
+  </div>
+</div>
+
+<div data-widget="secuencia" data-titulo="Guía 4, ejercicio 5b: orden 3">
+  <div class="paso-visual" data-titulo="El sistema">
+    <p>$x_t = x_{t-1} + x_{t-2} - x_{t-3}$: usa tres pasos atrás, así que necesita tres variables de estado.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Nuevas variables">
+    <p>$y_t = x_{t-1}$ (entonces $y_{t-1} = x_{t-2}$) y $z_t = y_{t-1}$ (entonces $z_{t-1} = x_{t-3}$).</p>
+  </div>
+  <div class="paso-visual" data-titulo="Primer orden">
+    <p>$$\begin{cases}x_t = x_{t-1} + y_{t-1} - z_{t-1}\\ y_t = x_{t-1}\\ z_t = y_{t-1}\end{cases} \quad\Longleftrightarrow\quad \mathbf x_t = \begin{bmatrix}1&1&-1\\1&0&0\\0&1&0\end{bmatrix}\mathbf x_{t-1}$$</p>
+  </div>
+</div>
+
+<p>En tiempo continuo es igual: el péndulo $\ddot\theta = -\frac gL \sin\theta$ pasa a $x_1 = \theta$, $x_2 = \dot\theta$ con $\dot x_1 = x_2$, $\dot x_2 = -\frac gL \sin x_1$.</p>
+
+<div class="aviso parcial">
+  <span class="titulo-aviso">Ojo en el parcial</span>
+  <p>El orden lo da el retardo más grande, no la cantidad de términos. Y un término como $x_{t-1}y_{t-1}$ (producto de variables) hace al sistema no lineal aunque no haya potencias.</p>
+</div>
+
+<div class="hilo-salida">
+  <span class="etiqueta-hilo">Qué nos llevamos</span>
+  <p>Un sistema dinámico es una regla $\mathbf x_t = F(\mathbf x_{t-1})$; el espacio de fases dibuja el estado como un punto que se mueve. Todo sistema se puede llevar a primer orden autónomo agregando variables, y así escribirlo con una matriz.</p>
+  <span class="etiqueta-hilo" style="margin-top:10px">Lo que queda pendiente</span>
+  <p>En Markov sabíamos que convergía por el factor $0.55$. Con una matriz cualquiera hay dos factores (los autovalores) y pueden ser negativos o complejos. ¿Cómo sabemos, sin simular, si la heladera vuelve a lo normal, oscila o se descontrola?</p>
+  <a class="siguiente-hilo" href="#/lineales-discretos">→ Sistemas lineales discretos</a>
+</div>
+

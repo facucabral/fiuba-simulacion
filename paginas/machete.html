@@ -1,0 +1,61 @@
+<header class="encabezado">
+  <span class="antetitulo">Práctica · Para la noche anterior</span>
+  <h1><em>Machete</em> del recuperatorio</h1>
+  <p class="bajada">Todo lo que entra el 4/12 en una página: fórmulas, recetas y las trampas que marcó la cátedra.</p>
+  <div class="etiquetas"><button class="boton chico" type="button" data-imprimir>Imprimir o guardar en PDF</button></div>
+</header>
+
+<h2>Generadores</h2>
+<div class="grilla dos">
+  <div class="tarjeta"><h3>LCG</h3><p>$X_{n+1} = (aX_n + c) \bmod m$, $\;U_n = X_n/m$. Período $\le m$ ($\le m-1$ si $c = 0$).</p></div>
+  <div class="tarjeta"><h3>Teorema A (período $m$)</h3><p>1) $\gcd(c,m) = 1$. 2) $a-1$ múltiplo de cada primo de $m$. 3) Si $4 \mid m$, entonces $4 \mid a-1$.</p></div>
+</div>
+
+<h2>Test χ²</h2>
+<p>$D^2 = \sum_{i=1}^{K}\frac{(N_i - np_i)^2}{np_i}$, gl $= K-1$ (menos parámetros estimados). Se acepta si $D^2 &lt; \chi^2_{K-1;1-\alpha}$. Esperados $\ge 5$.</p>
+<div class="tabla-envoltura"><table>
+  <thead><tr><th>gl</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
+  <tbody>
+    <tr><td>5 %</td><td>3.84</td><td>5.99</td><td>7.81</td><td>9.49</td><td>11.07</td><td>12.59</td><td>14.07</td><td>15.51</td><td>16.92</td></tr>
+    <tr><td>1 %</td><td>6.63</td><td>9.21</td><td>11.34</td><td>13.28</td><td>15.09</td><td>16.81</td><td>18.48</td><td>20.09</td><td>21.67</td></tr>
+  </tbody>
+</table></div>
+<p class="chico texto-2">KS (continuo): $q = \max|\hat F - F|$, se acepta si $q &lt; \sqrt{-\frac{1}{2n}\ln\frac\alpha2}$. No se calcula a mano.</p>
+
+<h2>Generar variables</h2>
+<div class="grilla">
+  <div class="tarjeta"><h3>Inversa</h3><p>$X = F_X^{-1}(U)$. Exponencial: $-\frac1\lambda\ln U$. Uniforme $[a,b]$: $a + (b-a)U$.</p></div>
+  <div class="tarjeta"><h3>Rechazo</h3><p>$c = \max\frac{f_X}{f_Y}$. Generar $t$ de $Y$ y $U$; aceptar si $U \le \frac{f_X(t)}{c f_Y(t)}$. Aceptación $1/c$, intentos medios $c$.</p></div>
+  <div class="tarjeta"><h3>Discreta</h3><p>$X = x_k$ si $F_{k-1} &lt; U \le F_k$. Superposición: elegir componente con $p_i$, después generar de $f_i$.</p></div>
+</div>
+
+<h2>Poisson</h2>
+<div class="formula">$$P(N(\tau) = k) = \frac{(\lambda\tau)^k}{k!}e^{-\lambda\tau},\quad E = \operatorname{Var} = \lambda\tau,\qquad T \sim \text{Exp}(\lambda):\ P(T &gt; t) = e^{-\lambda t},\ E[T] = \tfrac1\lambda$$</div>
+<ul>
+  <li><strong>Sin memoria:</strong> $P(T &gt; s+t \mid T &gt; s) = e^{-\lambda t}$.</li>
+  <li><strong>Unión:</strong> tasa $\sum\lambda_i$; primero el $i$ con prob. $\lambda_i/\sum\lambda_j$; mínimo $\sim\text{Exp}(\sum\lambda_j)$.</li>
+  <li><strong>Separación:</strong> tasas $p\lambda$ y $(1-p)\lambda$, independientes. Dado el total $n$: $\text{Bin}(n,p)$. Dado $n$ en $[0,T]$, en $[0,s]$: $\text{Bin}(n, s/T)$.</li>
+  <li>$n$-ésimo evento: media $n/\lambda$.</li>
+</ul>
+
+<h2>Markov</h2>
+<ul>
+  <li>Filas de $P$ suman 1. $\mathbf p(n) = \mathbf p(0)P^n$ (vector fila).</li>
+  <li>Estacionario: $\pi = \pi P$, $\sum\pi_i = 1$. Vale como límite si es <strong>irreducible y aperiódica</strong> (autovalores $|\lambda|&lt;1$ salvo el 1).</li>
+  <li>Dos estados: $\pi = \left(\frac{\beta}{\alpha+\beta}, \frac{\alpha}{\alpha+\beta}\right)$, segundo autovalor $1-\alpha-\beta$.</li>
+  <li>Tiempo medio de retorno a $j$: $1/\pi_j$. Absorbente: $p_{ii} = 1$. Lazo $p_{ii}&gt;0$ ⇒ aperiódico.</li>
+</ul>
+
+<h2>Sistemas lineales</h2>
+<div class="grilla dos">
+  <div class="tarjeta"><h3>Discreto</h3><p>$\mathbf x_t = A\mathbf x_{t-1} + \mathbf b$<br>$\mathbf x^* = (I-A)^{-1}\mathbf b$<br><strong>$|\lambda| &lt; 1$ estable · $&gt; 1$ inestable</strong></p></div>
+  <div class="tarjeta"><h3>Continuo</h3><p>$\dot{\mathbf x} = A\mathbf x + \mathbf b$<br>$\mathbf x^* = -A^{-1}\mathbf b$<br><strong>$\operatorname{Re}\lambda &lt; 0$ estable · $&gt; 0$ inestable</strong></p></div>
+</div>
+<p>$2\times2$: $\lambda^2 - \operatorname{tr}A\,\lambda + \det A = 0$. Complejos → espiral (o centro en la frontera). Uno de cada lado → saddle. Reducción a 1er orden: nuevas variables para retardos ($y_t = x_{t-1}$) y reloj para $t$ explícito.</p>
+
+<h2 id="errores">Errores que cuestan puntos</h2>
+<div class="aviso error"><span class="titulo-aviso">Módulo en continuo</span><p>En continuo se mira la <strong>parte real</strong>. $\lambda = -3$ es estable. Fue el error del parcial del 9/10.</p></div>
+<div class="aviso parcial"><span class="titulo-aviso">λ contra 1/λ</span><p>Tasa contra tiempo medio. Pasá todo a las mismas unidades antes de calcular $\lambda\tau$.</p></div>
+<div class="aviso parcial"><span class="titulo-aviso">π sin justificar</span><p>Antes de dar el estacionario como largo plazo, decí por qué converge.</p></div>
+<div class="aviso parcial"><span class="titulo-aviso">Grados de libertad</span><p>$K - 1$, no $K$. Y la suma de $D^2$ tiene $K$ términos.</p></div>
+<div class="aviso parcial"><span class="titulo-aviso">Erratas de las guías</span><p>Guía 3 Ej. 4: $P_{21} = 0.4$. Guía 1 Ej. 19: es un dado. Teórica 2 p. 10: el multiplicador es 16807.</p></div>

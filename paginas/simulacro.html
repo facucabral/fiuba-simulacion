@@ -1,0 +1,66 @@
+<header class="encabezado">
+  <span class="antetitulo">Práctica · Simulacro propio</span>
+  <h1>Simulacro de <em>recuperatorio</em></h1>
+  <p class="bajada">Cinco ejercicios con el estilo de las guías y el alcance del parcial del 9/10. Hacelo en papel, con calculadora y reloj (1 h 30). Después abrí las resoluciones.</p>
+</header>
+
+<div class="aviso parcial">
+  <span class="titulo-aviso">No es un examen de la cátedra</span>
+  <p>No hay enunciado publicado del parcial del 9/10. Este simulacro es <strong>de elaboración propia</strong>, armado con los temas que Marcelo dijo que entraban y el tipo de ejercicio de las guías. Sirve para practicar el formato, no para adivinar el examen.</p>
+</div>
+
+<h2>Enunciados</h2>
+<ol class="pasos">
+  <li><strong>Generadores.</strong> Dado $X_{n+1} = (5X_n + 3) \bmod 16$ con $X_0 = 7$: (a) generá los primeros 6 valores y $U_1, \dots, U_6$; (b) ¿tiene período completo? Justificá con el Teorema A; (c) ¿y si $a = 7$?</li>
+  <li><strong>Test χ².</strong> Se generaron 120 números y se contaron por intervalos de largo 0.2 en $[0,1]$: $30, 18, 27, 21, 24$. ¿Son uniformes con $\alpha = 5\%$?</li>
+  <li><strong>Generación de variables.</strong> (a) Escribí un algoritmo por transformada inversa para $f_X(x) = 2x$ en $[0,1]$. (b) Para generar $f_X(x) = 6x(1-x)$ en $[0,1]$ por rechazo con $f_Y$ uniforme, encontrá la mejor $c$ y la probabilidad de aceptar.</li>
+  <li><strong>Poisson y Markov.</strong> (a) A un servidor llegan pedidos Poisson a razón de 3 por minuto. ¿Probabilidad de que en 40 segundos lleguen como mucho 2? (b) Un usuario de una app está “activo” o “inactivo” cada día. Si hoy está activo, mañana sigue activo con probabilidad 0.7; si está inactivo, se activa con probabilidad 0.2. Dibujá el grafo, escribí $P$, calculá la probabilidad de estar activo en dos días si hoy está activo, y la fracción de días activo a largo plazo justificando que converge.</li>
+  <li><strong>Sistemas lineales.</strong> (a) Para $x_t = 0.5x_{t-1} - 0.3y_{t-1} + 2$, $\;y_t = 0.3x_{t-1} + 0.5y_{t-1}$: encontrá el punto fijo y clasificalo. (b) Para $\dot x = x + 2y$, $\;\dot y = 3x + 2y$: clasificá el equilibrio en el origen. (c) ¿Cambia la respuesta de (b) si el sistema fuera discreto con la misma matriz?</li>
+</ol>
+
+<h2>Resoluciones</h2>
+<div data-widget="pestanas">
+<section data-pestana="Ej. 1" id="s1">
+<h3 data-ejercicio="s-1">Generadores</h3>
+<ol class="pasos" data-revelar>
+  <li>(a) $5\cdot7+3 = 38 \bmod 16 = 6$; $5\cdot6+3 = 33 \to 1$; $8$; $43 \to 11$; $58 \to 10$; $53 \to 5$. Valores: $6, 1, 8, 11, 10, 5$. Divididos por 16: $0.375, 0.0625, 0.5, 0.6875, 0.625, 0.3125$.</li>
+  <li>(b) $\gcd(3, 16) = 1$ ✓. Único primo de 16: 2; $a - 1 = 4$ es par ✓. $16$ es múltiplo de 4 y $a-1 = 4$ también ✓. <strong>Período completo 16.</strong></li>
+  <li>(c) Con $a = 7$: $a - 1 = 6$ es par ✓ pero no es múltiplo de 4 ✗. No tiene período completo: desde $X_0 = 7$ sale $7, 4, 15, 12, 7$, período 4.</li>
+</ol>
+</section>
+<section data-pestana="Ej. 2" id="s2">
+<h3 data-ejercicio="s-2">Test χ²</h3>
+<ol class="pasos" data-revelar>
+  <li>$H_0$: uniforme, cada intervalo con $p = 0.2$. Esperado: $120 \cdot 0.2 = 24$.</li>
+  <li>$D^2 = \frac{6^2 + 6^2 + 3^2 + 3^2 + 0^2}{24} = \frac{90}{24} = 3.75$.</li>
+  <li>$K - 1 = 4$ gl, $t = \chi^2_{4;0.95} = 9.49$. Como $3.75 &lt; 9.49$, <strong>se acepta</strong> la uniformidad al 5 %.</li>
+</ol>
+</section>
+<section data-pestana="Ej. 3" id="s3">
+<h3 data-ejercicio="s-3">Generación de variables</h3>
+<ol class="pasos" data-revelar>
+  <li>(a) $F_X(x) = x^2$ en $[0,1]$. $u = x^2 \Rightarrow X = \sqrt U$. Algoritmo: generar $U$, devolver $\sqrt U$.</li>
+  <li>(b) $\frac{f_X}{f_Y} = 6x(1-x)$, derivada $6 - 12x = 0 \Rightarrow x = \frac12$. $c = 6\cdot\frac12\cdot\frac12 = 1.5$.</li>
+  <li>Probabilidad de aceptar $\frac1c = \frac23$. Algoritmo: generar $T, U$ uniformes; si $U \le \frac{6T(1-T)}{1.5} = 4T(1-T)$, devolver $T$; si no, repetir.</li>
+</ol>
+</section>
+<section data-pestana="Ej. 4" id="s4">
+<h3 data-ejercicio="s-4">Poisson y Markov</h3>
+<ol class="pasos" data-revelar>
+  <li>(a) $\lambda = 3$/min, $\tau = \frac23$ min: media $2$. $P(N \le 2) = e^{-2}\left(1 + 2 + \frac{2^2}{2}\right) = 5e^{-2} \approx 0.677$.</li>
+  <li>(b) Estados (activo, inactivo): $P = \begin{bmatrix}0.7 & 0.3\\ 0.2 & 0.8\end{bmatrix}$ ($\alpha = 0.3$, $\beta = 0.2$).</li>
+  <li>En dos días desde activo: $0.7\cdot0.7 + 0.3\cdot0.2 = 0.49 + 0.06 = 0.55$.</li>
+  <li>Converge: irreducible (se pasa de un estado al otro) y aperiódica ($p_{ii} &gt; 0$); además $|1 - \alpha - \beta| = 0.5 &lt; 1$. $\pi_{\text{activo}} = \frac{0.2}{0.5} = 0.4$: activo el 40 % de los días.</li>
+</ol>
+</section>
+<section data-pestana="Ej. 5" id="s5">
+<h3 data-ejercicio="s-5">Sistemas lineales</h3>
+<ol class="pasos" data-revelar>
+  <li>(a) $A = \begin{bmatrix}0.5&-0.3\\0.3&0.5\end{bmatrix}$, $\mathbf b = (2, 0)$. $I - A = \begin{bmatrix}0.5&0.3\\-0.3&0.5\end{bmatrix}$, $\det = 0.25 + 0.09 = 0.34$.</li>
+  <li>$\mathbf x^* = \frac{1}{0.34}\begin{bmatrix}0.5&-0.3\\0.3&0.5\end{bmatrix}\begin{bmatrix}2\\0\end{bmatrix} = \frac{1}{0.34}\begin{bmatrix}1\\0.6\end{bmatrix} \approx (2.94,\ 1.76)$.</li>
+  <li>Autovalores: $\operatorname{tr} = 1$, $\det = 0.34$: $\lambda = \frac{1 \pm \sqrt{1 - 1.36}}{2} = 0.5 \pm 0.3i$. $|\lambda| = \sqrt{0.34} \approx 0.583 &lt; 1$: <strong>espiral estable</strong>.</li>
+  <li>(b) $A = \begin{bmatrix}1&2\\3&2\end{bmatrix}$: $\operatorname{tr} = 3$, $\det = -4$. $\lambda^2 - 3\lambda - 4 = 0 \Rightarrow \lambda = 4, -1$. Reales con $\operatorname{Re}$ de distinto signo: <strong>saddle</strong>.</li>
+  <li>(c) En discreto se mira el módulo: $|4| &gt; 1$ y $|-1| = 1$. Ya no es saddle: es <strong>inestable</strong> (un autovalor fuera del círculo y otro justo en el borde). Misma matriz, otra regla.</li>
+</ol>
+</section>
+</div>

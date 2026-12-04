@@ -1,0 +1,116 @@
+<header class="encabezado">
+  <span class="antetitulo">3 · Procesos estocásticos · Teórica 4 y práctica 4</span>
+  <h1>Procesos estocásticos y <em>Poisson</em></h1>
+  <p class="bajada">Prendemos el reloj del supermercado: los clientes ya no están todos en la fila, llegan de a uno en momentos al azar.</p>
+</header>
+
+<div class="hilo-entrada">
+  <span class="etiqueta-hilo">Venimos de</span>
+  <p>Ya sabemos generar qué paga cada cliente y cuánto tarda en cobrarse (inversa, rechazo, superposición).</p>
+  <p class="pregunta-hoy">¿Cuándo llega cada cliente? ¿Y cuántos llegan en una hora?</p>
+</div>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra</span>
+  <p>Mirá la puerta del supermercado durante una hora y anotá en una línea de tiempo un punto cada vez que entra alguien. Esa línea con puntos es lo que vamos a simular. No hay horario: la gente llega cuando quiere, sin ponerse de acuerdo. Sí sabemos el ritmo promedio, por ejemplo <strong>30 clientes por hora</strong>, uno cada 2 minutos en promedio.</p>
+</div>
+
+<h2>Dos preguntas sobre la misma línea de tiempo</h2>
+<p>Sobre esos puntos se pueden hacer dos preguntas distintas, y conviene distinguirlas desde el principio:</p>
+<div class="grilla dos">
+  <div class="tarjeta"><h3>¿Cuánto falta para el próximo?</h3><p>Un <strong>tiempo</strong>: la distancia entre dos puntos seguidos (el <em>interarribo</em>). Es una variable continua.</p></div>
+  <div class="tarjeta"><h3>¿Cuántos llegaron en esta hora?</h3><p>Una <strong>cantidad</strong>: contar puntos dentro de una ventana. Es una variable discreta (0, 1, 2…).</p></div>
+</div>
+<div class="aviso parcial">
+  <span class="titulo-aviso">No mezclar</span>
+  <p>El tiempo <strong>entre llegadas</strong> (cuándo viene el próximo cliente) no tiene nada que ver con la <strong>duración del cobro</strong> (cuánto tarda en la caja), que es lo que simulamos en los temas anteriores. Son dos variables distintas del mismo modelo.</p>
+</div>
+
+<p>En el interactivo, cada punto es una llegada. Mirá una realización, después simulá 500 y fijate cómo queda el histograma de “cuántos llegaron”.</p>
+
+<div data-widget="poisson"></div>
+
+<h2>Cómo se simulan las llegadas</h2>
+<p>Si los clientes llegan sin ponerse de acuerdo y a ritmo parejo, el tiempo entre una llegada y la siguiente es <strong>exponencial</strong> con tasa $\lambda$ (clientes por unidad de tiempo):</p>
+<div class="formula">$$T_i \sim \text{Exp}(\lambda): \quad f(t) = \lambda e^{-\lambda t},\quad P(T &gt; t) = e^{-\lambda t},\quad E[T] = \tfrac1\lambda$$</div>
+<p>Y ya sabemos generarla con la <a href="#/inversa">transformada inversa</a>: $T_i = -\frac1\lambda\ln U_i$. El algoritmo es sumar interarribos: la primera llegada en $T_1$, la segunda en $T_1 + T_2$, y así. El tiempo hasta la $n$-ésima llegada es la suma de $n$ exponenciales (Erlang), con media $n/\lambda$.</p>
+<div class="aviso parcial">
+  <span class="titulo-aviso">λ contra 1/λ</span>
+  <p>$\lambda$ es una <strong>tasa</strong> (llegadas por unidad de tiempo) y $1/\lambda$ el <strong>tiempo medio</strong> entre llegadas. “Una llamada cada 5 segundos” es $\lambda = 1/5$ por segundo, o 12 por minuto. En la grabación de la teórica se escucha la densidad como $\frac1\lambda e^{-\lambda t}$: es un lapsus, la correcta es $\lambda e^{-\lambda t}$ (slides p. 17–18).</p>
+</div>
+
+<h2>Contar llegadas: el proceso de Poisson</h2>
+<p>Si los interarribos son exponenciales, la cantidad de llegadas en una ventana de largo $\tau$ sigue una distribución de <strong>Poisson</strong> de media $\lambda\tau$. Es la línea negra del histograma del interactivo.</p>
+<div class="formula destacada">$$P\big(N(t+\tau) - N(t) = k\big) = \frac{(\lambda\tau)^k}{k!}\,e^{-\lambda\tau}, \qquad E[N(t)] = \lambda t$$</div>
+<p>$N(t)$ cuenta cuántas llegadas hubo en $[0,t]$. La definición de la cátedra:</p>
+<ol>
+  <li>$N(0) = 0$.</li>
+  <li><strong>Incrementos independientes:</strong> lo que pasa en intervalos que no se pisan es independiente.</li>
+  <li><strong>Incrementos estacionarios:</strong> la cantidad en un intervalo depende solo de su largo, no de cuándo empieza.</li>
+  <li>En un intervalo de largo $\tau$, la cantidad es Poisson de media $\lambda\tau$.</li>
+</ol>
+<p>Sale como límite de una binomial: partir $[0,t]$ en $n$ pedacitos donde llega un cliente con probabilidad $p = \lambda t/n$, y hacer $n\to\infty$ (Teórica 4).</p>
+
+<h2>El marco general: procesos estocásticos</h2>
+<p>La línea de llegadas es un ejemplo de algo más general: una familia de variables aleatorias que evoluciona en el tiempo, $X(t)$ o $X_n$. Fijado $t$ es una variable aleatoria; fijada una corrida es una función del tiempo (una <strong>realización</strong>, como cada línea del interactivo).</p>
+<div class="grilla">
+  <div class="tarjeta"><h3>i.i.d.</h3><p>$X_1, X_2, \dots$ independientes y con la misma distribución, como los clientes de nuestra caja. La conjunta es el producto de las marginales.</p></div>
+  <div class="tarjeta"><h3>Media y autocorrelación</h3><p>$m_X(t) = E[X(t)]$, $R_X(t_1,t_2) = E[X(t_1)X(t_2)]$, $C_X = R_X - m_X(t_1)m_X(t_2)$.</p></div>
+  <div class="tarjeta"><h3>Estacionario (WSS)</h3><p>Media constante y $R_X$ que depende solo de la diferencia $t_2 - t_1$.</p></div>
+</div>
+<div class="aviso intuicion">
+  <span class="titulo-aviso">Guía 2, Ej. 1 a 3</span>
+  <p>Si $X_n$ es i.i.d., $Y_n = X_n^2$ también lo es (cada una depende de una sola $X$). Pero $Y_n = X_n X_{n-1}$ <strong>no</strong>: $Y_n$ y $Y_{n+1}$ comparten $X_n$, así que no son independientes. Y para el Ej. 1: $P(X_1&gt;1, X_2&gt;1, X_3&gt;1) = (e^{-1})^3 = e^{-3}$ si cada una es exponencial de tasa 1.</p>
+</div>
+
+<h2>Falta de memoria</h2>
+<div class="formula">$$P(T &gt; s + t \mid T &gt; s) = \frac{e^{-\lambda(s+t)}}{e^{-\lambda s}} = e^{-\lambda t} = P(T &gt; t)$$</div>
+<p>La exponencial es la única continua con esta propiedad. <strong>Guía 2, Ej. 10:</strong> los taxis llegan con media de 1 minuto; ya esperaste 10. La probabilidad de esperar menos de un minuto más es $1 - e^{-1} \approx 0.632$, igual que si recién llegaras.</p>
+
+<h2>Unión y separación de flujos</h2>
+<div class="grilla dos">
+  <div class="tarjeta">
+    <h3>Unión (superposición)</h3>
+    <p>Procesos de Poisson independientes con tasas $\lambda_1, \dots, \lambda_n$ se juntan en uno de tasa $\lambda = \sum \lambda_i$. La primera llegada es del flujo $i$ con probabilidad $\frac{\lambda_i}{\sum \lambda_j}$, y el tiempo hasta la primera llegada es $\text{Exp}(\sum\lambda_j)$ (el mínimo de exponenciales).</p>
+  </div>
+  <div class="tarjeta">
+    <h3>Separación (thinning)</h3>
+    <p>Si cada evento se marca “tipo A” con probabilidad $p$ de forma independiente, los de tipo A forman un Poisson de tasa $p\lambda$ y los otros uno de tasa $(1-p)\lambda$, <strong>independientes entre sí</strong>. Con la caja: si llegan 30 clientes por hora y el 20 % paga por transferencia, los de transferencia llegan como un Poisson de 6 por hora.</p>
+  </div>
+</div>
+<div class="aviso clave">
+  <span class="titulo-aviso">Condicionado al total, es binomial</span>
+  <p>Si sabés que en un intervalo hubo $n$ eventos, cuántos fueron de tipo A es $\text{Bin}(n, p)$. Y si sabés que en $[0,T]$ hubo $n$, cuántos cayeron en $[0,s]$ es $\text{Bin}(n, s/T)$: los $n$ tiempos se reparten uniformes en el intervalo.</p>
+</div>
+
+<h2>Probá vos</h2>
+<p>Llegan 4 clientes por hora (Poisson). (a) ¿Probabilidad de que no llegue nadie en media hora? (b) ¿Cuánto tarda en promedio en llegar el tercero?</p>
+<details class="desplegable">
+  <summary>Ver la respuesta</summary>
+  <div class="contenido-desplegable"><p>(a) Media $4 \cdot \frac12 = 2$: $P(N = 0) = e^{-2} \approx 0.135$. (b) Suma de 3 exponenciales de media $\frac14$ h: $\frac34$ h = 45 minutos.</p></div>
+</details>
+
+<h2>Ejercicios tipo (resueltos en <a href="#/ejercicios?ir=guia2">Ejercicios de guía</a>)</h2>
+<div class="tabla-envoltura"><table>
+  <thead><tr><th>Guía 2</th><th>Idea</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr><td>Ej. 4</td><td>$\lambda=1$ en $[7,12]$: media $5$; $P(N=6) = \frac{5^6}{6!}e^{-5}$</td><td>$\approx 0.146$</td></tr>
+    <tr><td>Ej. 6</td><td>1 llamada cada 5 s → media 12 en un minuto; $P(N&gt;12) = 1 - \sum_{k=0}^{12}$</td><td>$\approx 0.424$</td></tr>
+    <tr><td>Ej. 13</td><td>10 por minuto, 20 s fuera de servicio: $P(N=0) = e^{-10/3}$</td><td>$\approx 0.036$</td></tr>
+    <tr><td>Ej. 14a</td><td>Primera llegada por la línea 2: $\frac{2}{1+2}$</td><td>$2/3$</td></tr>
+    <tr><td>Ej. 24c</td><td>$\lambda = 2$/h, 2 horas: $P(N\ge2) = 1 - e^{-4}(1+4)$</td><td>$\approx 0.908$</td></tr>
+  </tbody>
+</table></div>
+
+<div class="aviso parcial">
+  <span class="titulo-aviso">Ojo en el parcial</span>
+  <p>Siempre pasá las unidades de $\lambda$ y del intervalo a lo mismo antes de calcular $\lambda\tau$. En la Guía 2, Ej. 25, dice “tiempos de vida con distribución Poisson”: un tiempo de vida sin memoria es <strong>exponencial</strong>, no Poisson. Con medias 500 y 1000 días, la falla es por la fuente con probabilidad $\frac{1/500}{1/500 + 1/1000} = \frac23$.</p>
+</div>
+
+<div class="hilo-salida">
+  <span class="etiqueta-hilo">Qué nos llevamos</span>
+  <p>Las llegadas se simulan sumando interarribos exponenciales; contarlas en una ventana da Poisson. Unir flujos suma tasas y marcar al azar (el 80/20 de la caja) separa un Poisson en dos.</p>
+  <span class="etiqueta-hilo" style="margin-top:10px">Lo que queda pendiente</span>
+  <p>En todo lo que hicimos, cada cliente es independiente del anterior: el proceso no tiene memoria. ¿Y si lo que pasa ahora depende de cómo estaba el sistema un paso antes? Por ejemplo, una terminal de cobro que, si estaba rota en el control anterior, es más probable que siga rota.</p>
+  <a class="siguiente-hilo" href="#/markov">→ Cadenas de Markov</a>
+</div>

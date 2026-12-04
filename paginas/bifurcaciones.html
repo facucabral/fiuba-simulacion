@@ -1,0 +1,39 @@
+<header class="encabezado">
+  <span class="antetitulo">4 · Sistemas dinámicos · Teórica 8 · práctica 7 · fuera del corte del parcial</span>
+  <h1><em>Bifurcaciones</em></h1>
+  <p class="bajada">Cuando un parámetro cruza un valor crítico, el comportamiento del sistema cambia de forma cualitativa: aparecen, desaparecen o cambian de estabilidad los puntos fijos.</p>
+</header>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra</span>
+  <p>Una regla de plástico apretada entre las manos: con poca fuerza queda recta (un equilibrio estable). Pasado cierto punto se dobla para un lado o para el otro: el equilibrio recto se volvió inestable y nacieron dos nuevos. Eso es una bifurcación (de tipo pitchfork). El parámetro es la fuerza.</p>
+</div>
+
+<h2>Cómo detectarlas</h2>
+<p>Se busca el valor del parámetro donde un autovalor de la Jacobiana en un punto fijo cruza la frontera de estabilidad: $\operatorname{Re}\lambda = 0$ en continuo, $|\lambda| = 1$ en discreto. El <strong>diagrama de bifurcación</strong> grafica los puntos fijos (o los valores de largo plazo) contra el parámetro.</p>
+
+<div class="tabla-envoltura"><table>
+  <thead><tr><th>Tipo</th><th>Forma normal</th><th>Qué pasa</th></tr></thead>
+  <tbody>
+    <tr><td>Saddle-node</td><td>$\dot x = r + x^2$</td><td>Dos equilibrios (uno estable, uno inestable) chocan y desaparecen.</td></tr>
+    <tr><td>Transcrítica</td><td>$\dot x = rx - x^2$</td><td>Dos equilibrios se cruzan e intercambian su estabilidad.</td></tr>
+    <tr><td>Pitchfork</td><td>$\dot x = rx - x^3$</td><td>Un equilibrio estable se vuelve inestable y nacen dos estables simétricos.</td></tr>
+    <tr><td>Histéresis</td><td>dos saddle-node</td><td>El estado depende de la historia: subir y bajar el parámetro no recorre el mismo camino.</td></tr>
+    <tr><td>Hopf</td><td>(2D) autovalores complejos cruzan $\operatorname{Re}=0$</td><td>Un foco estable se vuelve inestable y nace un ciclo límite (oscilación). Ej.: FitzHugh–Nagumo (Guía 4, Ej. 22).</td></tr>
+    <tr><td>Duplicación de período</td><td>(discreto) un autovalor cruza $-1$</td><td>El punto fijo se vuelve inestable y aparece un ciclo de período 2. Ej.: mapa logístico en $r = 3$.</td></tr>
+  </tbody>
+</table></div>
+
+<div data-widget="secuencia" data-titulo="Guía 4, ejercicio 20">
+  <div class="paso-visual" data-titulo="Equilibrios">
+    <p>$\dot x = r(x+1) - x^2$. $\;x^2 - rx - r = 0 \Rightarrow x = \frac{r \pm \sqrt{r^2 + 4r}}{2}$. Existen si $r^2 + 4r \ge 0$, o sea $r \le -4$ o $r \ge 0$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Valores críticos">
+    <p>En $r = 0$ y $r = -4$ los dos equilibrios se juntan ($x = 0$ y $x = -2$). Entre $-4$ y $0$ no hay equilibrios.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Tipo">
+    <p>Dos equilibrios que nacen o mueren juntos: <strong>saddle-node</strong>. Con $G'(x) = r - 2x$ se ve que de cada par uno es estable y el otro inestable.</p>
+  </div>
+</div>
+
+<div data-widget="logistico"></div>

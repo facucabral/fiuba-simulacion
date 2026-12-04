@@ -1,0 +1,92 @@
+/* ═══ Piezas propias de los interactivos de Simulación (sobre la base de Cuántica) ═══ */
+
+.centrado { text-align: center; justify-content: center; }
+.mono { font-family: var(--fuente-mono); }
+.error-texto { color: var(--error); }
+.lienzo-envoltura.chico-lienzo { max-width: 300px; }
+
+select, .widget input[type="number"] {
+  padding: 6px 10px; border-radius: var(--radio-sm); border: 1px solid var(--borde-fuerte);
+  background: var(--superficie); color: var(--texto); font-size: var(--texto-sm);
+}
+select { max-width: 100%; }
+
+.formula-widget { margin: 10px 0; padding: 10px 14px; border-radius: var(--radio-sm); background: var(--vidrio); border: 1px solid var(--borde); overflow-x: auto; }
+.formula-widget.mono { font-size: var(--texto-sm); }
+
+/* Veredicto: resultado de una clasificación o un test, con color de significado */
+.veredicto { margin-top: 12px; padding: 12px 14px; border-radius: var(--radio-md); border: 1px solid var(--borde-fuerte); background: var(--vidrio); }
+.veredicto small { display: block; font-size: var(--texto-xs); color: var(--texto-3); }
+.veredicto strong { display: block; font-size: var(--texto-lg); margin-top: 2px; }
+.veredicto p { margin-top: 6px; color: var(--texto-2); }
+.veredicto.ok { border-color: color-mix(in srgb, var(--exito) 45%, transparent); background: var(--exito-suave); }
+.veredicto.ok strong { color: var(--exito); }
+.veredicto.error { border-color: color-mix(in srgb, var(--error) 45%, transparent); background: var(--error-suave); }
+.veredicto.error strong { color: var(--error); }
+.veredicto.neutro { border-color: color-mix(in srgb, var(--alerta) 45%, transparent); background: var(--alerta-suave); }
+.veredicto.neutro strong { color: var(--alerta); }
+
+/* Clasificador: matriz editable y tabla de la cátedra */
+.matriz-con-ecuacion { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; }
+.matriz-con-ecuacion .corchete { font-family: var(--fuente-serif); font-size: var(--texto-2xl); font-style: italic; }
+.matriz-entrada { display: grid; grid-template-columns: repeat(2, 84px); gap: 6px; padding: 6px 10px; border-left: 2px solid var(--texto-2); border-right: 2px solid var(--texto-2); border-radius: 6px; }
+.matriz-entrada input { width: 100%; text-align: center; font-family: var(--fuente-mono); }
+.ecuacion-sistema { margin-bottom: 8px; overflow-x: auto; }
+.tabla-clasificacion { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.columna-tabla { display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: var(--radio-sm); border: 1px solid var(--borde); background: var(--vidrio); opacity: 0.55; transition: opacity var(--duracion-rapida); }
+.columna-tabla strong { font-size: var(--texto-sm); }
+.columna-tabla small { font-family: var(--fuente-mono); font-size: var(--texto-xs); color: var(--texto-2); }
+.columna-tabla .caso { font-size: var(--texto-xs); padding: 3px 8px; border-radius: 999px; border: 1px solid var(--borde); color: var(--texto-2); }
+.columna-tabla.estable { --tono: var(--exito); }
+.columna-tabla.lyapunov { --tono: var(--alerta); }
+.columna-tabla.inestable { --tono: var(--error); }
+.columna-tabla.activa { opacity: 1; border-color: color-mix(in srgb, var(--tono) 55%, transparent); background: color-mix(in srgb, var(--tono) 10%, transparent); }
+.columna-tabla .caso.activo { color: var(--bg); background: var(--tono); border-color: var(--tono); font-weight: 650; }
+@media (max-width: 520px) { .tabla-clasificacion { grid-template-columns: minmax(0, 1fr); } }
+
+/* Markov: grafo de dos estados (el radio del nodo es la probabilidad actual) */
+.grafo-markov svg { width: 100%; max-width: 360px; height: auto; margin: 0 auto 6px; overflow: visible; color: var(--texto-3); }
+.grafo-markov .arista path { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.grafo-markov .arista text { fill: var(--texto-2); font-size: 11px; text-anchor: middle; font-family: var(--fuente-mono); }
+.grafo-markov .nodo { stroke-width: 2; transition: r var(--duracion-normal) var(--curva-suave); }
+.grafo-markov .nodo.n0 { fill: color-mix(in srgb, var(--dato-0) 30%, transparent); stroke: var(--dato-0); }
+.grafo-markov .nodo.n1 { fill: color-mix(in srgb, var(--dato-1) 30%, transparent); stroke: var(--dato-1); }
+.grafo-markov .etiqueta-nodo { fill: var(--texto); font-size: 14px; font-weight: 700; text-anchor: middle; }
+
+/* LCG */
+.campos-lcg { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+.campos-lcg .campo { display: flex; align-items: center; gap: 6px; font-family: var(--fuente-mono); font-size: var(--texto-sm); }
+.campos-lcg input { width: 76px; }
+.secuencia-numeros { margin-top: 10px; font-family: var(--fuente-mono); font-size: var(--texto-sm); line-height: 1.9; color: var(--texto-2); word-break: break-word; }
+.secuencia-numeros .en-ciclo { color: var(--dato-0); font-weight: 600; }
+.secuencia-numeros .previo { color: var(--texto-3); }
+.secuencia-numeros .repite { color: var(--alerta); font-weight: 600; }
+.lista-condiciones { list-style: none; display: grid; gap: 4px; font-size: var(--texto-sm); }
+.lista-condiciones .cumple { color: var(--exito); }
+.lista-condiciones .no-cumple { color: var(--error); }
+.lista-condiciones .neutro { color: var(--texto-2); }
+
+/* χ² */
+.tabla-chi td, .tabla-chi th { text-align: center; font-variant-numeric: tabular-nums; }
+.tabla-chi .entrada-tabla { width: 70px; text-align: center; }
+.tabla-chi tfoot td { border-top: 1px solid var(--borde-fuerte); }
+
+/* Recetas: pasos numerados compactos para hacer a mano */
+.receta { counter-reset: receta; list-style: none; display: grid; gap: 8px; margin: 14px 0; }
+.receta > li { counter-increment: receta; position: relative; padding: 10px 14px 10px 46px; border-radius: var(--radio-sm); border: 1px solid var(--borde); background: var(--vidrio); }
+.receta > li::before { content: counter(receta); position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--bg); background: var(--color-unidad); }
+
+/* Etiqueta de fuente de la cátedra junto a un dato (clase y minuto, slide y página) */
+.fuente-catedra { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 999px; font-size: var(--texto-xs); color: var(--texto-3); border: 1px solid var(--borde); white-space: nowrap; }
+.chip.entra { color: var(--exito); border-color: color-mix(in srgb, var(--exito) 45%, transparent); background: var(--exito-suave); }
+.chip.no-entra { color: var(--texto-3); }
+
+/* Hilo del recorrido: de dónde venimos y a dónde vamos (apertura y cierre de cada tema) */
+.hilo-entrada, .hilo-salida { margin: 18px 0 22px; padding: 14px 16px; border-radius: var(--radio-md); border: 1px solid var(--borde); border-left: 3px solid var(--color-unidad); background: var(--vidrio); }
+.hilo-entrada p, .hilo-salida p { margin: 0; }
+.hilo-entrada p + p, .hilo-salida p + p { margin-top: 8px; }
+.hilo-entrada .etiqueta-hilo, .hilo-salida .etiqueta-hilo { display: block; font-size: var(--texto-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-unidad); margin-bottom: 2px; }
+.hilo-entrada .pregunta-hoy { font-size: var(--texto-lg); font-weight: 600; color: var(--texto); }
+.hilo-salida { background: linear-gradient(135deg, color-mix(in srgb, var(--color-unidad) 8%, transparent), var(--vidrio) 70%); }
+.hilo-salida .siguiente-hilo { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--color-unidad); text-decoration: none; }
+.hilo-salida .siguiente-hilo:hover { text-decoration: underline; }

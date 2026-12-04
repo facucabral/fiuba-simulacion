@@ -1,0 +1,46 @@
+<header class="encabezado">
+  <span class="antetitulo">5 · Eventos discretos y colas · Teórica 10 · práctica 8 · segundo parcial</span>
+  <h1>Simulación de <em>eventos discretos</em></h1>
+  <p class="bajada">En un banco, el estado solo cambia cuando llega alguien o termina una atención. No hace falta simular cada segundo: se salta de evento en evento.</p>
+</header>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra</span>
+  <p>Una agenda ordenada por hora. Mirás el próximo compromiso, adelantás el reloj hasta esa hora, hacés lo que dice y anotás los nuevos compromisos que surjan (“cuando termine de atender a este, tengo que…”). Repetís. El tiempo avanza a saltos irregulares, solo cuando pasa algo.</p>
+</div>
+
+<h2>Las piezas</h2>
+<div class="grilla">
+  <div class="tarjeta"><h3>Reloj</h3><p>El tiempo simulado actual. Salta al tiempo del próximo evento.</p></div>
+  <div class="tarjeta"><h3>Lista de eventos</h3><p>Eventos futuros ordenados por tiempo (una cola de prioridad, <code>heapq</code> en Python).</p></div>
+  <div class="tarjeta"><h3>Estado</h3><p>Lo que describe el sistema: clientes en cola, servidor ocupado o libre.</p></div>
+  <div class="tarjeta"><h3>Estadísticas</h3><p>Acumuladores: tiempo total de espera, área bajo $N(t)$, clientes atendidos.</p></div>
+</div>
+
+<h2>El bucle para una cola M/M/1</h2>
+<ol class="pasos">
+  <li>Programar la primera llegada en $t = -\frac1\lambda\ln U$.</li>
+  <li>Sacar el evento más próximo y adelantar el reloj.</li>
+  <li><strong>Llegada</strong>: programar la siguiente llegada. Si el servidor está libre, ocuparlo y programar la salida en $t + \text{Exp}(\mu)$; si no, sumar a la cola.</li>
+  <li><strong>Salida</strong>: si hay cola, pasar el siguiente al servidor y programar su salida; si no, liberar el servidor.</li>
+  <li>Repetir hasta el tiempo final y calcular los promedios.</li>
+</ol>
+
+<h2>SimPy</h2>
+<p>Librería de Python que resuelve el bucle: cada cliente es un proceso (una función generadora) y el entorno maneja el reloj.</p>
+<pre><code>env = simpy.Environment()
+servidor = simpy.Resource(env, capacity=1)
+
+def cliente(env, servidor, mu):
+    with servidor.request() as pedido:
+        yield pedido                                # espera su turno
+        yield env.timeout(random.expovariate(mu))   # lo atienden
+
+def llegadas(env, servidor, lam, mu):
+    while True:
+        yield env.timeout(random.expovariate(lam))
+        env.process(cliente(env, servidor, mu))
+
+env.process(llegadas(env, servidor, lam=0.8, mu=1.0))
+env.run(until=10_000)</code></pre>
+<p class="chico texto-2">Es la estructura de las notebooks <code>colas_mm1.ipynb</code> y <code>colas_mmk.ipynb</code> de la práctica.</p>

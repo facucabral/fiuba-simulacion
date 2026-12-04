@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Simulación · Apuntes FIUBA</title>
+  <meta name="description" content="Apuntes interactivos de Simulación (FIUBA, TB028, cátedra Caiafa): generadores, tests, Poisson, Markov y sistemas dinámicos con simuladores, ejercicios de guía resueltos, simulacro, quiz y el material de la cátedra.">
+  <meta name="theme-color" content="#000000">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Solo se cargan recursos propios, las librerías fijadas de cdnjs, las fuentes y la analítica. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://cdnjs.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta property="og:title" content="Simulación · Apuntes FIUBA">
+  <meta property="og:description" content="Teoría, simuladores, ejercicios resueltos y material de Simulación (cátedra Caiafa), en una sola página.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Cpath d='M10 44 L20 30 L28 38 L38 18 L46 32 L54 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='38' cy='18' r='4' fill='white'/%3E%3C/svg%3E">
+
+  <script src="js/temaInicial.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/estructura.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/widgets.css">
+  <link rel="stylesheet" href="css/color.css">
+  <link rel="stylesheet" href="css/simulacion.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="ruido" aria-hidden="true"></div>
+  <div class="resplandor-fondo" aria-hidden="true"></div>
+  <a class="solo-lector" href="#contenido">Saltar al contenido</a>
+
+  <div class="aplicacion">
+    <header class="barra-superior">
+      <button class="boton-icono solo-movil" id="abrirMenu" aria-label="Abrir índice" aria-controls="lateral" aria-expanded="false" data-icono="menu"></button>
+      <a class="logo-kb" href="https://facucabral.me" aria-label="facucabral.me"><svg viewBox="0 0 1000 1000" fill="currentColor" aria-hidden="true" class="isotipo-kb"><path d="M 0.00 0.00 L 499.64 0.00 C 496.36 91.61 466.54 182.04 414.65 257.61 C 357.85 340.97 274.79 406.15 180.14 441.12 C 122.72 462.49 61.24 472.76 0.00 471.58 L 0.00 0.00 Z"/><path d="M 532.67 0.00 L 770.40 0.00 C 808.58 1.12 846.50 11.38 879.76 30.23 C 909.58 47.03 935.69 70.38 955.67 98.17 C 983.55 136.65 999.12 183.76 1000.00 231.25 L 1000.00 241.65 C 999.46 257.60 997.58 273.52 993.96 289.07 C 981.63 343.27 949.16 392.48 904.43 425.43 C 874.43 447.71 839.06 462.69 802.17 468.62 C 785.60 471.44 768.76 471.89 752.00 471.67 C 678.88 471.66 605.77 471.68 532.66 471.66 C 532.67 314.44 532.66 157.22 532.67 0.00 Z"/><path d="M 0.00 528.42 C 45.64 527.57 91.41 532.99 135.53 544.72 C 205.34 563.18 270.84 597.49 325.94 644.14 C 380.71 690.39 425.22 748.74 455.19 813.87 C 482.11 872.17 497.24 935.84 499.64 1000.00 L 0.00 1000.00 L 0.00 528.42 Z"/><path d="M 532.66 528.34 C 601.12 528.32 669.58 528.34 738.04 528.33 C 755.75 528.47 773.52 527.71 791.15 529.86 C 811.92 532.23 832.37 537.37 851.77 545.14 C 899.65 564.21 940.81 599.52 967.05 643.86 C 987.81 678.62 999.14 718.84 1000.00 759.30 L 1000.00 768.79 C 999.22 806.31 989.52 843.66 971.51 876.62 C 954.51 907.95 930.30 935.32 901.29 956.04 C 862.93 983.69 816.06 999.12 768.80 1000.00 L 532.67 1000.00 C 532.66 842.78 532.67 685.56 532.66 528.34 Z"/></svg></a>
+      <nav class="migas" aria-label="Ubicación">
+        <a class="opcional" href="../">fiuba</a>
+        <span class="separador opcional">/</span>
+        <a href="#/inicio">simulación</a>
+        <span class="separador">/</span>
+        <span class="actual" id="migaActual">Inicio</span>
+      </nav>
+      <div class="acciones">
+        <button class="boton-icono" id="abrirBusqueda" aria-label="Buscar tema (Ctrl+K)" data-icono="buscar"></button>
+        <button class="boton-icono" id="cambiarTema" aria-label="Cambiar tema claro/oscuro" data-icono="tema"></button>
+      </div>
+    </header>
+
+    <div class="cuerpo">
+      <aside class="lateral" id="lateral" aria-label="Índice de la materia">
+        <button class="buscar-atajo" id="buscarLateral"><span data-icono="buscar"></span> Buscar tema <kbd>Ctrl K</kbd></button>
+        <div class="progreso-general" id="progresoGeneral"></div>
+        <nav id="navegacion"></nav>
+        <div class="pie-lateral">
+          Apuntes de la cursada 2C 2026 de <strong>TB028 · Simulación</strong> (FIUBA), cátedra <strong>César Caiafa</strong>.<br>
+          Hechos por <a href="https://facucabral.me" target="_blank" rel="noopener">Facundo Cabral</a> ·
+          <a href="https://github.com/facucabral/fiuba-simulacion" target="_blank" rel="noopener">código y material</a>
+        </div>
+      </aside>
+
+      <main class="contenido" id="contenido" tabindex="-1">
+        <div class="estado-carga"><span class="punto"></span></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="velo" id="velo"></div>
+
+  <div class="paleta" id="paleta" role="dialog" aria-modal="true" aria-label="Buscar tema">
+    <div class="paleta-caja">
+      <input type="search" id="paletaEntrada" placeholder="Buscar: LCG, chi cuadrado, Poisson, Markov, autovalores…" autocomplete="off" aria-label="Buscar">
+      <div class="paleta-resultados" id="paletaResultados" role="listbox"></div>
+    </div>
+  </div>
+
+  <div class="visor" id="visor" role="dialog" aria-modal="true" aria-labelledby="visorTitulo">
+    <div class="visor-barra">
+      <button class="boton-icono" id="visorCerrar" aria-label="Cerrar visor" data-icono="cerrar"></button>
+      <span class="titulo" id="visorTitulo"></span>
+      <span class="paginas" id="visorPaginas"></span>
+      <button class="boton-icono ocultar-movil" id="visorAlejar" aria-label="Alejar" data-icono="menos"></button>
+      <button class="boton-icono ocultar-movil" id="visorAcercar" aria-label="Acercar" data-icono="mas"></button>
+      <a class="boton-icono" id="visorPestana" target="_blank" rel="noopener" aria-label="Abrir en otra pestaña" data-icono="externo"></a>
+      <a class="boton-icono" id="visorDescargar" download aria-label="Descargar" data-icono="descargar"></a>
+    </div>
+    <div class="visor-lienzo" id="visorLienzo"></div>
+  </div>
+
+  <noscript><p style="padding:24px">Esta guía necesita JavaScript para los gráficos interactivos. El material está en el <a href="https://github.com/facucabral/fiuba-simulacion">repositorio</a>.</p></noscript>
+</body>
+</html>

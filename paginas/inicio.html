@@ -1,0 +1,99 @@
+<header class="encabezado">
+  <span class="antetitulo">FIUBA · TB028 (75.26 / 95.19) · Cátedra César Caiafa · 2C 2026</span>
+  <h1><em>Simulación</em>, explicada para el recuperatorio.</h1>
+  <p class="bajada">Construida desde cero, tema por tema: cada uno nace de una pregunta que dejó el anterior. Primero para qué sirve y cómo se ve, después la cuenta que se pide en papel.</p>
+  <div class="etiquetas">
+    <span class="chip">Cátedra Caiafa · JTP Marcelo Benítez</span>
+    <span class="chip">13 interactivos</span>
+    <span class="chip">25 ejercicios de guía resueltos</span>
+    <span class="chip">Simulacro con solución</span>
+    <span class="chip acento">Funciona en el celular</span>
+  </div>
+</header>
+
+<div class="aviso clave">
+  <span class="titulo-aviso">Cátedra</span>
+  <p>Estos apuntes siguen la cursada de <strong>Simulación de la cátedra de César Federico Caiafa</strong> (teóricas) y <strong>Marcelo Benítez</strong> (práctica), 2C 2026. Otras cátedras de la misma materia ordenan y evalúan distinto: si cursás con otra, usalos como apoyo, no como programa.</p>
+</div>
+
+<h2>¿Por dónde arranco?</h2>
+<div class="grilla dos">
+  <a class="tarjeta interactiva tarjeta-tema" href="#/que-es-simular">
+    <span class="numero">Si nunca cursaste</span>
+    <h3>Empezá desde cero →</h3>
+    <p>Leé en orden desde “¿Qué es simular?”. Cada tema abre con “Venimos de…” y cierra con la pregunta que resuelve el siguiente.</p>
+  </a>
+  <a class="tarjeta interactiva tarjeta-tema" href="#/ejercicios">
+    <span class="numero">Si ya sabés la teoría</span>
+    <h3>Andá a practicar →</h3>
+    <p>Ejercicios de guía resueltos paso a paso, el simulacro y el machete.</p>
+  </a>
+</div>
+
+<h2>La materia en un minuto</h2>
+<p>Un supermercado quiere saber con qué frecuencia un cobro tarda más de 10 segundos y si le conviene abrir otra caja. Probarlo en la realidad es caro y lento, así que <strong>lo simulamos</strong>: inventamos clientes al azar que se comporten como los reales y contamos qué pasa. Para hacerlo bien hacen falta todas las piezas de la materia, y en ese orden se cuentan:</p>
+<ol class="pasos">
+  <li><a href="#/que-es-simular">Simular</a> con una recta de 0 a 1 y entender <a href="#/probabilidad">por qué funciona</a>.</li>
+  <li>Saber de dónde salen los números al azar (<a href="#/generadores">generadores</a>) y comprobar que lo parecen (<a href="#/tests">tests</a>).</li>
+  <li>Convertirlos en lo que necesitamos: qué paga cada cliente (<a href="#/discretas">discretas</a>) y cuánto tarda (<a href="#/inversa">inversa</a>, <a href="#/rechazo">rechazo</a>).</li>
+  <li>Simular cuándo llega cada cliente (<a href="#/poisson">Poisson</a>) y sistemas que dependen de su estado anterior (<a href="#/markov">Markov</a>).</li>
+  <li>Descubrir que esas probabilidades siguen una regla fija y estudiar esas reglas: <a href="#/fases">sistemas dinámicos</a>, <a href="#/lineales-discretos">discretos</a> y <a href="#/lineales-continuos">continuos</a>. Ahí termina lo que entra el 4/12.</li>
+</ol>
+
+<h2>Practicá para el recuperatorio</h2>
+<div data-widget="panelPractica"></div>
+
+<h2>Qué entra el viernes 4/12</h2>
+<p>El primer recuperatorio es el <strong>viernes 4 de diciembre de 2026</strong> <a href="#" data-material="crono" data-pagina="2">(cronograma V3, p. 2)</a>. En la práctica del 16/11, Marcelo lo dijo así: los temas son <strong>exactamente los mismos que en el primer parcial</strong> del 9/10, sin agregar nada.</p>
+<p>Y el corte del parcial lo marcó en las prácticas del 28/9 y 5/10: <strong>hasta sistemas dinámicos lineales</strong>, en tiempo discreto y continuo (puntos de equilibrio y clasificación por autovalores). Los no lineales quedaron afuera porque se dieron la misma semana del examen.</p>
+
+<div class="tabla-envoltura">
+<table>
+  <thead><tr><th>Tema</th><th>¿Entra?</th><th>Qué se pide a mano</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#/generadores">Generadores congruenciales</a></td><td><span class="chip entra">Entra</span></td><td>Generar la secuencia, encontrar el período, chequear el Teorema A.</td></tr>
+    <tr><td><a href="#/tests">Test χ²</a></td><td><span class="chip entra">Entra</span></td><td>Armar la tabla, calcular $D^2$, grados de libertad, comparar con la tabla. KS no se calcula a mano.</td></tr>
+    <tr><td><a href="#/inversa">Inversa</a>, <a href="#/rechazo">rechazo</a>, <a href="#/discretas">discretas</a></td><td><span class="chip entra">Entra</span></td><td>Invertir $F_X$, elegir $c$, escribir el algoritmo.</td></tr>
+    <tr><td><a href="#/poisson">Poisson y exponencial</a></td><td><span class="chip entra">Entra</span></td><td>Probabilidades de conteo, falta de memoria, unión y separación de flujos.</td></tr>
+    <tr><td><a href="#/markov">Cadenas de Markov</a></td><td><span class="chip entra">Entra</span></td><td>Matriz, $P^n$, estado estacionario, clasificar estados.</td></tr>
+    <tr><td><a href="#/lineales-discretos">Sistemas lineales</a> (discretos y continuos)</td><td><span class="chip entra">Entra</span></td><td>Punto fijo, autovalores, clasificar con la tabla.</td></tr>
+    <tr><td><a href="#/no-lineales">No lineales</a>, <a href="#/bifurcaciones">bifurcaciones</a>, <a href="#/caos">caos</a>, <a href="#/colas">colas</a></td><td><span class="chip no-entra">Segundo parcial</span></td><td>Están resumidos en el apunte, por si acaso y para el final.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Cómo fue el parcial del 9/10</h2>
+<p>Lo que contó Marcelo en la práctica del 5/10. Para el 4/12 no hay aviso publicado en el Campus, así que tomalo como referencia, no como regla confirmada.</p>
+<div class="grilla">
+  <div class="tarjeta"><h3>En papel</h3><p>Sin computadora, con calculadora. Ejercicios de dificultad parecida a las guías, para resolver en 1 h 15 a 1 h 30.</p></div>
+  <div class="tarjeta"><h3>Hojas permitidas</h3><p>Se podían llevar las dos tablas de clasificación de puntos fijos (Teórica 7, <a href="#" data-material="t07" data-pagina="10">p. 10</a> y <a href="#" data-material="t07" data-pagina="24">p. 24</a>) y una tabla de distribuciones.</p></div>
+  <div class="tarjeta"><h3>El error que vio la cátedra</h3><p>En tiempo continuo, varios miraron el <strong>módulo</strong> del autovalor en lugar de su <strong>parte real</strong> (práctica del 19/10). Está marcado en todo el apunte.</p></div>
+</div>
+
+<div class="aviso parcial">
+  <span class="titulo-aviso">Pendiente de confirmar</span>
+  <p>Horario, aula y ayudas permitidas para el 4/12 no figuran en el Campus. El parcial del 9/10 fue a las 19 h en el aula E9 (subsuelo, Paseo Colón). Revisá los avisos antes de ir.</p>
+</div>
+
+<h2>Régimen de la materia</h2>
+<p>Según la presentación de la cátedra: un parcial con dos recuperatorios (el segundo, en la primera fecha de final), un trabajo práctico grupal de generadores y tests con intercambio entre grupos, y para el final un coloquio o una monografía sobre un tema de simulación. Detalles en la <a href="#" data-material="p01">presentación de la práctica 1</a>.</p>
+
+<h2>Ruta de estudio (martes a viernes)</h2>
+<ol class="pasos">
+  <li><strong>Martes · Números aleatorios.</strong> <a href="#/generadores">Generadores</a> y <a href="#/tests">χ²</a> (2 h), <a href="#/discretas">discretas</a>, <a href="#/inversa">inversa</a> y <a href="#/rechazo">rechazo</a> (2 h). Si arrancás de cero, sumá antes la <a href="#/que-es-simular">introducción</a> (1 h). Ejercicios de la <a href="#/ejercicios?ir=guia1">guía 1</a>.</li>
+  <li><strong>Miércoles · Procesos.</strong> <a href="#/poisson">Poisson</a> (2 h) y <a href="#/markov">Markov</a> (2 h). Ejercicios de las <a href="#/ejercicios?ir=guia2">guías 2</a> y <a href="#/ejercicios?ir=guia3">3</a>.</li>
+  <li><strong>Jueves · Sistemas dinámicos y simulacro.</strong> <a href="#/fases">Espacio de fases</a>, <a href="#/lineales-discretos">lineales discretos</a> y <a href="#/lineales-continuos">continuos</a> (2 h). Después el <a href="#/simulacro">simulacro</a> con reloj (1 h 30) y corregilo.</li>
+  <li><strong>Viernes · Repaso liviano.</strong> El <a href="#/machete">machete</a> y el <a href="#/quiz">quiz</a>. Imprimí las tablas de la Teórica 7 si las habilitan.</li>
+</ol>
+
+<h2>Qué tiene cada tema</h2>
+<p>Cada página sigue el mismo orden: de dónde venimos y la pregunta del tema, la idea intuitiva, un interactivo para ver antes de calcular, la versión de la cátedra con su receta, un “Probá vos” y la pregunta que abre el tema siguiente. Vas a ver estos bloques:</p>
+<div class="hilo-entrada"><span class="etiqueta-hilo">Venimos de</span><p>Qué resolvimos en el tema anterior y qué pregunta nos trae acá.</p></div>
+<div class="aviso tierra"><span class="titulo-aviso">Bajada a tierra</span><p>La idea con una imagen de todos los días, antes de las fórmulas.</p></div>
+<div class="aviso clave"><span class="titulo-aviso">Clave</span><p>Definiciones y resultados para saber de memoria.</p></div>
+<div class="aviso parcial"><span class="titulo-aviso">Ojo en el parcial</span><p>Trampas frecuentes, erratas de las guías y lo que marcó la cátedra.</p></div>
+<p class="chico texto-2">Atajo: <kbd>Ctrl</kbd> + <kbd>K</kbd> (o la lupa de arriba) busca cualquier tema: “Teorema A”, “chi”, “autovalor”…</p>
+
+<div class="aviso">
+  <p class="chico texto-2" style="margin:0">Son apuntes de un estudiante, hechos a partir de las teóricas, las guías y las grabaciones de la cursada. El material oficial es el de la cátedra, disponible en la <a href="#/material">biblioteca</a>. Los ejemplos marcados como propios no son de la cátedra. Si encontrás un error, avisá en el <a href="https://github.com/facucabral/fiuba-simulacion/issues" target="_blank" rel="noopener">repositorio</a>.</p>
+</div>

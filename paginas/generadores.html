@@ -1,0 +1,141 @@
+<header class="encabezado">
+  <span class="antetitulo">2 · Números y variables aleatorias · Teórica 2</span>
+  <h1>Generadores <em>pseudoaleatorios</em></h1>
+  <p class="bajada">Abrimos la máquina de números: cómo hace una computadora, que solo sabe hacer cuentas, para dar números que parecen tirados al azar.</p>
+</header>
+
+<div class="hilo-entrada">
+  <span class="etiqueta-hilo">Venimos de</span>
+  <p>Toda la simulación de la caja se apoya en una máquina que da números entre 0 y 1 “al azar”, sin preferir ninguna zona.</p>
+  <p class="pregunta-hoy">Una computadora no tira dados. ¿De dónde salen esos números, y qué hace falta para que sirvan?</p>
+</div>
+
+<h2>Qué le pedimos a la máquina</h2>
+<p>Pensá qué saldría mal en la caja si la máquina fallara:</p>
+<div class="grilla">
+  <div class="tarjeta"><h3>Que no prefiera zonas</h3><p>Si los números caen más seguido debajo de 0.8, simularíamos más clientes en efectivo que en la realidad. Eso es <strong>uniformidad</strong>.</p></div>
+  <div class="tarjeta"><h3>Que no se pueda adivinar el siguiente</h3><p>Si después de un cliente en efectivo siempre viniera uno por transferencia, la simulación tendría un patrón falso. Eso es <strong>independencia</strong>.</p></div>
+  <div class="tarjeta"><h3>Que no se repita pronto</h3><p>Si después de 50 números vuelve a dar los mismos, simular 1000 clientes es repetir los mismos 50 veinte veces. Eso es <strong>período largo</strong>.</p></div>
+</div>
+<p>Y una cuarta, que parece al revés: que sea <strong>reproducible</strong>. Si un resultado de la simulación es raro, queremos poder volver a correrla <em>con los mismos números</em> para encontrar el error.</p>
+
+<h2>La idea: una cuenta que se alimenta a sí misma</h2>
+<p>La solución es una regla fija que toma el número anterior y calcula el siguiente: $X_{n+1} = f(X_n)$. Se arranca con un primer valor elegido, la <strong>semilla</strong> $X_0$. Con la misma semilla sale siempre la misma secuencia (reproducible), pero si la regla es buena, la secuencia <em>parece</em> azar. Por eso se llaman <strong>pseudo</strong>aleatorios: son determinísticos disfrazados de azar.</p>
+
+<h3>El primer intento: cuadrados medios (Von Neumann, 1946)</h3>
+<p>John von Neumann, uno de los inventores de Monte Carlo, necesitaba números al azar para las primeras computadoras. Su regla: elevar al cuadrado un número de 4 cifras y quedarse con las 4 del medio.</p>
+<div class="aviso intuicion">
+  <span class="titulo-aviso">Probémoslo desde 6100</span>
+  <p>$6100^2 = 37\,\underline{2100}\,00 \to 2100$; $\;2100^2 = 04\,\underline{4100}\,00 \to 4100$; $\;4100^2 = 16\,\underline{8100}\,00 \to 8100$; $\;8100^2 = 65\,\underline{6100}\,00 \to 6100$. <strong>Volvió al principio en 4 pasos.</strong> Con otras semillas cae en 0 y se queda ahí para siempre.</p>
+</div>
+<p>Ese es el gran problema de cualquier regla así: como hay una cantidad finita de valores posibles, <strong>tarde o temprano se repite</strong>, y desde ahí repite todo igual. La pregunta pasa a ser cómo elegir una regla que tarde lo máximo posible en repetirse.</p>
+
+<h2>La regla que se usa: el congruencial lineal (LCG)</h2>
+<p>En 1949 Lehmer propuso multiplicar, sumar y quedarse con el resto de dividir por un número fijo $m$:</p>
+<div class="formula destacada">$$X_{n+1} = (a\,X_n + c) \bmod m, \qquad U_n = \frac{X_n}{m}$$</div>
+<p>“$\bmod m$” es el resto de la división por $m$, así que $X_n$ siempre queda entre $0$ y $m-1$. Dividiendo por $m$ se obtiene un número entre 0 y 1: <strong>ese $U_n$ es el que usábamos en la caja</strong>.</p>
+
+<div data-widget="secuencia" data-titulo="A mano: el ejemplo de la Teórica 2">
+  <div class="paso-visual" data-titulo="La regla">
+    <p>$m = 10$, $a = 7$, $c = 7$ y semilla $X_0 = 7$: “multiplicá por 7, sumá 7 y quedate con la última cifra”.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Primeros pasos">
+    <p>$7\cdot7+7 = 56 \to \htmlClass{q-cambio}{6}$; $\;7\cdot6+7 = 49 \to \htmlClass{q-cambio}{9}$; $\;7\cdot9+7 = 70 \to \htmlClass{q-cambio}{0}$; $\;7\cdot0+7 = 7 \to \htmlClass{q-cambio}{7}$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Se repite">
+    <p>Volvió al 7: la secuencia es $7, 6, 9, 0, 7, 6, 9, 0, \dots$ Tiene <strong>período 4</strong>, cuando podría haber recorrido los 10 restos posibles. En la caja serían $U = 0.6, 0.9, 0.0, 0.7$ una y otra vez: 4 clientes repetidos.</p>
+  </div>
+</div>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra</span>
+  <p>Pensá los $m$ restos posibles como las horas de un reloj. La regla mueve la aguja de hora en hora. Como el reloj tiene finitas horas, en algún momento la aguja cae en una hora ya visitada y desde ahí repite el recorrido. <strong>El mejor generador es el que pasa por todas las horas antes de repetir.</strong></p>
+</div>
+<div class="tabla-envoltura"><table>
+  <thead><tr><th>Símbolo</th><th>Nombre</th><th>Condición</th></tr></thead>
+  <tbody>
+    <tr><td>$m$</td><td>módulo (las horas del reloj)</td><td>$0 &lt; m$</td></tr>
+    <tr><td>$a$</td><td>multiplicador</td><td>$0 \le a &lt; m$</td></tr>
+    <tr><td>$c$</td><td>incremento</td><td>$0 \le c &lt; m$ ($c=0$: “multiplicativo”)</td></tr>
+    <tr><td>$X_0$</td><td>semilla</td><td>$0 \le X_0 &lt; m$</td></tr>
+  </tbody>
+</table></div>
+<p class="chico texto-2">Definición en la <a href="#" data-material="t02" data-pagina="9">Teórica 2, p. 9</a>. Tocá “Recorrer” en el reloj y probá otros ejemplos:</p>
+
+<div data-widget="lcg"></div>
+
+<h2>Teorema A: cuándo el período es el máximo</h2>
+<div class="aviso clave">
+  <span class="titulo-aviso">Teorema A (Hull y Dobell, 1962)</span>
+  <p>Un LCG con $c \neq 0$ tiene período completo $m$ <strong>si y solo si</strong>:</p>
+  <ol>
+    <li>$c$ y $m$ son coprimos (el único divisor común es 1).</li>
+    <li>$a-1$ es múltiplo de todo primo $p$ que divide a $m$.</li>
+    <li>Si $m$ es múltiplo de 4, $a-1$ también es múltiplo de 4.</li>
+  </ol>
+</div>
+<p>El caso típico que lo cumple (también en la slide): $m = 2^e$, $a = 2^k + 1$ con $2 \le k &lt; e$, $c = 1$. Chequeo: $c=1$ es coprimo con todo; el único primo de $2^e$ es 2 y $a-1 = 2^k$ es par; $m$ es múltiplo de 4 y $2^k$ también porque $k \ge 2$.</p>
+
+<h3>Receta para el parcial</h3>
+<ol class="receta">
+  <li>Factorizá $m$ en primos.</li>
+  <li>¿$\gcd(c, m) = 1$? Si $c=0$, el teorema no aplica (ver multiplicativos abajo).</li>
+  <li>¿$a-1$ es divisible por cada primo de $m$?</li>
+  <li>¿$4 \mid m$? Entonces exigí $4 \mid a-1$.</li>
+  <li>Si las tres valen, período $= m$. Si alguna falla, el período es menor: generá la secuencia hasta que se repita y contá.</li>
+</ol>
+
+<div data-widget="secuencia" data-titulo="Ejemplo: Guía 1, ejercicio 1">
+  <div class="paso-visual" data-titulo="El generador">
+    <p>$X_{n+1} = (1\cdot X_n + 7) \bmod 10$, o sea, <strong>sumar 7 y quedarse con la última cifra</strong>.</p>
+  </div>
+  <div class="paso-visual" data-titulo="a) Desde X₀ = 7">
+    <p>$7 \to 4 \to 1 \to 8 \to 5 \to 2 \to 9 \to 6 \to 3 \to 0 \to 7 \to 4$. Los 11 primeros: $4, 1, 8, 5, 2, 9, 6, 3, 0, 7, 4$. Período 10: recorre todo.</p>
+  </div>
+  <div class="paso-visual" data-titulo="b) Desde X₀ = 1">
+    <p>$8, 5, 2, 9, 6, 3, 0, 7, 4, 1, 8$. Es el mismo ciclo, empezado en otro lugar.</p>
+  </div>
+  <div class="paso-visual" data-titulo="c) ¿Por qué no sirve?">
+    <p>¡Cumple el Teorema A! ($\gcd(7,10)=1$; $a-1=0$ es múltiplo de 2 y de 5; 10 no es múltiplo de 4.) El problema no es el período sino la <strong>independencia</strong>: con $a=1$ cada número es el anterior más 0.7 (módulo 1). Si ves un valor, sabés el siguiente. Los pares $(U_n, U_{n+1})$ caen sobre una sola recta.</p>
+  </div>
+  <div class="paso-visual" data-titulo="La mejora">
+    <p>Con $m = 10$ el teorema obliga a $a \equiv 1$, así que hay que cambiar $m$. Por ejemplo $m = 2^{e}$ grande, $a = 4k+1$ con $a$ lejos de 1 y $c$ impar: período completo y pares mucho más mezclados. Probalo en el reloj con $m=16$, $a=5$, $c=3$.</p>
+  </div>
+</div>
+
+<h2>Multiplicativos ($c = 0$)</h2>
+<p>Sin incremento, $X = 0$ es un punto fijo: si alguna vez sale 0, se queda ahí. Por eso el período máximo es $m-1$, y se alcanza cuando $m$ es primo y $a$ es una <em>raíz primitiva</em> módulo $m$ (sus potencias recorren todos los restos no nulos). Son un poco más rápidos porque se ahorran la suma.</p>
+<div class="aviso intuicion">
+  <span class="titulo-aviso">Ejemplo rápido (Guía 1, Ej. 5)</span>
+  <p>$X_{n+1} = 4X_n \bmod 7$, $X_0 = 1$: $4, 2, 1, 4, 2, 1, \dots$ período 3. Como $100 = 3\cdot 33 + 1$, $X_{100} = X_1 = 4$. El máximo posible con $m=7$ es 6. Con $X_{n+1} = 7X_n \bmod 13$, $X_0=1$: $7, 10, 5, 9, \dots$ así que $X_4 = 9$, y 7 es raíz primitiva de 13: período 12.</p>
+</div>
+
+<h2>Generadores famosos (y famosos por malos)</h2>
+<div class="grilla">
+  <div class="tarjeta"><h3>RANDU (IBM, años 60)</h3><p>$X_{n+1} = 65539\,X_n \bmod 2^{31}$. Parece uniforme en 1D, pero las ternas $(U_n, U_{n+1}, U_{n+2})$ caen en <strong>15 planos</strong>. Es el ejemplo de la <a href="#" data-material="t02" data-pagina="10">Teórica 2, p. 10</a>: pasar un test de uniformidad no alcanza.</p></div>
+  <div class="tarjeta"><h3>Lewis–Goodman–Miller</h3><p>$X_{n+1} = 16807\,X_n \bmod (2^{31}-1)$, el “mínimo estándar” (MATLAB 4). Ojo: la slide p. 10 escribe 16087; el valor correcto es $16807 = 7^5$ (así figura en p. 18).</p></div>
+  <div class="tarjeta"><h3>Mersenne Twister</h3><p>El de Python y MATLAB actual. Período $2^{19937}-1$ y muy buena distribución en muchas dimensiones. No es criptográficamente seguro.</p></div>
+</div>
+
+<div class="aviso parcial">
+  <span class="titulo-aviso">Ojo en el parcial</span>
+  <p>El período se cuenta <strong>desde que empieza a repetirse</strong>: a veces hay una “cola” antes de entrar al ciclo (por ejemplo $X_{n+1} = 3X_n \bmod 150$ desde 5: $15, 45, 135, 105, 15,\dots$, período 4 y $X_0=5$ no vuelve nunca). Y no confundas “período completo” con “buen generador”: el ejercicio 1 de la guía tiene período completo y es pésimo.</p>
+</div>
+
+<h2>Probá vos</h2>
+<p>Un LCG tiene $m = 12$, $a = 7$, $c = 5$. ¿Tiene período completo? Generá la secuencia desde $X_0 = 0$.</p>
+<details class="desplegable">
+  <summary>Ver la respuesta</summary>
+  <div class="contenido-desplegable"><p>Primos de 12: 2 y 3. $\gcd(5,12) = 1$ ✓; $a - 1 = 6$ es múltiplo de 2 y de 3 ✓; pero 12 es múltiplo de 4 y 6 no ✗. No tiene período completo: $0, 5, 4, 9, 8, 1, 0, \dots$ período 6.</p></div>
+</details>
+
+<h2>Conexión con el TP</h2>
+<p>En el TP se implementa un generador y se lo pasa por pruebas. En el parcial no hay computadora: se pide el cálculo chico (generar unos términos, encontrar el período y justificar con el Teorema A).</p>
+
+<div class="hilo-salida">
+  <span class="etiqueta-hilo">Qué nos llevamos</span>
+  <p>Los números “al azar” salen de una cuenta $X_{n+1} = (aX_n + c) \bmod m$ que tarde o temprano se repite; el Teorema A dice cómo elegir $a$, $c$ y $m$ para que tarde lo máximo.</p>
+  <span class="etiqueta-hilo" style="margin-top:10px">Lo que queda pendiente</span>
+  <p>El ejemplo de la guía tiene período completo y aun así es pésimo: cada número es el anterior más 0.7. Que no se repita no alcanza. ¿Cómo comprobamos que unos números <em>parecen</em> azar?</p>
+  <a class="siguiente-hilo" href="#/tests">→ Tests de aleatoriedad</a>
+</div>

@@ -1,0 +1,41 @@
+<header class="encabezado">
+  <span class="antetitulo">5 · Eventos discretos y colas · Teoría de colas · Teóricas 10 a 13 · Guía 6 · segundo parcial</span>
+  <h1>Teoría de <em>colas</em></h1>
+  <p class="bajada">Llegadas de Poisson, servicios exponenciales y una cadena de Markov por debajo: con eso se obtienen fórmulas cerradas para la cola, la espera y la utilización.</p>
+</header>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra</span>
+  <p>Una caja de supermercado atiende 10 clientes por hora y llegan 8. Parece que sobra capacidad, pero la cola promedio es de 4 personas: la variabilidad (a veces llegan tres juntos) genera espera. Si llegan 9.5 por hora, la cola promedio pasa a 19. Cerca del 100 % de utilización, la espera explota.</p>
+</div>
+
+<h2>Notación de Kendall: A/S/c/K</h2>
+<p>A = llegadas, S = servicio (M = exponencial, “Markov”; D = determinístico; G = general), c = servidores, K = capacidad total. M/M/1 = llegadas Poisson, servicio exponencial, un servidor, capacidad infinita.</p>
+
+<h2>Ley de Little</h2>
+<div class="formula destacada">$$L = \lambda\,W \qquad\qquad L_q = \lambda\,W_q$$</div>
+<p>Clientes promedio en el sistema = tasa de llegada × tiempo promedio en el sistema. Ojo: $L$ es un promedio <strong>en el tiempo</strong>: cada tamaño de cola pesa según cuánto duró (área bajo $N(t)$ dividida por el tiempo total), no según cuántas veces apareció. Vale para casi cualquier cola estable, sin importar distribuciones.</p>
+
+<h2>M/M/1</h2>
+<p>Con $\rho = \lambda/\mu &lt; 1$ (si no, la cola crece sin límite):</p>
+<div class="tabla-envoltura"><table>
+  <tbody>
+    <tr><td>Probabilidad de $n$ clientes</td><td>$p_n = (1-\rho)\rho^n$</td></tr>
+    <tr><td>Servidor ocupado</td><td>$1 - p_0 = \rho$</td></tr>
+    <tr><td>En el sistema</td><td>$L = \frac{\rho}{1-\rho}$</td></tr>
+    <tr><td>Tiempo en el sistema</td><td>$W = \frac{1}{\mu - \lambda}$</td></tr>
+    <tr><td>En cola</td><td>$L_q = \frac{\rho^2}{1-\rho}$, $\;W_q = \frac{\rho}{\mu-\lambda}$</td></tr>
+  </tbody>
+</table></div>
+<p>Sale de una cadena de nacimiento y muerte: equilibrio $\lambda p_{n} = \mu p_{n+1}$, así $p_n = \rho^n p_0$, y $\sum p_n = 1$ usando $\sum\rho^n = \frac{1}{1-\rho}$.</p>
+
+<h2>M/M/1/K (capacidad finita)</h2>
+<p>Como mucho $K$ clientes; el que llega con el sistema lleno se pierde. $p_n = \frac{(1-\rho)\rho^n}{1-\rho^{K+1}}$ para $0\le n\le K$ (vale aunque $\rho \ge 1$). Probabilidad de rechazo: $p_K$. Tasa efectiva de llegada: $\lambda_{ef} = \lambda(1 - p_K)$, que es la que va en Little.</p>
+
+<h2>M/M/c</h2>
+<p>$c$ servidores, $\rho = \frac{\lambda}{c\mu} &lt; 1$. La probabilidad de tener que esperar es la <strong>fórmula de Erlang C</strong>. Con $c$ servidores y sin cola (M/M/c/c), la probabilidad de rechazo es <strong>Erlang B</strong>. Con infinitos servidores (M/M/∞), el número en el sistema es Poisson de media $\lambda/\mu$.</p>
+
+<div class="aviso parcial">
+  <span class="titulo-aviso">Ojo</span>
+  <p>$\lambda$ y $\mu$ en las mismas unidades. $W$ incluye el servicio; $W_q$ no. Y $W = W_q + \frac1\mu$ siempre.</p>
+</div>

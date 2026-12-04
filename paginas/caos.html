@@ -1,0 +1,30 @@
+<header class="encabezado">
+  <span class="antetitulo">4 · Sistemas dinámicos · Teórica 9 · práctica 8 · fuera del corte del parcial</span>
+  <h1><em>Caos</em></h1>
+  <p class="bajada">Sistemas determinísticos, sin nada de azar, cuyo futuro es imposible de predecir en la práctica porque cualquier error en la condición inicial crece exponencialmente.</p>
+</header>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra</span>
+  <p>Dos hojas que caen juntas al río desde el mismo puente terminan a kilómetros de distancia. No hay azar: el agua sigue leyes físicas exactas. Pero una diferencia de un milímetro al soltarlas se amplifica en cada remolino. Eso es el “efecto mariposa” de Lorenz.</p>
+</div>
+
+<h2>Las características</h2>
+<ul>
+  <li><strong>Determinístico</strong>: una regla fija, sin variables aleatorias.</li>
+  <li><strong>Sensible a condiciones iniciales</strong>: trayectorias que arrancan cerca se separan como $e^{\lambda t}$.</li>
+  <li><strong>Acotado y no periódico</strong>: no se va a infinito ni se repite.</li>
+  <li>Necesita no linealidad, y en tiempo continuo al menos <strong>3 dimensiones</strong> (Poincaré–Bendixson: en el plano solo hay puntos fijos y ciclos límite). En discreto alcanza con una (el mapa logístico).</li>
+</ul>
+
+<h2>Exponente de Lyapunov</h2>
+<p>Mide la velocidad promedio de separación. Para un mapa 1D:</p>
+<div class="formula">$$\lambda = \lim_{T\to\infty}\frac1T\sum_{t=0}^{T-1}\ln\left|F'(x_t)\right|$$</div>
+<p>$\lambda &lt; 0$: las trayectorias convergen (punto fijo o ciclo estable). $\lambda &gt; 0$: caos.</p>
+
+<h2>Mapa logístico</h2>
+<p>$x_t = r\,x_{t-1}(1 - x_{t-1})$. Al subir $r$: extinción ($r&lt;1$), punto fijo ($1&lt;r&lt;3$), duplicaciones de período ($3 &lt; r &lt; 3.57$) y caos con ventanas periódicas hasta $r = 4$.</p>
+<div data-widget="logistico"></div>
+
+<h2>Lorenz</h2>
+<p>$\dot x = \sigma(y - x)$, $\dot y = x(\rho - z) - y$, $\dot z = xy - \beta z$. Con $\sigma = 10$, $\rho = 28$, $\beta = 8/3$ las trayectorias dan vueltas alrededor de dos “alas” sin repetirse: el atractor extraño con forma de mariposa.</p>

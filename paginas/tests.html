@@ -1,0 +1,111 @@
+<header class="encabezado">
+  <span class="antetitulo">2 · Números y variables aleatorias · Teórica 2 y práctica 2</span>
+  <h1>Tests de <em>aleatoriedad</em></h1>
+  <p class="bajada">Ya tenemos una máquina de números. Antes de confiarle la simulación, la auditamos: ¿los números se comportan como azar?</p>
+</header>
+
+<div class="hilo-entrada">
+  <span class="etiqueta-hilo">Venimos de</span>
+  <p>Los generadores congruenciales dan números que tardan en repetirse. Pero vimos uno con período completo que era totalmente predecible.</p>
+  <p class="pregunta-hoy">¿Cómo comprobamos, con números, que una secuencia parece azar?</p>
+</div>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra</span>
+  <p>Volvé a la caja: si la máquina es buena, de 1000 clientes unos 800 pagan en efectivo. Si salen 790, es mala suerte normal. Si salen 600, la máquina está sesgada. Un test pone un número a esa sospecha: compara <em>lo que contaste</em> con <em>lo que esperabas</em> y te dice a partir de qué diferencia ya no es mala suerte. Es lo mismo que sospechar de un dado que da demasiados unos.</p>
+</div>
+
+<h2>Dos cosas distintas para auditar</h2>
+<p>Recordá lo que le pedíamos a la máquina: que no prefiera zonas (<strong>uniformidad</strong>) y que no se pueda adivinar el siguiente (<strong>independencia</strong>). Son cosas distintas y se miden distinto. Mirá este interactivo antes de seguir: los mismos números, en distinto orden.</p>
+
+<div data-widget="trampaChi2"></div>
+
+<p>Los conteos por zona (las “bandejas”) no cambian al reordenar, pero el gráfico de pares sí. Por eso primero vemos los tests de uniformidad (χ² y KS) y después los de independencia.</p>
+
+<h2>La lógica de cualquier test</h2>
+<ul>
+  <li><strong>Hipótesis nula $H_0$</strong>: los datos siguen la distribución propuesta (por ejemplo, uniforme).</li>
+  <li><strong>Estadístico</strong>: un número que mide la distancia entre datos y $H_0$.</li>
+  <li><strong>Nivel de significancia $\alpha$</strong>: la probabilidad que aceptamos de rechazar $H_0$ cuando era cierta (5 % o 1 %).</li>
+  <li><strong>Umbral</strong> $t$ tal que $P(\text{estadístico} &gt; t \mid H_0) = \alpha$. Si el estadístico supera $t$, se rechaza.</li>
+</ul>
+<div class="aviso intuicion">
+  <span class="titulo-aviso">Aceptar no es demostrar</span>
+  <p>“Se acepta $H_0$” quiere decir “los datos no alcanzan para descartarla”. Un generador puede pasar χ² y ser malo (RANDU). Por eso se aplican varios tests distintos.</p>
+</div>
+
+<h2>Test χ² (caso discreto)</h2>
+<p>Se usa cuando la variable toma $K$ valores (o se agrupa en $K$ intervalos). Con $n$ observaciones, $N_i$ es cuántas cayeron en la categoría $i$ y $np_i$ cuántas se esperaban.</p>
+<div class="formula destacada">$$D^2 = \sum_{i=1}^{K} \frac{(N_i - n p_i)^2}{n p_i} \;\sim\; \chi^2_{K-1}$$</div>
+<p>Pearson (1900) mostró que, si $H_0$ es cierta, $D^2$ sigue aproximadamente una χ² con <strong>$K-1$ grados de libertad</strong>. Se acepta $H_0$ si $D^2 &lt; t$, con $t = \chi^2_{K-1;\,1-\alpha}$ de la tabla.</p>
+<div class="aviso parcial">
+  <span class="titulo-aviso">Errata de la slide</span>
+  <p>La <a href="#" data-material="t02" data-pagina="15">Teórica 2, p. 15</a> escribe la suma hasta $K-1$ empezando en 1. Son <strong>$K$ términos</strong> (uno por categoría: los dígitos van de 0 a 9 en el ejemplo). Lo que vale $K-1$ son los grados de libertad.</p>
+</div>
+
+<h3>Receta</h3>
+<ol class="receta">
+  <li>Escribí $H_0$ y las probabilidades $p_i$ (equiprobable: $p_i = 1/K$).</li>
+  <li>Calculá $n = \sum N_i$ y los esperados $np_i$. Conviene que todos sean $\ge 5$.</li>
+  <li>Armá la tabla con $N_i$, $np_i$ y $(N_i - np_i)^2/np_i$, y sumá: eso es $D^2$.</li>
+  <li>Grados de libertad: $K-1$ (si estimaste $r$ parámetros de los datos, $K-1-r$).</li>
+  <li>Buscá $t$ en la tabla y concluí: $D^2 &lt; t$ acepta, $D^2 \ge t$ rechaza.</li>
+</ol>
+
+<div data-widget="chiCuadrado"></div>
+
+<div data-widget="secuencia" data-titulo="Guía 1, ejercicio 19 a mano">
+  <div class="paso-visual" data-titulo="Datos">
+    <p>96 tiros con resultados $1$ a $6$: $25, 8, 17, 20, 13, 13$. El enunciado dice “moneda” pero tiene 6 caras: Marcelo lo resolvió como un <strong>dado</strong> (práctica del 31/8).</p>
+  </div>
+  <div class="paso-visual" data-titulo="Esperados">
+    <p>$H_0$: dado equilibrado, $p_i = 1/6$. Esperado por cara: $96/6 = 16$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="Términos">
+    <p>$\frac{(25-16)^2}{16} + \frac{(8-16)^2}{16} + \frac{(17-16)^2}{16} + \frac{(20-16)^2}{16} + \frac{(13-16)^2}{16} + \frac{(13-16)^2}{16} = \frac{81+64+1+16+9+9}{16} = \frac{180}{16}$</p>
+  </div>
+  <div class="paso-visual" data-titulo="Comparar">
+    <p>$D^2 = 11.25$, con $K-1 = 5$ grados de libertad y $\alpha = 5\%$: $t = \chi^2_{5;\,0.95} = 11.07$. Como $11.25 &gt; 11.07$, <strong>se rechaza</strong> que el dado sea equilibrado (por muy poco).</p>
+  </div>
+</div>
+
+<h2>Probá vos</h2>
+<p>Se clasificaron 100 números en 4 intervalos iguales: $35, 15, 25, 25$. ¿Uniformes al 5 %? ¿Y al 1 %?</p>
+<details class="desplegable">
+  <summary>Ver la respuesta</summary>
+  <div class="contenido-desplegable"><p>Esperado 25. $D^2 = \frac{100 + 100 + 0 + 0}{25} = 8$, con 3 gl. Al 5 % $t = 7.81$: se rechaza. Al 1 % $t = 11.34$: se acepta. El nivel de significancia cambia la conclusión.</p></div>
+</details>
+
+<h2>Tabla χ² que conviene tener</h2>
+<div class="tabla-envoltura"><table>
+  <thead><tr><th>gl</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
+  <tbody>
+    <tr><td>$\alpha = 5\%$</td><td>3.84</td><td>5.99</td><td>7.81</td><td>9.49</td><td>11.07</td><td>12.59</td><td>14.07</td><td>15.51</td><td>16.92</td></tr>
+    <tr><td>$\alpha = 1\%$</td><td>6.63</td><td>9.21</td><td>11.34</td><td>13.28</td><td>15.09</td><td>16.81</td><td>18.48</td><td>20.09</td><td>21.67</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Kolmogorov–Smirnov (caso continuo)</h2>
+<p>Para variables continuas, en vez de agrupar se compara la <strong>acumulada empírica</strong> con la teórica:</p>
+<div class="formula">$$\hat F(x) = \frac{\#\{x_i \le x\}}{n}, \qquad q = \max_x \left|\hat F(x) - F(x)\right|$$</div>
+<p>Se acepta $H_0$ si $q &lt; \sqrt{-\tfrac{1}{2n}\ln(\alpha/2)}$, porque $P(q &gt; c \mid H_0) \approx 2e^{-2nc^2}$. La slide (<a href="#" data-material="t02" data-pagina="16">p. 16</a>) escribe $\alpha = 1 - 2e^{-2nc^2}$; la cota que da a continuación corresponde a $\alpha \approx 2e^{-2nc^2}$.</p>
+<div class="aviso parcial">
+  <span class="titulo-aviso">Qué se toma</span>
+  <p>Según la práctica del 5/10, KS <strong>no se pide calcular a mano</strong>: alcanza con saber qué mide y cuándo se usa (continuo, sin agrupar). χ² sí puede aparecer con la tabla.</p>
+</div>
+
+<h2>Tests empíricos para independencia</h2>
+<p>χ² y KS miran solo uniformidad: cuántos números caen en cada zona, sin importar el orden. Si reordenás la secuencia, las “bandejas” quedan con las mismas cantidades y el test da igual, aunque la secuencia ordenada sea obviamente no aleatoria. Para detectar dependencia entre consecutivos:</p>
+<div class="grilla">
+  <div class="tarjeta"><h3>Serial</h3><p>Agrupa pares $(U_n, U_{n+1})$ en una grilla $k\times k$ y aplica χ² a las $k^2$ celdas. Detecta el ejercicio 1 de la guía.</p></div>
+  <div class="tarjeta"><h3>Espectral</h3><p>Mide la distancia entre los hiperplanos donde caen las tuplas de un LCG. Es el que “ve” los 15 planos de RANDU.</p></div>
+  <div class="tarjeta"><h3>Rachas y huecos</h3><p>Cuentan subidas y bajadas consecutivas (runs) o distancias entre apariciones de un valor (gaps) y las comparan con lo esperado.</p></div>
+</div>
+
+<div class="hilo-salida">
+  <span class="etiqueta-hilo">Qué nos llevamos</span>
+  <p>χ² compara lo contado con lo esperado por bandeja (uniformidad); el test serial y el espectral miran pares y tuplas (independencia). Si la máquina pasa ambos, podemos confiar en sus números $U$ entre 0 y 1.</p>
+  <span class="etiqueta-hilo" style="margin-top:10px">Lo que queda pendiente</span>
+  <p>En la caja convertimos cada $U$ en “efectivo o transferencia” con un corte en 0.8. ¿Cómo se hace eso en general, para cualquier cantidad de opciones y probabilidades?</p>
+  <a class="siguiente-hilo" href="#/discretas">→ Variables discretas</a>
+</div>

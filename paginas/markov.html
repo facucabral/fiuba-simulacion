@@ -1,0 +1,120 @@
+<header class="encabezado">
+  <span class="antetitulo">3 · Procesos estocásticos · Teórica 5 y práctica 5</span>
+  <h1>Cadenas de <em>Markov</em></h1>
+  <p class="bajada">Cuando lo que pasa ahora depende de cómo estaba el sistema un paso antes. Con una matriz y una multiplicación se predice a dónde va a parar.</p>
+</header>
+
+<div class="hilo-entrada">
+  <span class="etiqueta-hilo">Venimos de</span>
+  <p>En Poisson cada llegada era independiente de la anterior: el proceso no tenía memoria.</p>
+  <p class="pregunta-hoy">¿Cómo modelamos algo que sí depende del estado anterior, aunque sea solo del último?</p>
+</div>
+
+<div class="aviso tierra">
+  <span class="titulo-aviso">Bajada a tierra: la terminal de cobro (Guía 3, Ej. 4)</span>
+  <p>La terminal de la caja se revisa una vez por minuto y puede estar <strong>trabajando</strong> o <strong>rota</strong>. Si estaba trabajando, en el próximo control sigue bien con probabilidad 0.95 y se rompe con 0.05. Si estaba rota, la arreglan y vuelve a andar con probabilidad 0.4, o sigue rota con 0.6. Para predecir el próximo control <strong>solo importa cómo está ahora</strong>, no cuánto hace que está así. Esa “memoria de un solo paso” es lo que define una cadena de Markov.</p>
+</div>
+
+<h2>Lo primero: dibujar y escribir la tabla</h2>
+<p>Se dibuja un grafo (un círculo por estado, una flecha por cada salto con su probabilidad) y se arma la <strong>matriz de transición</strong>: la fila es “desde dónde”, la columna “hacia dónde”.</p>
+<div class="formula destacada">$$P = \begin{bmatrix} 0.95 & 0.05 \\ 0.4 & 0.6 \end{bmatrix} \qquad \begin{matrix}\leftarrow \text{desde trabajando}\\ \leftarrow \text{desde rota}\end{matrix}$$</div>
+<p>Cada fila suma 1: desde un estado, a algún lado hay que ir. (La guía escribe $P_{21} = 0.1$; la fila no sumaría 1. Marcelo lo corrigió a 0.4 en la práctica del 28/9.)</p>
+
+<h2>¿Qué va a pasar en los próximos controles?</h2>
+<p>Si ahora está trabajando, ¿con qué probabilidad está trabajando dentro de 2 controles? Hay dos caminos: seguir bien dos veces ($0.95 \cdot 0.95$) o romperse y que la arreglen ($0.05 \cdot 0.4$). Total: $0.9025 + 0.02 = 0.9225$. Esa cuenta es una multiplicación de matrices. En general, el vector fila $\mathbf p(n)$ con la probabilidad de cada estado avanza así:</p>
+<div class="formula">$$\mathbf p(n) = \mathbf p(n-1)\,P = \mathbf p(0)\,P^n$$</div>
+<p>El elemento $(i,j)$ de $P^n$ es la probabilidad de ir de $i$ a $j$ en exactamente $n$ pasos (Chapman–Kolmogorov). El interactivo usa la cadena general de dos estados: $\alpha$ es la probabilidad de pasar de 0 a 1 y $\beta$ la de volver. El botón “Guía 3 · Ej. 4” carga la terminal.</p>
+
+<div data-widget="markov"></div>
+
+<h2>Definición formal</h2>
+<p>Una cadena de Markov en tiempo discreto es un proceso $X_n$ con valores en estados $\{0, 1, \dots, K-1\}$ que cumple la <strong>propiedad de Markov</strong>:</p>
+<div class="formula">$$P(X_{n+1} = j \mid X_n = i, X_{n-1}, \dots, X_0) = P(X_{n+1} = j \mid X_n = i) = p_{ij}$$</div>
+<p>Si las $p_{ij}$ no cambian con $n$ (cadena homogénea), toda la información está en la matriz $P$ y la condición inicial $\mathbf p(0)$.</p>
+
+<h2>Comportamiento asintótico</h2>
+<p>La cadena de 2 estados de la <a href="#" data-material="t05" data-pagina="12">Teórica 5, p. 12</a> se resuelve con autovalores. $P$ siempre tiene el autovalor 1; el otro es $1-\alpha-\beta$:</p>
+<div class="formula">$$P^n = \frac{1}{\alpha+\beta}\begin{bmatrix}\beta & \alpha\\ \beta & \alpha\end{bmatrix} + \frac{(1-\alpha-\beta)^n}{\alpha+\beta}\begin{bmatrix}\alpha & -\alpha\\ -\beta & \beta\end{bmatrix}$$</div>
+<p>Si $|1-\alpha-\beta| &lt; 1$, el segundo término se va a cero y todas las filas tienden a $\pi = \left(\frac{\beta}{\alpha+\beta}, \frac{\alpha}{\alpha+\beta}\right)$, sin importar $\mathbf p(0)$.</p>
+<div class="aviso clave">
+  <span class="titulo-aviso">Proposición (Teórica 5, p. 13)</span>
+  <p>Si los otros $K-1$ autovalores de $P$ cumplen $|\lambda_k| &lt; 1$, la cadena converge a $\pi$, que se obtiene resolviendo</p>
+  <p>$$\pi = \pi P, \qquad \sum_k \pi_k = 1.$$</p>
+</div>
+<div class="aviso parcial">
+  <span class="titulo-aviso">“Esto solo vale si se cumple la condición de convergencia”</span>
+  <p>Es la nota de la slide p. 14. $\pi = \pi P$ siempre tiene solución, pero no siempre la cadena llega ahí. Con $\alpha = \beta = 1$ la cadena salta $0\to1\to0$ para siempre: $\pi = (\frac12, \frac12)$ resuelve la ecuación pero $\mathbf p(n)$ oscila. Probalo en el interactivo.</p>
+</div>
+
+<h3>Receta del estado estacionario</h3>
+<ol class="receta">
+  <li>Escribí $P$ y verificá que cada fila sume 1.</li>
+  <li>Chequeá convergencia: cadena irreducible y aperiódica (o autovalores $|\lambda|&lt;1$ salvo el 1).</li>
+  <li>Planteá $\pi_j = \sum_i \pi_i p_{ij}$ para cada $j$ (columna $j$ de $P$). Una ecuación sobra.</li>
+  <li>Reemplazala por $\sum \pi_i = 1$ y resolvé.</li>
+  <li>Interpretá: $\pi_j$ es la fracción de tiempo en $j$ a largo plazo, y $1/\pi_j$ el tiempo medio de retorno a $j$.</li>
+</ol>
+
+<div data-widget="secuencia" data-titulo="Guía 3, ejercicio 4 (con la corrección de la práctica)">
+  <div class="paso-visual" data-titulo="Corregir el enunciado">
+    <p>La guía dice $P_{21} = 0.1$ y $P_{22} = 0.6$: la fila suma $0.7$. En la práctica del 28/9, Marcelo lo corrigió a $\htmlClass{q-cambio}{P_{21} = 0.4}$, $P_{22} = 0.6$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="a) Matriz">
+    <p>Estados $S_1$ = trabajando, $S_2$ = rota: $\;P = \begin{bmatrix}0.95 & 0.05\\ 0.4 & 0.6\end{bmatrix}$. Es la de dos estados con $\alpha = 0.05$, $\beta = 0.4$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="b) Tiempo sin trabajar">
+    <p>$\pi = \left(\frac{0.4}{0.45}, \frac{0.05}{0.45}\right) = \left(\frac89, \frac19\right)$. La máquina está rota el $\frac19 \approx 11.1\%$ del tiempo.</p>
+  </div>
+  <div class="paso-visual" data-titulo="c) Operativa tras 2 controles">
+    <p>Arrancando trabajando: $p_{11}^{(2)} = 0.95\cdot0.95 + 0.05\cdot0.4 = 0.9025 + 0.02 = 0.9225$.</p>
+  </div>
+  <div class="paso-visual" data-titulo="d) Verificaciones entre roturas">
+    <p>El tiempo medio de retorno al estado “rota” es $1/\pi_2 = 9$ verificaciones.</p>
+  </div>
+</div>
+
+<h2>Probá vos</h2>
+<p>$P = \begin{bmatrix}0.9 & 0.1\\ 0.5 & 0.5\end{bmatrix}$. ¿Converge? ¿A qué?</p>
+<details class="desplegable">
+  <summary>Ver la respuesta</summary>
+  <div class="contenido-desplegable"><p>Irreducible y aperiódica (tiene lazos). $\alpha = 0.1$, $\beta = 0.5$: $\pi = \left(\frac{0.5}{0.6}, \frac{0.1}{0.6}\right) \approx (0.833, 0.167)$. Segundo autovalor $1 - 0.6 = 0.4$.</p></div>
+</details>
+
+<h2>Clasificación de estados</h2>
+<div class="grilla">
+  <div class="tarjeta"><h3>Recurrente</h3><p>Se vuelve a él con probabilidad 1 (infinitas veces).</p></div>
+  <div class="tarjeta"><h3>Transitorio</h3><p>Se vuelve con probabilidad menor que 1: tarde o temprano se lo abandona para siempre.</p></div>
+  <div class="tarjeta"><h3>Absorbente</h3><p>$p_{ii} = 1$: una vez ahí, no se sale (las 3 lámparas quemadas de la Guía 3, Ej. 9).</p></div>
+  <div class="tarjeta"><h3>Clase e irreducible</h3><p>Una clase es un grupo de estados que se comunican entre sí (ida y vuelta). Irreducible = una sola clase.</p></div>
+  <div class="tarjeta"><h3>Período</h3><p>$d$ = máximo común divisor de los tiempos posibles de retorno. Aperiódica: $d=1$. Un lazo $p_{ii}&gt;0$ ya la hace aperiódica.</p></div>
+  <div class="tarjeta"><h3>Ergódica</h3><p>Irreducible + aperiódica + recurrente positiva. <strong>Converge</strong> a un $\pi$ único con todas las componentes positivas.</p></div>
+</div>
+
+<h3>PageRank, el ejemplo de la clase</h3>
+<p>Un navegante que hace clic al azar en los links es una cadena de Markov sobre las páginas; la importancia de cada página es su $\pi_j$. La versión simple no garantiza ergodicidad (páginas sin salida, grupos cerrados); Google le agrega un “salto al azar” a cualquier página con probabilidad chica, que la hace irreducible y aperiódica.</p>
+
+<div class="aviso parcial">
+  <span class="titulo-aviso">Ojo en el parcial</span>
+  <p>Filas, no columnas: $p_{ij}$ está en la fila $i$ y la fila suma 1. Para $\pi = \pi P$ se multiplica el vector <strong>fila</strong> por izquierda. Y antes de dar $\pi$ como “largo plazo”, decí por qué converge (irreducible y aperiódica).</p>
+</div>
+
+<h2>Lo que esconde $\mathbf p(n) = \mathbf p(n-1)P$</h2>
+<p>Mirá la terminal de otra forma. Llamemos $q_n$ a la probabilidad de que esté <strong>rota</strong> en el control $n$. De la matriz sale:</p>
+<div class="formula">$$q_n = 0.05\,(1 - q_{n-1}) + 0.6\,q_{n-1} = 0.05 + 0.55\,q_{n-1}$$</div>
+<p>Cada terminal individual se rompe al azar, pero <strong>la probabilidad</strong> evoluciona con una regla fija, sin nada de azar: si sabés $q_0$, sabés $q_1, q_2, \dots$ exactamente. Además:</p>
+<ul>
+  <li>Tiene un <strong>punto fijo</strong>: el valor que no cambia, $q^* = 0.05 + 0.55\,q^* \Rightarrow q^* = \frac{0.05}{0.45} = \frac19$. Es el estacionario.</li>
+  <li>La distancia al punto fijo se multiplica por $0.55$ en cada control: $q_n - \frac19 = 0.55^n\,(q_0 - \frac19)$. Como $|0.55| &lt; 1$, se achica y converge. Ese $0.55$ es el segundo autovalor, $1 - \alpha - \beta$.</li>
+</ul>
+<div class="aviso clave">
+  <span class="titulo-aviso">Una regla que se aplica paso a paso</span>
+  <p>“Un vector que se multiplica por una matriz en cada paso, y converge si el factor tiene módulo menor que 1” es exactamente un <strong>sistema dinámico lineal</strong>. Markov ya era uno; solo que su estado eran probabilidades.</p>
+</div>
+
+<div class="hilo-salida">
+  <span class="etiqueta-hilo">Qué nos llevamos</span>
+  <p>Matriz de transición, $\mathbf p(n) = \mathbf p(0)P^n$, estacionario $\pi = \pi P$ (si la cadena es irreducible y aperiódica) y clasificación de estados.</p>
+  <span class="etiqueta-hilo" style="margin-top:10px">Lo que queda pendiente</span>
+  <p>Vimos que la probabilidad de la terminal sigue una regla determinística con un punto fijo y un factor que decide si converge. ¿Y si el estado no son probabilidades sino cantidades cualesquiera, como las temperaturas de una heladera? ¿Cuándo converge, oscila o explota?</p>
+  <a class="siguiente-hilo" href="#/fases">→ De Markov a los sistemas dinámicos</a>
+</div>
