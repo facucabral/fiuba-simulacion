@@ -5,8 +5,9 @@
  *     <div class="paso-visual" data-titulo="El generador">…</div>
  *     …
  *   </div>
- * - Los pasos ya vistos quedan escritos (atenuados) y se pueden tocar para volver; los que faltan
- *   ocupan su lugar pero no se ven, así la página no salta.
+ * - Los pasos viven en una caja de alto fijo (el del gráfico, o ~40 % de la pantalla): cada paso nuevo aparece abajo,
+ *   la caja se desplaza sola hasta él y los anteriores se difuminan arriba (se puede volver con scroll o tocándolos).
+ *   Los que faltan no ocupan lugar, así los botones quedan siempre debajo del paso actual.
  * - Arranca sola cuando la secuencia entra en pantalla y avanza con un tiempo proporcional al texto.
  *   Cualquier toque la pausa; ▶ la retoma.
  * - `data-guion` (opcional): js/guiones/<nombre>.js dibuja un gráfico al costado, sincronizado con el paso.
@@ -60,6 +61,26 @@ export async function montar(contenedor) {
     cuerpo.append(lista, controles);
   }
 
+  // Alto de la caja de pasos: el del gráfico si está al costado; si no, una fracción de la pantalla.
+  const columnaGrafico = cuerpo.querySelector(".columna-grafico");
+  function ajustarAlto() {
+    if (!lista.offsetParent) return; // pestaña oculta: se mide cuando aparece
+    const grilla = columnaGrafico?.parentElement;
+    const alCostado = !!grilla && getComputedStyle(grilla).gridTemplateColumns.trim().split(/\s+/).length > 1;
+    const alto = alCostado ? Math.max(260, columnaGrafico.offsetHeight) : Math.max(200, Math.min(320, window.innerHeight * 0.3));
+    lista.style.maxHeight = `${Math.round(alto)}px`;
+    llevarAlActual(false);
+  }
+  function llevarAlActual(suave = true) {
+    const paso = pasos[actual].parentElement;
+    const caja = lista.getBoundingClientRect(), item = paso.getBoundingClientRect();
+    // Que el paso actual quede entero y lo más abajo posible (así se ven los anteriores arriba); si no entra, desde su comienzo.
+    const destino = item.height > lista.clientHeight ? lista.scrollTop + item.top - caja.top : lista.scrollTop + item.bottom - caja.bottom + 4;
+    lista.scrollTo({ top: Math.max(0, destino), behavior: suave && !reducirMovimiento() ? "smooth" : "auto" });
+  }
+  lista.addEventListener("scroll", () => lista.classList.toggle("hay-arriba", lista.scrollTop > 4), { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(ajustarAlto).observe(columnaGrafico || cuerpo);
+
   // Tiempo de lectura: ~2.6 s fijos más lo que lleva leer el texto (sin la copia MathML que KaTeX agrega a cada fórmula).
   const largoLeible = (paso) => {
     const copia = paso.cloneNode(true);
@@ -79,6 +100,7 @@ export async function montar(contenedor) {
     siguiente.disabled = actual === pasos.length - 1;
     contador.textContent = `${actual + 1} / ${pasos.length}`;
     grafico?.mostrar(actual);
+    llevarAlActual();
     programar();
   }
 
@@ -108,6 +130,7 @@ export async function montar(contenedor) {
   function detener() { reproduciendo = false; clearTimeout(temporizador); programar(); }
 
   ir(0);
+  ajustarAlto();
   if (!reducirMovimiento() && "IntersectionObserver" in window) {
     const observador = new IntersectionObserver((entradas) => {
       // Arranca cuando se ve buena parte de la secuencia (o media pantalla, si es más alta que la pantalla).
