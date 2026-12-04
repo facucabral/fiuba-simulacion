@@ -120,6 +120,18 @@
 .marcar-visto:hover { color: var(--texto); border-style: solid; }
 .marcar-visto[aria-pressed="true"] { color: var(--exito); border-color: var(--exito); border-style: solid; background: var(--exito-suave); }
 
+/* ── Gesto "seguir tirando" al final del tema (js/nucleo/tirarSiguiente.js) ── */
+.tirar-siguiente {
+  max-width: var(--ancho-lectura); margin: 22px auto 0; padding: 10px 0 28px;
+  display: grid; gap: 8px; justify-items: center; text-align: center;
+  color: var(--texto-3); font-size: var(--texto-xs);
+}
+.tirar-pista { width: min(240px, 70%); height: 4px; border-radius: 4px; background: var(--borde); overflow: hidden; }
+.tirar-barra { display: block; height: 100%; background: var(--acento); transform: scaleX(0); transform-origin: left; transition: transform 0.12s linear; }
+.tirar-siguiente.tirando { color: var(--texto); }
+@media (prefers-reduced-motion: reduce) { .tirar-barra { transition: none; } }
+@media print { .tirar-siguiente { display: none; } }
+
 /* ── Velo para el menú en móvil ── */
 .velo { position: fixed; inset: 0; z-index: 45; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity var(--duracion-normal); }
 

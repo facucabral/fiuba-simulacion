@@ -8,6 +8,7 @@ import { pintarIconos, icono } from "./nucleo/iconos.js";
 import { leerGuardado, guardar, katexListo, renderizarMatematica, crear } from "./nucleo/utilidades.js";
 import { iniciarAnalitica, registrarVista } from "./nucleo/analitica.js";
 import { abrirMaterial, abrirImagen, cerrarVisor, visorAbierto } from "./nucleo/visor.js";
+import { prepararTirarSiguiente, apagarTirarSiguiente } from "./nucleo/tirarSiguiente.js";
 
 const contenido = document.getElementById("contenido");
 const navegacion = document.getElementById("navegacion");
@@ -191,6 +192,12 @@ function pintarPieDePagina(pagina) {
     siguiente ? crear("a", { clase: "siguiente", href: `#/${siguiente.id}` }, [crear("small", { texto: "Siguiente →" }), crear("span", { texto: siguiente.titulo })]) : null,
   ]);
   contenido.append(botonVisto, navegacionPie);
+  if (siguiente) {
+    contenido.append(prepararTirarSiguiente(siguiente.titulo, () => {
+      if (!leerVistos().has(pagina.id)) alternarVisto(pagina.id);
+      location.hash = `#/${siguiente.id}`;
+    }));
+  } else apagarTirarSiguiente();
 }
 
 async function mostrarPagina() {
@@ -201,6 +208,7 @@ async function mostrarPagina() {
     paginaActual = pagina.id;
     cerrarMenu();
     contenido.innerHTML = '<div class="estado-carga"><span class="punto"></span></div>';
+    apagarTirarSiguiente();
     try {
       const [html] = await Promise.all([cargarFragmento(pagina.id), katexListo()]);
       if (paginaActual !== pagina.id) return; // el lector ya navegó a otro tema

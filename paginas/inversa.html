@@ -15,7 +15,7 @@
   <p>Es lo mismo que hicimos con la caja, sin tramos. La acumulada $F_X$ es una rampa que sube de 0 a 1. Sale un $U$ de la máquina: lo marcás en el eje vertical, caminás en horizontal hasta chocar con la rampa y bajás al eje de tiempos. Ahí está tu demora. Donde la rampa es <strong>empinada</strong> (densidad alta), un rango chico de tiempos cubre mucha altura: caen muchos valores. Donde es <strong>plana</strong>, caen pocos.</p>
 </div>
 
-<p>Probalo antes de ver las fórmulas: cada flecha naranja es un $U$: se marca en el eje vertical, se busca la curva a esa altura y se baja al eje de $x$.</p>
+<p>Probalo antes de ver las fórmulas: cada flecha naranja es un $U$: se marca en el eje vertical, se busca la curva a esa altura y se baja al eje de $x$. La primera distribución es la <strong>exponencial</strong>, el tiempo hasta la próxima llegada; su letra $\lambda$ es la <strong>tasa</strong> (cuántas llegadas hay por unidad de tiempo). Subila: con más llegadas, las esperas se acortan y los valores se juntan cerca de 0.</p>
 
 <div data-widget="inversa"></div>
 
@@ -61,6 +61,19 @@
   </tbody>
 </table></div>
 <p class="chico texto-2">Como $1-U$ también es uniforme, en la exponencial se puede usar $-\frac1\lambda\ln U$. La cátedra usa las dos.</p>
+
+<h3>La exponencial, término a término</h3>
+<p>Es la que más aparece: el tiempo hasta la próxima llegada. $\lambda$ es la <strong>tasa</strong>: cuántas llegadas hay en promedio por unidad de tiempo (con $\lambda = 2$ por minuto, la espera media es medio minuto). Pasá el mouse por cada parte:</p>
+<div class="formula anotada" data-widget="anotada">
+  $$\htmlClass{ta}{F_X(x)} = 1 - \htmlClass{tb}{e^{-\lambda x}} \quad\Longrightarrow\quad X = \htmlClass{tc}{-\tfrac{1}{\lambda}}\,\htmlClass{td}{\ln(1-U)}$$
+  <ul class="anotaciones">
+    <li data-t="ta"><span class="termino">$F_X(x)$</span>Probabilidad de que la llegada ocurra antes de $x$.</li>
+    <li data-t="tb"><span class="termino">$e^{-\lambda x}$</span>Probabilidad de <strong>seguir esperando</strong> después de $x$. Arranca en 1 y baja: en $x = 1/\lambda$ (la espera media) todavía queda un 37 %.</li>
+    <li data-t="td"><span class="termino">$-\ln(1-U)$</span>Una exponencial de media 1: siempre positiva, casi siempre chica y a veces grande.</li>
+    <li data-t="tc"><span class="termino">$\tfrac1\lambda$</span>La escala: estira o achica esa espera de media 1. Si $\lambda$ se duplica, cada $X$ queda a la mitad.</li>
+  </ul>
+</div>
+<p class="chico texto-2">En el interactivo del principio, cada deslizador dice qué hace su letra: $\lambda$ es la tasa, $a$ el medio ancho del triángulo y $\alpha$ el peso de la cola de Pareto (con $\alpha$ más chico, los valores grandes salen más seguido).</p>
 
 <div data-widget="secuencia" data-titulo="Guía 1, ejercicio 11" data-guion="inversaEj11">
   <div class="paso-visual" data-titulo="¿Es densidad?">

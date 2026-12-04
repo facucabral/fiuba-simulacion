@@ -38,12 +38,37 @@
 </div>
 <p>Es lo mismo que “la altura $U\cdot c\,f_Y(t)$ quedó debajo de $f_X(t)$”, con las dos cosas divididas por $c\,f_Y(t)$.</p>
 
+<div class="aviso intuicion">
+  <span class="titulo-aviso">Es exacto, no una aproximación</span>
+  <p>Los valores aceptados tienen <strong>exactamente</strong> la densidad $f_X$, elijas la $f_Y$ que elijas (siempre que $c\,f_Y$ cubra a $f_X$). La elección de $f_Y$ cambia solo <strong>cuánto se descarta</strong>: se acepta $1/c$ de los intentos.</p>
+</div>
+<h3>Cómo elegir $f_Y$: un compromiso</h3>
+<ul>
+  <li><strong>Fácil de generar:</strong> una uniforme o una exponencial, que salen por inversa en una línea.</li>
+  <li><strong>Parecida a $f_X$:</strong> cuanto más se parezca, más chico es $c$ (lo ideal es $c \approx 1$) y menos se descarta.</li>
+  <li><strong>Con colas al menos tan pesadas como las de $f_X$:</strong> si $f_Y$ se va a 0 más rápido que $f_X$, el cociente $f_X/f_Y$ crece sin límite y no existe $c$. Por eso la normal se cubre con una exponencial y no con una uniforme (que se corta).</li>
+  <li><strong>Con un máximo de $f_X/f_Y$ que se pueda calcular:</strong> derivar e igualar a 0, como en los ejemplos de abajo.</li>
+</ul>
+
 <p>Ahora probalo vos: elegí el caso y mové $c$. Con $c$ menor que el mínimo, la curva $c\,f_Y$ deja de cubrir a $f_X$ y la muestra sale deformada.</p>
 
 <div data-widget="rechazo"></div>
 
 <h2>Rechazo I: con una caja</h2>
-<p>Si $f_X$ vive en $[a,b]$ y está acotada por $M$: generar $T \sim \mathcal U(a,b)$ y $Y \sim \mathcal U(0, M)$. Si $Y \le f_X(T)$ se acepta $X = T$; si no, se repite. La probabilidad de aceptar es el área bajo $f_X$ (1) sobre el área de la caja: $\frac{1}{M(b-a)}$.</p>
+<div class="con-figura">
+  <div>
+    <p>Si $f_X$ vive en $[a,b]$ y está acotada por $M$, se la encierra en una caja de ancho $b-a$ y alto $M$:</p>
+    <ol class="pasos">
+      <li>Generar $T \sim \mathcal U(a,b)$: dónde cae el punto a lo ancho.</li>
+      <li>Generar $Y \sim \mathcal U(0, M)$: a qué altura.</li>
+      <li>Si $Y \le f_X(T)$ (el punto quedó bajo la curva), se acepta $X = T$; si no, se repite.</li>
+    </ol>
+    <p>La probabilidad de aceptar es el área bajo $f_X$ (1) sobre el área de la caja: $\frac{1}{M(b-a)}$. Es Rechazo II con $f_Y$ uniforme en $[a,b]$ y $c = M(b-a)$.</p>
+  </div>
+  <figure class="figura" data-widget="mini" data-tipo="rechazoCaja">
+    <figcaption><b>Triángulo en [0, 2] dentro de una caja de 2 × 1.</b> Verde: puntos bajo la curva (se aceptan). Rojo: se descartan. Se acepta la mitad.</figcaption>
+  </figure>
+</div>
 
 <h2>Rechazo II: con una densidad auxiliar $f_Y$</h2>
 <p>Es la versión general que está en la <a href="#" data-material="t03" data-pagina="8">Teórica 3, p. 8</a> (Harchol-Balter):</p>
@@ -57,20 +82,32 @@
   <p>La mejor constante es $c^* = \max_t \dfrac{f_X(t)}{f_Y(t)}$. La probabilidad de aceptar en cada intento es $\dfrac1c$, así que la cantidad de intentos es geométrica con media $c$. Porcentaje de rechazo: $1 - \dfrac1c$.</p>
 </div>
 
-<div data-widget="secuencia" data-titulo="El ejemplo de la Teórica 3">
+<div data-widget="secuencia" data-titulo="El ejemplo de la Teórica 3" data-guion="rechazoT3">
   <div class="paso-visual" data-titulo="Las densidades">
-    <p>$f_X(t) = 20t(1-t)^3$ en $[0,1]$ y $f_Y(t) = 1$ (uniforme). Hay que tapar $f_X$ con $c\cdot 1$.</p>
+    <p>$f_X(t) = 20t(1-t)^3$ en $[0,1]$ y $f_Y(t) = 1$ (uniforme). Como $f_Y$ es constante, $c\,f_Y$ es una <strong>recta horizontal</strong> a altura $c$: hay que subirla hasta que tape a $f_X$.</p>
   </div>
   <div class="paso-visual" data-titulo="Buscar el máximo">
     <p>$\frac{d}{dt}\left[20t(1-t)^3\right] = 20(1-t)^2(1-4t) = 0 \Rightarrow t_m = \frac14$.</p>
   </div>
   <div class="paso-visual" data-titulo="La constante">
-    <p>$c = f_X(\tfrac14) = 20\cdot\tfrac14\cdot\left(\tfrac34\right)^3 = \frac{135}{64} \approx 2.11$. Se acepta el $1/c \approx 47\%$ de los intentos.</p>
+    <p>$c = f_X(\tfrac14) = 20\cdot\tfrac14\cdot\left(\tfrac34\right)^3 = \frac{135}{64} \approx 2.11$. Se acepta el $1/c \approx 47\%$ de los intentos: el área verde (1) sobre el área bajo la recta ($c$).</p>
   </div>
 </div>
 
 <h2>La normal por rechazo (Guía 1, Ej. 16)</h2>
-<p>Es el ejemplo clásico. Se genera $|Z|$ con $Z\sim\mathcal N(0,1)$ usando una exponencial como curva que la cubre, y después se le pone un signo al azar.</p>
+<div class="con-figura">
+  <div>
+    <p>Es el ejemplo clásico. La normal no tiene acumulada que se pueda despejar, así que:</p>
+    <ul>
+      <li>Se genera solo la <strong>mitad derecha</strong>, $|Z|$ con $Z\sim\mathcal N(0,1)$.</li>
+      <li>Se la cubre con una <strong>exponencial</strong> (fácil por inversa y con cola más pesada que la normal).</li>
+      <li>Al final se le pone un signo al azar.</li>
+    </ul>
+  </div>
+  <figure class="figura" data-widget="mini" data-tipo="rechazoNormal">
+    <figcaption><b>Media normal bajo $c\,e^{-t}$.</b> Las curvas se tocan en $t = 1$, donde $f_X/f_Y$ es máximo. La franja roja es lo que se descarta.</figcaption>
+  </figure>
+</div>
 <ol class="pasos">
   <li>$f_X(t) = \sqrt{2/\pi}\;e^{-t^2/2}$ en $t \ge 0$ (media normal) y $f_Y(t) = e^{-t}$.</li>
   <li>$\frac{f_X}{f_Y} = \sqrt{2/\pi}\;e^{t - t^2/2}$ es máximo en $t=1$: $c = \sqrt{2e/\pi} \approx 1.315$.</li>
@@ -84,8 +121,23 @@
 </div>
 
 <h2>Superposición (composición)</h2>
-<p>Si la densidad es una mezcla $f_X = \sum_i p_i f_i$ con $\sum p_i = 1$: primero se elige qué componente usar con probabilidades $p_i$ (una <a href="#/discretas">variable discreta</a>) y después se genera de esa $f_i$. Sirve, por ejemplo, para densidades por tramos: cada tramo es una componente con peso igual a su área.</p>
-<p>Es exactamente la demora de la caja: primero se elige el medio de pago (efectivo con 0.8, transferencia con 0.2) y después se genera el tiempo de ese grupo (uniforme en 0–5 s o en 6–15 s).</p>
+<div class="con-figura">
+  <div>
+    <p>Sirve cuando la densidad es una <strong>mezcla</strong> de grupos: $f_X = \sum_i p_i f_i$ con $\sum p_i = 1$. Se hace en dos pasos:</p>
+    <ol class="pasos">
+      <li><strong>Elegir el grupo</strong> con una uniforme $U_1$ y las probabilidades $p_i$ (una <a href="#/discretas">variable discreta</a>).</li>
+      <li><strong>Generar dentro de ese grupo</strong> con su $f_i$ (por inversa, por ejemplo), usando otra uniforme $U_2$.</li>
+    </ol>
+    <p>Es exactamente la demora de la caja: primero el medio de pago (efectivo con 0.8, transferencia con 0.2) y después el tiempo de ese grupo (uniforme en 0–5 s o en 6–15 s). También sirve para densidades por tramos: cada tramo es un grupo con peso igual a su área.</p>
+  </div>
+  <figure class="figura" data-widget="mini" data-tipo="superposicion">
+    <figcaption><b>Dos pasos.</b> Arriba, $U_1$ elige el grupo; en el medio, $U_2$ ubica la demora dentro de él; abajo, el histograma de todos los clientes forma la mezcla: un bloque alto (0.8/5) y uno bajo (0.2/9).</figcaption>
+  </figure>
+</div>
+<div class="aviso intuicion">
+  <span class="titulo-aviso">No es “quedarse con los valores del centro”</span>
+  <p>Superposición no descarta nada: cada $U_1$ da un valor. Lo que hace es <strong>separar</strong> una densidad complicada en grupos simples, elegir el grupo por su peso y generar dentro de él. El que descarta es el rechazo.</p>
+</div>
 
 <div class="aviso parcial">
   <span class="titulo-aviso">Ojo en el parcial</span>

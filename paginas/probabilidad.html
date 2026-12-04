@@ -173,6 +173,13 @@
     <tr><td>Normal($\mu,\sigma^2$)</td><td>$\frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$</td><td>$\mu$</td><td>$\sigma^2$</td><td>Promedios de muchas cosas (la campana de arriba)</td></tr>
   </tbody>
 </table></div>
+<p><strong>Qué es cada parámetro</strong> (las letras entre paréntesis):</p>
+<ul>
+  <li><strong>$p$:</strong> probabilidad de “sí” en una pregunta. <strong>$n$:</strong> cuántas preguntas se hacen.</li>
+  <li><strong>$\lambda$ (lambda), la tasa:</strong> cuántas llegadas hay en promedio por unidad de tiempo. Si llegan $\lambda = 3$ clientes por minuto, entre uno y otro pasan en promedio $\tfrac13$ de minuto: por eso la media de la exponencial es $1/\lambda$. Chequeo de sentido común: si $\lambda$ se duplica, las esperas se acortan a la mitad.</li>
+  <li><strong>$\mu$ en Poisson:</strong> cuántas llegadas se esperan en el intervalo que se mira. Con tasa $\lambda$ durante un tiempo $t$, $\mu = \lambda t$ (3 por minuto durante 10 minutos: $\mu = 30$).</li>
+  <li><strong>$\mu$ y $\sigma$ en la normal:</strong> $\mu$ corre la campana (dónde está el centro); $\sigma$ la ensancha (qué tan lejos del centro caen los valores).</li>
+</ul>
 
 <h2>Condicional e independencia</h2>
 <div class="formula anotada" data-widget="anotada">

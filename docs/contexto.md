@@ -24,15 +24,6 @@ Fecha: 2026-12-01. Objetivo inmediato: preparar el primer recuperatorio del vier
 
 ## Pendientes posibles
 
-_Tanda de anotaciones del 4/12 (se corrige todo junto). Ya hecho y en el PR #14 del portfolio, sin mergear: gcd → mcd; pasos 2 y 3 de la demostración de la inversa (phantom invisible)._
-
-- **Bug, fórmulas anotadas con fracción:** pasar el mouse por el denominador no activa su explicación (probado en “Contar llegadas”, 3.1: sobre $k!$, `elementFromPoint` devuelve un `.vlist` de KaTeX que no está dentro de `.td`). Las capas de la fracción se encimen y una caja de la fila del numerador tapa al denominador. Arreglo probable en `anotada`: `pointer-events: none` en los `.vlist` de las fórmulas anotadas y `auto` en los términos `.ta…th`, o detectar el término con `elementsFromPoint`. Revisar todas las anotadas con `rac` (χ², Poisson, rechazo, inversa, Markov) y probar en touch.
-- **Gesto para pasar de capítulo (idea de Facundo):** al llegar al final de un tema, seguir deslizando hacia abajo (gesto de “tirar”, con una barra que se llena) lo marca como visto y abre el siguiente, como un scroll infinito de estudio. Tiene que ser opcional y no dispararse sin querer: umbral claro, se cancela si suelta antes y respeta `prefers-reduced-motion`. Funciona con rueda, trackpad y touch, y el botón “→ siguiente” sigue estando.
-- **Rechazo (2.5):** aclarar que el método es exacto y no una aproximación: la elección de f_Y solo cambia cuánto se descarta (aceptación 1/c). Explicar el compromiso: f_Y fácil de generar y con un máximo de f_X/f_Y calculable, contra una f_Y parecida a f_X para que c ≈ 1. Las colas de f_Y tienen que ser al menos tan pesadas como las de f_X (si no, no existe c; por eso la normal usa exponencial y no uniforme). Agregar gráficos: Rechazo I (la caja de altura M = Rechazo II con f_Y uniforme, c = M(b−a)); guion del ejemplo T3 (f_X, recta c = 135/64 tangente en t = 1/4, zona aceptada); normal (media normal bajo c·e^{−t}, que toca en t = 1); superposición en dos pasos con la caja (U₁ elige el grupo 0.8/0.2 y después se genera dentro del grupo). Aclarar que la superposición sirve para mezclas y no para “quedarse con los valores del centro”.
-- **λ y parámetros (1.2 y 2.4):** λ aparece suelto en la tabla de 1.2 y como deslizador sin nombre en el interactivo de inversa, antes de presentarse en 3.1. Presentarlo como tasa (eventos por unidad de tiempo, espera media 1/λ) antes de usarlo. Rotular el deslizador “λ · tasa…”, “a · medio ancho”, “α · peso de la cola”. En cada distribución, decir qué hace cada parámetro (escala, forma, normalización), leer cada término (e^{−λx} = seguir esperando, 37 % en x = 1/λ, −ln(1−U) = exponencial de media 1, 1/λ escala) y dar chequeos de sentido común (duplicar λ divide X por 2).
-- **Discretas (2.3), binomial:** hoy usa “Bernoulli” sin presentarlo y aprieta todo en un párrafo. Reescribir: Bernoulli = una pregunta sí/no (recta en 2 tramos); binomial = cuántos “sí” en n (no confundir con Poisson, que cuenta llegadas en un tiempo). Ejemplo n=3, p=0.2 con las dos formas: 3 uniformes (0.35, 0.12, 0.77 → 1) contra la tabla 0.512 / 0.384 / 0.096 / 0.008 con una sola U (0.6 → 1). Anotar la fórmula término a término (p^k(1−p)^{n−k} = un orden; C(n,k) = cuántos órdenes). Explicar el costo (n uniformes contra una búsqueda corta si p es chico) y sacar “buscar desde la moda”. Figura: n urnas chicas contra una urna grande.
-- **Tests (χ²), dudas de Facundo del 4/12:** explicar los grados de libertad en criollo (los K conteos suman n, solo K−1 diferencias son libres; analogía de las 96 empanadas). Mostrar que la curva χ²_gl es la distribución de D² con un generador perfecto, con promedio = gl, y que el umbral se corre a la derecha con más gl. Aclarar que no hay un “D² correcto”: con un generador bueno D² fluctúa alrededor de gl, todo lo que queda bajo el umbral se acepta y un D² casi 0 también es sospechoso. Mencionar que bajar α sube el umbral. Ideal: figura animada que repita el experimento con un dado perfecto y arme el histograma de D².
-
 - Machete en PDF (`herramientas/generarMachetePdf.ps1`, adaptar rutas).
 - Reducir el peso de los PDFs de las teóricas.
 - Si aparece el enunciado del parcial del 9/10, agregarlo resuelto.
@@ -45,6 +36,17 @@ Pedido de Facundo: el apunte se leía como repaso para quien cursó. Tres propue
 - Cada tema del recorrido (1.1 a 4.3) abre con `.hilo-entrada` (Venimos de / La pregunta de hoy) y cierra con `.hilo-salida` (Qué nos llevamos / Lo que queda pendiente →).
 - `discretas` pasa antes de `inversa`. Puente Markov → sistemas dinámicos con $q_n = 0.05 + 0.55\,q_{n-1}$ (Guía 3 Ej. 4) y la heladera como ejemplo determinístico.
 - Interactivos nuevos: `caja`, `trampaChi2`, `escalera`, `puenteFases`, `frontera`. Los interactivos se muestran antes de la teoría.
+
+## Tanda del 4/12 (anotaciones de Facundo, corregidas juntas)
+
+- Parciales: foto desplegable, enunciado en LaTeX y cada punto con un guion (`parcialInversa`, `parcialMarkov`, `parcialPlano` con `data-sistema`, `parcialTriangulo`, `parcialBifurcacion`; base común en `js/guiones/base.js` con `data-etapas`).
+- `anotada`: `pointer-events: none` en los `.vlist` de KaTeX para que el denominador responda al mouse.
+- Tests: grados de libertad en criollo y figura `histogramaD2` (500 tandas de un dado perfecto: promedio ≈ gl, ≈ 5 % pasa t).
+- Discretas: Bernoulli antes de la binomial, fórmula anotada, tabla n = 3, p = 0.2 y figura `binomialDosFormas`.
+- λ como tasa en 1.2 y 2.4, exponencial anotada y deslizadores con nombre.
+- Rechazo: es exacto, compromiso al elegir f_Y, colas; figuras `rechazoCaja`, `rechazoNormal`, `superposicion` y guion `rechazoT3`.
+- Gesto "seguir tirando" al final de cada tema (`js/nucleo/tirarSiguiente.js`).
+- Semillas de `azar()`: usar números lejanos (1234 y 98765), no consecutivos: 11 y 13 dan secuencias correlacionadas.
 
 ## Ronda 3 (2026-12-04): didáctica de fórmulas y gráficos
 

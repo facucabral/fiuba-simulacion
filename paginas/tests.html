@@ -63,6 +63,33 @@
   <p>La <a href="#" data-material="t02" data-pagina="15">Teórica 2, p. 15</a> escribe la suma hasta $K-1$ empezando en 1. Son <strong>$K$ términos</strong> (uno por categoría: los dígitos van de 0 a 9 en el ejemplo). Lo que vale $K-1$ son los grados de libertad.</p>
 </div>
 
+<h3>Grados de libertad, en criollo</h3>
+<p>Son <strong>cuántas diferencias pueden variar libremente</strong>. Con el dado: los 6 conteos tienen que sumar 96, así que si te digo cinco (14, 20, 17, 12, 18), el sexto ya está decidido: $96 - 81 = 15$. Pasa lo mismo con 96 empanadas repartidas en 6 cajas: elegís cuántas van en cinco cajas y la última se llena sola. Por eso, con $K$ categorías, quedan <strong>$K - 1$ grados de libertad</strong>.</p>
+<p>¿Para qué sirve ese número? <strong>Elige cuál curva χ² usar.</strong> Cada término de $D^2$ aporta, en promedio, un poquito de “mala suerte”. Con más categorías libres se suman más aportes, así que $D^2$ tiende a dar más grande y la curva (y su umbral) se corre a la derecha.</p>
+
+<div class="con-figura">
+  <div>
+    <h3>De dónde sale la curva</h3>
+    <p>La figura repite 500 veces el experimento “tirar un dado <strong>perfecto</strong> 96 veces y calcular $D^2$”, y apila los resultados:</p>
+    <ul>
+      <li>El histograma toma la forma de la <strong>curva χ² con 5 grados de libertad</strong>. Esa curva es exactamente esto: cómo se reparte $D^2$ cuando $H_0$ es cierta.</li>
+      <li>El <strong>promedio queda cerca de 5 = gl</strong>. Regla útil: con un generador bueno, $D^2$ ronda los grados de libertad.</li>
+      <li>Más o menos <strong>el 5 % de las tandas pasa $t = 11.07$</strong> aunque el dado sea perfecto: ese es el $\alpha$, el riesgo de acusar a un dado bueno.</li>
+    </ul>
+  </div>
+  <figure class="figura" data-widget="mini" data-tipo="histogramaD2">
+    <figcaption><b>D² de un dado perfecto.</b> Barras: 500 tandas. Línea: la curva χ²₅. Verde: el promedio, que se acerca a 5. Rojo: las tandas que pasan el umbral por pura mala suerte.</figcaption>
+  </figure>
+</div>
+<div class="aviso intuicion">
+  <span class="titulo-aviso">No hay un “D² correcto”</span>
+  <ul>
+    <li>Todo $D^2$ por debajo de $t$ se acepta: 2, 5 u 9 dan la misma conclusión.</li>
+    <li>Un $D^2$ casi 0 también es sospechoso: un dado de verdad no da 16, 16, 16, 16, 16, 16. Datos “demasiado perfectos” suelen ser inventados o un generador con patrón. Para el parcial basta con la cola derecha.</li>
+    <li>Bajar $\alpha$ (de 5 % a 1 %) sube el umbral: con 5 gl pasa de 11.07 a 15.09. En el ejercicio 19, $D^2 = 11.25$ se rechaza con 5 % y se acepta con 1 %.</li>
+  </ul>
+</div>
+
 <div data-widget="secuencia" data-titulo="Guía 1, ejercicio 19 a mano" data-guion="chi2">
   <div class="paso-visual" data-titulo="Lo que contamos">
     <p>96 tiros, resultados de 1 a 6: $25, 8, 17, 20, 13, 13$.</p>

@@ -8,7 +8,7 @@ import { crearPlano, dibujarEjes, dibujarFuncion, dibujarBarras, limpiar, marcas
 const DISTRIBUCIONES = {
   exponencial: {
     texto: "Exponencial",
-    parametro: { etiqueta: "λ", min: 0.5, max: 3, paso: 0.25, valor: 1 },
+    parametro: { etiqueta: "λ · tasa (llegadas por unidad de tiempo; espera media 1/λ)", min: 0.5, max: 3, paso: 0.25, valor: 1 },
     rango: (l) => [0, 5 / l],
     F: (x, l) => (x < 0 ? 0 : 1 - Math.exp(-l * x)),
     f: (x, l) => (x < 0 ? 0 : l * Math.exp(-l * x)),
@@ -26,7 +26,7 @@ const DISTRIBUCIONES = {
   },
   triangular: {
     texto: "Triangular (Ej. 14)",
-    parametro: { etiqueta: "a", min: 0.5, max: 2, paso: 0.25, valor: 1 },
+    parametro: { etiqueta: "a · medio ancho del triángulo", min: 0.5, max: 2, paso: 0.25, valor: 1 },
     rango: (a) => [-a, a],
     F: (x, a) => (x <= -a ? 0 : x >= a ? 1 : x < 0 ? (x + a) ** 2 / (2 * a * a) : 1 - (a - x) ** 2 / (2 * a * a)),
     f: (x, a) => (Math.abs(x) >= a ? 0 : (a - Math.abs(x)) / (a * a)),
@@ -35,7 +35,7 @@ const DISTRIBUCIONES = {
   },
   pareto: {
     texto: "Pareto (x_m = 1)",
-    parametro: { etiqueta: "α", min: 1.5, max: 3, paso: 0.5, valor: 2 },
+    parametro: { etiqueta: "α · peso de la cola (más chico = valores grandes más seguidos)", min: 1.5, max: 3, paso: 0.5, valor: 2 },
     rango: () => [1, 6],
     F: (x, a) => (x < 1 ? 0 : 1 - x ** -a),
     f: (x, a) => (x < 1 ? 0 : a * x ** (-a - 1)),

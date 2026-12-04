@@ -81,11 +81,48 @@
 </div>
 
 <h2>Binomial: cuántos de $n$ clientes pagan por transferencia (Guía 1, Ej. 17)</h2>
-<ol class="pasos">
-  <li><strong>Sumar Bernoullis:</strong> simular los $n$ clientes uno por uno (una uniforme cada uno) y contar cuántos cayeron en el tramo de transferencia. Cuesta $n$ uniformes por muestra.</li>
-  <li><strong>Intervalo:</strong> calcular las $n+1$ probabilidades $\binom nk p^k(1-p)^{n-k}$ y usar la receta de arriba. Una sola uniforme por muestra, pero hay que precalcular y buscar.</li>
-</ol>
-<p>Para $n$ grande, la segunda es más rápida si se busca desde la moda; con $p$ chico (0.1) casi todo cae en los primeros valores y la búsqueda termina enseguida.</p>
+<h3>Primero, Bernoulli: una pregunta de sí o no</h3>
+<p>Una <strong>Bernoulli</strong> es el caso más chico posible: una sola pregunta con dos respuestas. “¿Este cliente paga por transferencia?” Sí con probabilidad $p$, no con $1-p$. Se simula con la recta cortada en dos tramos: si $U &lt; p$, es “sí” (vale 1); si no, “no” (vale 0).</p>
+<h3>Binomial: cuántos “sí” en $n$ preguntas</h3>
+<p>La <strong>binomial</strong> hace la misma pregunta a $n$ clientes independientes y cuenta cuántos dijeron que sí. Con $n = 3$ clientes, $X$ puede valer 0, 1, 2 o 3. No confundirla con Poisson: la binomial cuenta “sí” entre $n$ intentos fijos; Poisson cuenta llegadas en un tiempo, sin tope.</p>
+
+<div class="con-figura">
+  <div>
+    <p><strong>Ejemplo:</strong> $n = 3$, $p = 0.2$. Hay dos formas de simularla:</p>
+    <ol class="pasos">
+      <li><strong>Forma 1, sumar Bernoullis:</strong> una uniforme por cliente y contar los “sí”. Con $U = 0.35,\ 0.12,\ 0.77$: solo $0.12 &lt; 0.2$, así que $X = 1$. Cuesta $n$ uniformes por muestra.</li>
+      <li><strong>Forma 2, la recta de la binomial:</strong> calcular una sola vez la probabilidad de cada valor de $X$, cortar la recta con esos largos (la receta de arriba) y tirar <strong>una sola</strong> uniforme. Con $U = 0.6$: cae en el tramo de 1 (va de 0.512 a 0.896), así que $X = 1$.</li>
+    </ol>
+  </div>
+  <figure class="figura" data-widget="mini" data-tipo="binomialDosFormas">
+    <figcaption><b>Las dos formas.</b> Arriba, tres rectas de Bernoulli (una por cliente). Abajo, una sola recta cortada con las probabilidades de 0, 1, 2 y 3 “sí”.</figcaption>
+  </figure>
+</div>
+
+<p>Los largos de la forma 2 salen de esta fórmula. Pasá el mouse por cada parte:</p>
+<div class="formula anotada" data-widget="anotada">
+  $$\htmlClass{ta}{P(X = k)} = \htmlClass{tb}{\binom{n}{k}}\; \htmlClass{tc}{p^{k}}\, \htmlClass{td}{(1-p)^{n-k}}$$
+  <ul class="anotaciones">
+    <li data-t="ta"><span class="termino">$P(X=k)$</span>Probabilidad de que exactamente $k$ de los $n$ digan que sí.</li>
+    <li data-t="tc"><span class="termino">$p^k$</span>Los $k$ que dicen que sí: $p$ multiplicado $k$ veces (son independientes).</li>
+    <li data-t="td"><span class="termino">$(1-p)^{n-k}$</span>Los $n-k$ restantes dicen que no. Junto con $p^k$ da la probabilidad de <strong>un orden</strong> concreto, por ejemplo sí-no-no.</li>
+    <li data-t="tb"><span class="termino">$\binom nk$</span>Cuántos órdenes distintos tienen $k$ “sí”. Con $n=3$ y $k=1$ hay 3: sí-no-no, no-sí-no, no-no-sí.</li>
+  </ul>
+</div>
+<p><strong>Cuenta con $n = 3$, $p = 0.2$:</strong></p>
+<div class="tabla-envoltura"><table>
+  <thead><tr><th>$k$</th><th>órdenes</th><th>un orden</th><th>$P(X=k)$</th><th>acumulada</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td>1</td><td>$0.8^3$</td><td>0.512</td><td>0.512</td></tr>
+    <tr><td>1</td><td>3</td><td>$0.2 \cdot 0.8^2 = 0.128$</td><td>0.384</td><td>0.896</td></tr>
+    <tr><td>2</td><td>3</td><td>$0.2^2 \cdot 0.8 = 0.032$</td><td>0.096</td><td>0.992</td></tr>
+    <tr><td>3</td><td>1</td><td>$0.2^3$</td><td>0.008</td><td>1</td></tr>
+  </tbody>
+</table></div>
+<div class="aviso intuicion">
+  <span class="titulo-aviso">¿Cuál conviene?</span>
+  <p>La forma 1 gasta $n$ uniformes por muestra: con $n = 100$ son 100 uniformes para un solo valor de $X$. La forma 2 gasta <strong>una</strong> uniforme más una búsqueda en la tabla, que se recorre desde $k = 0$. Si $p$ es chico, casi siempre $X$ es chico y la búsqueda termina en los primeros tramos (acá, el 90 % de las veces en $k \le 1$). Para $n$ grande, la forma 2 es más rápida.</p>
+</div>
 
 <div class="aviso parcial">
   <span class="titulo-aviso">Ojo en el parcial</span>
