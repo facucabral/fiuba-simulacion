@@ -243,3 +243,28 @@ ol.pasos > li.oculto { display: none; }
 figure { margin: 24px 0; }
 figure img { border-radius: var(--radio-md); border: 1px solid var(--borde); cursor: zoom-in; }
 figcaption { margin-top: 8px; font-size: var(--texto-xs); color: var(--texto-3); text-align: center; }
+
+/* ── Fotos de parciales: vista previa recortada; al tocar, pantalla completa (js/nucleo/pantallaCompleta.js) ── */
+.fotos-parcial { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 22px; }
+.foto-parcial {
+  position: relative; width: 168px; height: 112px; padding: 0; overflow: hidden; cursor: zoom-in;
+  border-radius: var(--radio-md); border: 1px solid var(--borde); background: var(--vidrio);
+  transition: border-color var(--duracion-rapida), transform var(--duracion-rapida);
+}
+.foto-parcial:hover, .foto-parcial:focus-visible { border-color: var(--borde-fuerte); transform: translateY(-2px); }
+.foto-parcial img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; border: 0; border-radius: 0; display: block; }
+.foto-parcial span {
+  position: absolute; inset: auto 0 0 0; padding: 18px 10px 7px; text-align: left;
+  font-size: var(--texto-xs); font-weight: 600; color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+}
+.sin-scroll { overflow: hidden; }
+.pantalla-completa { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: rgba(5, 5, 8, 0.97); backdrop-filter: blur(6px); }
+.pantalla-completa-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; color: #eee; font-size: var(--texto-sm); }
+.pantalla-completa-barra button { width: 38px; height: 38px; border-radius: 50%; color: #fff; font-size: 18px; background: rgba(255, 255, 255, 0.12); }
+.pantalla-completa-barra button:hover { background: rgba(255, 255, 255, 0.22); }
+.pantalla-completa-marco { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 12px 12px; overflow: auto; }
+.pantalla-completa-marco img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; border-radius: 4px; }
+.pantalla-completa-marco.real { display: block; }
+.pantalla-completa-marco.real img { max-width: none; max-height: none; cursor: zoom-out; margin: 0 auto; display: block; }
+@media print { .fotos-parcial { display: none; } }

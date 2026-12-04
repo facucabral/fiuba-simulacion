@@ -9,6 +9,7 @@ import { leerGuardado, guardar, katexListo, renderizarMatematica, crear } from "
 import { iniciarAnalitica, registrarVista } from "./nucleo/analitica.js";
 import { abrirMaterial, abrirImagen, cerrarVisor, visorAbierto } from "./nucleo/visor.js";
 import { prepararTirarSiguiente, apagarTirarSiguiente } from "./nucleo/tirarSiguiente.js";
+import { abrirPantallaCompleta } from "./nucleo/pantallaCompleta.js";
 
 const contenido = document.getElementById("contenido");
 const navegacion = document.getElementById("navegacion");
@@ -132,6 +133,9 @@ function mejorarContenido(raiz) {
   });
   raiz.querySelectorAll("figure img").forEach((imagen) => {
     imagen.addEventListener("click", () => abrirImagen(imagen.currentSrc || imagen.src, imagen.alt));
+  });
+  raiz.querySelectorAll("[data-foto]").forEach((boton) => {
+    boton.addEventListener("click", () => abrirPantallaCompleta(boton.dataset.foto, boton.dataset.titulo || "Foto"));
   });
   raiz.querySelectorAll("ol.pasos[data-revelar]").forEach(prepararPasosRevelables);
   raiz.querySelectorAll("[data-ejercicio]").forEach(agregarMarcaResuelto);
